@@ -36,3 +36,21 @@ html[data-motion="on"] .cafe-glow,html[data-motion="on"] .cafe-glimmer{animation
 html[data-motion="off"] .fold,html[data-motion="off"] .cafe-glow,html[data-motion="off"] .cafe-glimmer{animation-play-state:paused}
 @media(max-width:760px){.voice-work{padding:27px 23px}.voice-copy h3{font-size:26px}.voice-gallery{gap:16px;margin-top:25px}.voice-gallery figcaption{gap:7px;flex-wrap:wrap}.voice-gallery figcaption>span:last-child{width:100%;margin-left:16px;font-size:8px}.voice-footer{display:block;margin-top:20px}.voice-footer .small-note{margin-top:14px}.voice-screen{margin:0}}
 @media(max-width:520px){.voice-gallery{grid-template-columns:1fr;gap:30px}.voice-gallery figcaption>span:last-child{width:auto;margin-left:auto}.voice-gallery figure>p{font-size:11px}}
+
+.sample-routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  margin: 0 0 clamp(28px, 5vw, 56px);
+}
+.sample-routes a {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  color: inherit;
+}
+.sample-routes strong { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.sample-routes span { font-size: 13px; }
+.sample-routes a:hover, .sample-routes a:focus-visible { border-color: currentColor; }
