@@ -29,3 +29,21 @@ function syncAmbientVisibility() {
 }
 document.addEventListener('visibilitychange', syncAmbientVisibility);
 syncAmbientVisibility();
+
+const chooser = document.querySelector('.spot-choices');
+if (chooser) {
+  const buttons = [...chooser.querySelectorAll('button')];
+  const previews = buttons.map(b => document.getElementById(b.getAttribute('aria-controls')));
+  if (previews.every(Boolean)) {
+    chooser.hidden = false;
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((b, i) => {
+          b.setAttribute('aria-pressed', String(index === i));
+          previews[i].hidden = index !== i;
+        });
+      });
+    });
+  }
+}
+
