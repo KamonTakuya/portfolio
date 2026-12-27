@@ -34,5 +34,10 @@ $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('draft').textContent);$('msg').textContent='コピーしました。物件名を差し替えてお使いください。'}
  catch{const range=document.createRange();range.selectNodeContents($('draft'));const s=window.getSelection();s.removeAllRanges();s.addRange(range);$('msg').textContent='選択した文章をコピーしてください。'}
 }
+$('shareTool').onclick=async()=>{
+ const link=document.querySelector('link[rel="canonical"]').href+'?from=share'
+ try{await navigator.clipboard.writeText(link);$('shareInfo').textContent='リンクだけをコピーしました。'}
+ catch{$('shareInfo').textContent='このリンクをコピーしてください。 '+link}
+}
 update(true)
 })()
