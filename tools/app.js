@@ -64,6 +64,7 @@ function calendar(){
  return month+'　休業日　'+([...off].sort((a,b)=>a-b).map(i=>i+'日').join('・')||'なし')
 }
 function run(){
+ if($('quoteState'))$('quoteState').textContent=''
  $('state').textContent='';result=''
  try{result=({csv,listing,'case':story,brief,calendar})[tool]();$('output').textContent=result
  if(tool==='case')$('state').textContent=[val('permit')!=='確認済み'?'掲載前に写真・文章の許可を確認してください。':'',val('after')?'':'施工後の変化を確認すると、具体的な事例になります。'].filter(Boolean).join(' ')
@@ -76,8 +77,9 @@ $('clear').onclick=()=>{for(const el of form.elements){if(el.tagName==='SELECT')
 $('reset').onclick=()=>{form.reset();$('demo').textContent='架空の記入例を表示中';run()}
 $('copy').onclick=async()=>{
  if(!result)return
+ const status=$('quoteState')||$('state')
  let text=tool==='calendar'?['営業日カレンダー12枚の見積もりをお願いします。','店舗名　'+val('shop'),'開始月の例　'+result,'営業時間　'+read('hours'),'希望色　'+read('tone'),'残りの月の休業日と希望納期は別途お伝えします。'].join('\n'):result
- try{await navigator.clipboard.writeText(text);$('state').textContent='コピーしました。'+(tool==='case'&&val('permit')!=='確認済み'?' 掲載前に許可をご確認ください。':'')}catch{const area=document.createElement('textarea');area.readOnly=true;area.value=text;area.setAttribute('aria-label','コピーする文面');$('state').textContent='以下を選択してコピーしてください。';$('state').append(area);area.select()}
+ try{await navigator.clipboard.writeText(text);status.textContent='コピーしました。'+(tool==='case'&&val('permit')!=='確認済み'?' 掲載前に許可をご確認ください。':'')}catch{const area=document.createElement('textarea');area.readOnly=true;area.value=text;area.setAttribute('aria-label','コピーする文面');status.textContent='以下を選択してコピーしてください。';status.append(area);area.select()}
 }
 if($('download'))$('download').onclick=()=>{if(!result)return;const a=document.createElement('a');a.download='calendar-'+val('month')+'.png';a.href=$('art').toDataURL('image/png');a.click()}
 run()
