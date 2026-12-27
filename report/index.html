@@ -23,7 +23,7 @@
 <p>1室分の数字と次の対応を入れると、メールに貼れる報告文ができます。</p>
 <p class="sub">入力内容はこのページ内だけで処理します。個人名や住所は入力しないでください。</p>
 <nav aria-label="架空の例を選択"><span>架空の例で試す</span><button data-i="0">内見ゼロ</button><button data-i="1">初めての内見</button><button data-i="2">申込あり</button></nav>
-<p style="margin:0 0 16px;font-size:14px"><a href="examples/">問い合わせなし・内見後・申込時など、状況別の報告メール文例6選 →</a></p>
+<p style="margin:0 0 16px;font-size:14px"><a href="howto/">▶ 23秒で見る　内見ゼロの週の書き方</a><br><a href="examples/">問い合わせなし・内見後・申込時など、状況別の報告メール文例6選 →</a></p>
 <div class="grid">
 <section>
 <h2>01　1室の記録</h2>
@@ -49,7 +49,7 @@
 <div class="foot">
 <h2>複数の部屋を、毎週まとめる方へ</h2>
 <div class="grid">
-<a href="https://kamon-design.booth.pm/items/9529632" target="_blank" rel="noopener noreferrer"><b>標準版の出力見本を見る ↗</b><small>BOOTH　買い切り 5,980円<br>Excel・CSVからオーナーごとにA4の報告書を作成。Windows 11のEdge・Chrome用。</small></a>
+<a href="https://kamon-design.booth.pm/items/9529632?utm_source=report_tool&amp;utm_medium=referral&amp;utm_campaign=owner_report" target="_blank" rel="noopener noreferrer"><b>標準版の出力見本を見る ↗</b><small>BOOTH　買い切り 5,980円<br>Excel・CSVからオーナーごとにA4の報告書を作成。Windows 11のEdge・Chrome用。</small></a>
 <a href="https://coconala.com/services/4618852" target="_blank" rel="noopener noreferrer"><b>自社の集計表に合わせて相談する ↗</b><small>ココナラ　個別制作 33,000円<br>列名や社名、ロゴを自社仕様に。相談時は架空の記入例をご用意ください。</small></a>
 </div>
 </div>
@@ -86,7 +86,12 @@ buttons.forEach((b,i)=>b.onclick=()=>choose(i));
 keys.forEach(k=>el(k).oninput=()=>update());
 copy.onclick=async()=>{if(copy.disabled)return;try{await navigator.clipboard.writeText(letter.value);statusLine.textContent='コピーしました。'}catch{letter.focus();letter.select();statusLine.textContent='選択した文章を手動でコピーしてください。'}};
 el('share-url').onclick=async()=>{const u=document.querySelector('link[rel="canonical"]').href;try{await navigator.clipboard.writeText(u);el('share-result').textContent='無料ツールのURLだけをコピーしました。'}catch{el('share-result').textContent=u;el('share-result').style.overflowWrap='anywhere'}};
-const presets={"no-inquiries":["105",0,0,0,0,"来週金曜日","募集情報が検索結果に表示されるかを確認し、掲載写真の順番を見直します。"],"no-viewings":["502",2,1,0,0,"来週金曜日","お問い合わせいただいた方に、内見のご希望日時を改めて伺います。"],"first":["203",3,0,1,0,"来週金曜日","初めて内見された方に、室内の印象と気になる点を伺います。"],"considering":["402",5,1,3,0,"来週金曜日","内見後のご質問を整理し、検討に必要な追加資料があるかを伺います。"],"applied":["301",8,3,4,1,"来週金曜日","申込書の記入内容を確認し、手続きの進み具合をお知らせします。"],"first-week":["101",2,"",1,0,"来週金曜日","募集開始から3日間の集計です。次回は1週間分の反響をまとめてお伝えします。"]};
+const presets={"video":["502",3,1,0,0,"来週月曜日","内見のご希望日時を改めて伺います。"],"no-inquiries":["105",0,0,0,0,"来週金曜日","募集情報が検索結果に表示されるかを確認し、掲載写真の順番を見直します。"],"no-viewings":["502",2,1,0,0,"来週金曜日","お問い合わせいただいた方に、内見のご希望日時を改めて伺います。"],"first":["203",3,0,1,0,"来週金曜日","初めて内見された方に、室内の印象と気になる点を伺います。"],"considering":["402",5,1,3,0,"来週金曜日","内見後のご質問を整理し、検討に必要な追加資料があるかを伺います。"],"applied":["301",8,3,4,1,"来週金曜日","申込書の記入内容を確認し、手続きの進み具合をお知らせします。"],"first-week":["101",2,"",1,0,"来週金曜日","募集開始から3日間の集計です。次回は1週間分の反響をまとめてお伝えします。"]};
+const source=new URLSearchParams(location.search).get('from');
+if(source==='x-video'||source==='ig-video'){
+ const outbound=document.querySelector('a[href^="https://kamon-design.booth.pm/items/9529632"]');
+ if(outbound){const ref=new URL(outbound.href);ref.searchParams.set('utm_source',source==='x-video'?'x':'instagram');ref.searchParams.set('utm_medium','social');ref.searchParams.set('utm_content','demo23');outbound.href=ref.href}
+}
 const mode=new URLSearchParams(location.search).get('example');
 if(Object.hasOwn(presets,mode)){
 const data=presets[mode];keys.forEach((k,i)=>el(k).value=data[i]);update(examples.findIndex(row=>row[0]===data[0]));
