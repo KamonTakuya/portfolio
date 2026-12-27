@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マイソクの作り方｜賃貸・売買のA4見本と無料チェックリスト</title>
+<meta name="description" content="不動産の募集図面をA4にまとめる前に、写真、間取り図、費用、会社情報の準備を確認。賃貸と売買の完成例を見ながら不足項目をコピー・印刷できます。登録不要。">
+<link rel="canonical" href="https://kamontakuya.github.io/portfolio/tools/listing/guide.html">
+<meta property="og:title" content="マイソクをA4一枚に。賃貸・売買の見本と無料チェックリスト">
+<meta property="og:image" content="https://kamontakuya.github.io/portfolio/tools/compare/listing.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+.intro h1{font-size:clamp(29px,4.2vw,46px)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+figure{margin:0}.sample{display:block;overflow:hidden;border-radius:12px;background:#fff;border:1px solid var(--hair)}
+.sample img{display:block;width:100%;height:auto}
+figcaption{padding:14px 19px 21px}figcaption strong{display:block;font-size:18px;margin-bottom:4px}
+main>section{margin:26px 0}ol{padding-left:1.5em}li+li{margin-top:8px}
+.pick{display:flex;gap:13px;flex-wrap:wrap;margin:12px 0}
+#check label,.pick label{display:flex;align-items:flex-start;gap:12px;margin:0;font-size:16px;cursor:pointer;color:var(--ink);font-weight:500;padding:12px 0;border-top:1px solid var(--hair)}
+.pick label{padding:8px 20px;border:1px solid #a9c6bc;border-radius:12px}
+.pick label:has(:checked){background:#e6f8e1;border-color:#28704e;font-weight:bold}
+main input:is([type=checkbox],[type=radio]){width:20px;height:20px;accent-color:#006658;margin:4px 0 0;padding:0;flex-shrink:0}
+#todo{white-space:pre-wrap;font:inherit;background:#edf5ef;padding:15px;border-radius:12px;color:#163d36;overflow-wrap:anywhere;margin:0}
+#status{margin:8px 0;color:#145240}
+h3{margin:12px 0 6px}small{display:block;margin:12px 0}.buy a{display:block;margin:12px 0;font-size:18px}.buy p{font-size:15px}.buy .box:first-child{background:#edf5ef}
+@media(max-width:740px){.cols{grid-template-columns:1fr}.intro h1{line-height:1.45}}
+@media print{header,footer,.intro,.examples,.buy,.actions,#status,.skip{display:none!important}body{background:white}main{width:100%}#check label{padding:6px 0}.box{padding:8px}#todo{font-size:13px}}
+</style></head>
+<body><header><b><a href="../../">KAMON DESIGN</a></b><a href="../">無料ツール一覧 →</a></header>
+<main>
+<div class="intro"><span class="eyebrow">不動産仲介　／　賃貸・売買の募集図面</span>
+<h1>マイソクの作り方。<br>何を、どこに載せる？</h1>
+<p>内見前に渡す物件資料を、A4一枚にまとめるための手順です。最初に写真と金額で候補を絞り、次に図面と条件を照合できるように並べます。</p>
+<p><a href="#ready">準備できていない資料を洗い出す ↓</a></p></div>
+<section class="examples"><h2>賃貸と売買の完成見本</h2><p>どちらも架空の物件です。画像を押すと拡大できます。</p>
+<div class="cols" style="margin-top:14px">
+<figure class="sample"><a href="../compare/listing.png"><img src="../compare/listing.png" alt="賃貸のマイソク見本。室内写真の下に賃料12.8万円、1LDK、46.20㎡"></a><figcaption><strong>賃貸なら、月々の負担を読み取りやすく</strong>賃料12.8万円のすぐ下で管理費を確認できるようにします。敷金・礼金は毎月かかる費用と分けて記載します。</figcaption></figure>
+<figure class="sample"><a href="sale.png"><img src="sale.png" alt="売買のマイソク見本。マンション外観の下に価格4,680万円、2LDK、68.43㎡"></a><figcaption><strong>売買なら、購入後にかかる費用も</strong>販売価格4,680万円と広さを上にまとめ、マンションの管理費や修繕積立金は月額と分かるように別の欄に置きます。</figcaption></figure>
+</div></section>
+<section><h2>A4にまとめる3つの手順</h2>
+<ol><li><b>上段に写真を1枚。</b> 室内の広がりや建物の外観など、案内したい特徴が伝わるものを選びます。撮影した部屋と募集する部屋が同じか確認します。</li>
+<li><b>中央に金額・間取り・面積。</b> 「駅まで徒歩5分」などの条件を載せるときは、元資料と見比べ、根拠が未確認の表現は保留します。</li>
+<li><b>下段に条件表と間取り図。</b> 収納、窓、方位を読み取れる大きさに。印刷した状態で連絡先や注記まで読めるかも確認します。</li></ol></section>
+<section class="box" id="ready"><h2>無料の制作準備チェックリスト</h2><p>確認できた項目にチェックを入れると、残りだけを社内で共有できます。物件名や住所の入力は不要です。</p>
+<div class="pick" role="radiogroup" aria-label="取引の種類"><label><input type="radio" name="kind" value="賃貸" checked>賃貸</label><label><input type="radio" name="kind" value="売買">売買</label></div>
+<div id="check"></div><h3 id="count" aria-live="polite"></h3><pre id="todo"></pre>
+<div class="actions"><button id="copy" type="button">確認メモをコピー</button><button id="print" class="lite" type="button">印刷する</button></div>
+<p id="status" role="status"></p><small>チェックはこの画面内だけで使います。表示事項の審査機能はありません。掲載前に物件と媒体に応じた表示内容を担当者が確認してください。</small>
+<noscript>チェック機能にはJavaScriptが必要です。</noscript></section>
+<section class="buy"><h2>この見本のような物件資料を作るには</h2>
+<div class="cols"><div class="box"><span class="eyebrow">1物件分を依頼する</span><p>支給資料からA4片面を1案制作。配布用PDF、確認用PNG、編集用HTMLと操作メモをお渡しします。</p>
+<a href="https://coconala.com/services/4616795">ココナラで制作内容を見る · 11,000円 ↗</a><a href="./">無料で依頼文をまとめる →</a></div>
+<div class="box"><span class="eyebrow">自社で複数物件を作る</span><p>Windows 11向けの買い切りツール「物件メーカー」。写真や条件を自分で差し替えて使う方向けです。購入前に動作環境をご確認ください。</p>
+<a href="https://kamon-design.booth.pm/items/9519311?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=maisoku_guide">BOOTHで仕様を見る · 4,980円 ↗</a></div></div>
+</section>
+<p class="skip"><a href="../compare/?from=maisoku">内見後はこちら。賃貸2物件の月額を比べて案内文を作る →</a></p>
+</main><footer><a href="../">無料ツール一覧</a><a href="../../report/">オーナー向けの募集報告文を作る</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+const common=['間取り・面積・所在地・交通などの元資料を照合','掲載許可のある写真を選び、表札などの写り込みを確認','最新の間取り図で方位・開口部・収納を確認','会社情報・問い合わせ先・取引態様を確認','募集状況と更新日、媒体ごとの表示事項を確認']
+const special={'賃貸':['賃料・管理費・共益費とその他の月額費用を確認','敷金・礼金・契約条件・入居可能時期を確認'],'売買':['販売価格と購入時の諸費用を確認','管理費・修繕積立金の該当有無と金額、引渡し条件を確認']}
+function update(){
+ const kind=document.querySelector('input[name=kind]:checked').value
+ const list=[...special[kind],...common],missing=list.filter((_,i)=>!el(kind+i).checked)
+ el('count').textContent=kind+'　未確認 '+missing.length+' / '+list.length+'項目'
+ el('todo').textContent=kind+'のマイソク制作メモ\n'+(missing.length?missing.map(x=>'・'+x).join('\n'):'準備項目を確認しました。掲載前に最新の元資料と照合してください。')
+ el('status').textContent=''
+}
+for(const kind of Object.keys(special)){
+ const group=document.createElement('div');group.id=kind;el('check').append(group)
+ ;[...special[kind],...common].forEach((v,i)=>{let l=document.createElement('label'),b=document.createElement('input');b.id=kind+i;b.type='checkbox';l.append(b,v);group.append(l)})
+}
+function switchForm(){for(const k of Object.keys(special))el(k).hidden=document.querySelector('input[name=kind]:checked').value!==k;update()}
+el('ready').addEventListener('change',switchForm)
+el('copy').onclick=async()=>{const memo=el('todo').textContent;try{await navigator.clipboard.writeText(memo);el('status').textContent='確認メモをコピーしました。'}catch{let r=document.createRange();r.selectNodeContents(el('todo'));let sel=getSelection();sel.removeAllRanges();sel.addRange(r);el('status').textContent='選択されたメモをコピーしてください。'}}
+el('print').onclick=()=>window.print()
+switchForm()
+</script></body></html>
