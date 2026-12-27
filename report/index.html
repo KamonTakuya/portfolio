@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>賃貸の募集活動報告文メーカー｜オーナー向け週報の無料ひな形</title>
+<meta name="description" content="問い合わせ・内見・申込の件数と次の対応を入力し、賃貸オーナー向けの週次報告文を作成。内見ゼロ・初内見・申込ありの例文を無料で試せます。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://kamontakuya.github.io/portfolio/report/">
+<meta property="og:title" content="募集報告文メーカー｜賃貸管理の無料ツール">
+<meta property="og:description" content="内見ゼロの週も、次の一手が伝わる報告文に。1室分の件数と対応予定から、メール用の下書きを作れます。">
+<meta property="og:url" content="https://kamontakuya.github.io/portfolio/report/"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://kamontakuya.github.io/portfolio/report/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="内見0件の週、どう報告する？　募集報告文メーカー">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"募集報告文メーカー","url":"https://kamontakuya.github.io/portfolio/report/","inLanguage":"ja","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#102e48;font:16px/1.75 'Yu Gothic Medium','Meiryo',sans-serif}main,header{max-width:1000px;padding:0 5%;margin:auto;box-sizing:content-box}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-block:22px;border-bottom:1px solid #d3dfdc;font-size:13px;letter-spacing:.06em}header b{letter-spacing:.13em}a{color:#006d61;text-underline-offset:4px}h1{font-size:clamp(25px,4vw,39px);letter-spacing:.025em;line-height:1.4;margin:5px 0 12px}h2{margin:0 0 18px;font-size:20px}p{margin:6px 0}small,.sub{color:#456170;font-size:13px}strong{display:block;color:#007662;font-size:13px;letter-spacing:.08em;margin-top:26px}nav{justify-content:flex-start;margin:24px 0 14px;font-size:14px}button,input,textarea{border:1px solid #b5c8c6;font:inherit;border-radius:8px;color:inherit;background:white;padding:8px 13px}button{cursor:pointer;font-weight:bold}button:hover,button[aria-pressed=true]{background:#d9f3e9;color:#006453;border-color:#008366}button:focus-visible,input:focus,textarea:focus,a:focus-visible{outline:3px solid #db9827;outline-offset:2px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{background:#fff;border-radius:16px;padding:clamp(18px,3vw,30px);min-width:0;border:1px solid #dbe4e3}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:14px;font-weight:600;min-width:0}input,textarea{width:100%;margin-top:5px;font-size:16px;font-weight:400;padding:8px 10px}textarea{resize:vertical;line-height:1.8}input{font-variant-numeric:tabular-nums}#preview{background:#102e48;color:#fff;display:flex;flex-direction:column}#preview h2{margin:0}#preview small{color:#c3d6de}#copy{background:#9af0d0;color:#0b3a38;border:0;width:100%;padding:12px;margin-top:auto}#copy:disabled{opacity:.6}#letter{width:100%;background:transparent;color:#fff;padding:0;border:0;line-height:1.95;margin:17px 0 10px;min-height:202px;font-size:17px}#change{color:#9af0d0;font-weight:bold}#status{min-height:25px;font-size:13px;color:#fbe4b2}.foot{margin:34px 0}.foot a{background:#fff;padding:18px 21px;border:1px solid #cfdfdc;border-radius:12px;display:block;text-decoration:none}.foot b{display:block;text-decoration:underline;text-underline-offset:4px}.foot small{display:block;margin-top:6px}.foot a:hover{border-color:#008366}.label{margin-top:14px}.tag{font-size:12px;background:#dbefe8;border-radius:4px;padding:2px 7px;color:#005e52}footer{margin:20px 0 40px;font-size:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}nav{gap:7px}nav span{width:100%}nav button{padding:6px 10px;font-size:13px}header{padding-block:14px}.fields{gap:10px}#letter{font-size:16px}h1{font-size:26px}.fields label{font-size:13px}}
+</style>
+<header><b>KAMON DESIGN</b><span class="tag">無料・登録不要</span></header>
+<main>
+<strong>賃貸管理　／　オーナー様への週報</strong>
+<h1>今週の募集状況を、<wbr>ひと目で伝える。</h1>
+<p>1室分の数字と次の対応を入れると、メールに貼れる報告文ができます。</p>
+<p class="sub">入力内容はこのページ内だけで処理します。個人名や住所は入力しないでください。</p>
+<nav aria-label="架空の例を選択"><span>架空の例で試す</span><button data-i="0">内見ゼロ</button><button data-i="1">初めての内見</button><button data-i="2">申込あり</button></nav>
+<div class="grid">
+<section>
+<h2>01　1室の記録</h2>
+<div class="fields">
+<label>号室<input id="room" maxlength="10" autocomplete="off" placeholder="例 502"></label>
+<label>今週の問い合わせ<input id="inq" inputmode="numeric" maxlength="5"></label>
+<label>前週の内見<input id="prev" inputmode="numeric" maxlength="5" placeholder="任意"></label>
+<label>今週の内見<input id="now" inputmode="numeric" maxlength="5"></label>
+<label>今週の申込<input id="app" inputmode="numeric" maxlength="5" placeholder="任意"></label>
+<label>次回報告日<input id="next" maxlength="16" placeholder="例 来週金曜日"></label>
+</div>
+<label class="label">次の対応（例文は実際の予定に合わせて変更）<textarea id="action" rows="2" maxlength="180"></textarea></label>
+<small>前週と日数が違う場合は前週欄を空欄に。0件と未入力は区別します。</small>
+</section>
+<section id="preview">
+<div class="row"><h2>02　報告文</h2><span id="change"></span></div>
+<textarea aria-label="コピー用報告文" id="letter" readonly rows="7"></textarea>
+<small>送信前に件数と対応予定をご確認ください。</small>
+<div role="status" id="status"></div>
+<button id="copy">報告文をコピー</button>
+</section>
+</div>
+<div class="foot">
+<h2>複数の部屋を、毎週まとめる方へ</h2>
+<div class="grid">
+<a href="https://kamon-design.booth.pm/items/9529632" target="_blank" rel="noopener noreferrer"><b>標準版の出力見本を見る ↗</b><small>BOOTH　買い切り 5,980円<br>Excel・CSVからオーナーごとにA4の報告書を作成。Windows 11のEdge・Chrome用。</small></a>
+<a href="https://coconala.com/services/4618852" target="_blank" rel="noopener noreferrer"><b>自社の集計表に合わせて相談する ↗</b><small>ココナラ　個別制作 33,000円<br>列名や社名、ロゴを自社仕様に。相談時は架空の記入例をご用意ください。</small></a>
+</div>
+</div>
+<footer><a href="https://note.com/just_crab8187/n/n0234cd0873c6" target="_blank" rel="noopener noreferrer">解説を読む　内見8件でも見落とす「0件の部屋」 ↗</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), keys=['room','inq','prev','now','app','next','action'];
+const examples=[
+['502',2,1,0,0,'来週金曜日','お問い合わせいただいた方に、内見のご希望日時を改めて伺います。'],
+['203',3,0,1,0,'来週金曜日','初めて内見された方に、室内の印象と気になる点を伺います。'],
+['301',8,3,4,1,'来週金曜日','申込書の記入内容を確認し、手続きの進み具合をお知らせします。']];
+const buttons=[...document.querySelectorAll('nav button')];
+const letter=el('letter'),statusLine=el('status'),copy=el('copy');
+function update(index=-1){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ const [r,q,p,n,a,d,t]=keys.map(k=>el(k).value.trim().normalize('NFKC'));
+ const room=r.replace(/号室$/,'').trim();
+ const valid=room && /^\d+$/.test(q)&&/^\d+$/.test(n)&&/^\d*$/.test(a)&&/^\d*$/.test(p);
+ copy.disabled=!valid;el('change').textContent='';letter.value='';
+ if(!valid){statusLine.textContent='号室と今週の問い合わせ・内見を入力してください。件数は0以上の整数です。';return}
+ statusLine.textContent='';
+ let view='内見は'+Number(n)+'件でした。';
+ if(p!==''){
+ const delta=Number(n)-Number(p);
+ el('change').textContent='内見　前週比 '+(delta>0?'+':'')+delta+'件';
+ view=delta===0?'内見は前週と同じ'+Number(n)+'件でした。':'内見は前週の'+Number(p)+'件から'+Number(n)+'件に'+(delta>0?'増えました。':'減りました。');
+ }
+ const todo=t&&!/[。！？!?]$/.test(t)?t+'。':t;
+ letter.value=room+'号室の今週の募集状況をご報告します。\nお問い合わせは'+Number(q)+'件、'+view+(a!==''?'お申し込みは'+Number(a)+'件でした。':'')+(todo?'\n\n'+todo:'')+(d?'\n次回は'+d+'にご報告します。':'');
+ letter.style.height='auto';letter.style.height=letter.scrollHeight+6+'px';
+}
+function choose(i){keys.forEach((k,j)=>el(k).value=examples[i][j]);update(i)}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+keys.forEach(k=>el(k).oninput=()=>update());
+copy.onclick=async()=>{if(copy.disabled)return;try{await navigator.clipboard.writeText(letter.value);statusLine.textContent='コピーしました。'}catch{letter.focus();letter.select();statusLine.textContent='選択した文章を手動でコピーしてください。'}};
+choose(0);
+</script>
+</html>
