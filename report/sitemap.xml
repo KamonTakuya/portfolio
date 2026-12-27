@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url><loc>https://kamontakuya.github.io/portfolio/report/</loc></url>
+<url><loc>https://kamontakuya.github.io/portfolio/report/examples/</loc></url>
+<url><loc>https://kamontakuya.github.io/portfolio/report/howto/</loc>
+<video:video>
+<video:thumbnail_loc>https://kamontakuya.github.io/portfolio/report/howto/cover.png</video:thumbnail_loc>
+<video:title>内見ゼロの週の報告メール｜募集報告文メーカーの使い方</video:title>
+<video:description>架空の502号室で、問い合わせ数と内見数を確認し、次の対応と報告日を入力して週報をコピーする操作例。</video:description>
+<video:content_loc>https://kamontakuya.github.io/portfolio/report/howto/demo.mp4</video:content_loc>
+<video:duration>23</video:duration>
+<video:publication_date>2026-12-27T15:37:22+09:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+</video:video></url>
+</urlset>
