@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>賃貸2物件の家賃・管理費を比較｜月額差と内見後のメール例文</title>
+<meta name="description" content="家賃と管理費・共益費を2物件分入力し、月々の差額と内見後の連絡文を無料作成。空欄は確認中として扱い、0円と区別します。マイソク・物件比較表・オーナー報告書の見本も掲載。">
+<link rel="canonical" href="https://kamontakuya.github.io/portfolio/tools/compare/">
+<meta property="og:title" content="家賃だけならA。管理費を入れると？｜賃貸2物件の月額比較">
+<meta property="og:image" content="https://kamontakuya.github.io/portfolio/tools/compare/comparison.png">
+<meta property="og:url" content="https://kamontakuya.github.io/portfolio/tools/compare/">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+input{text-align:right;font-variant-numeric:tabular-nums;min-width:0}
+.pair>div{min-width:0}.pair h3{border-bottom:2px solid #1e7a69;margin:14px 0 0;padding-bottom:6px}
+#diff{font-size:clamp(22px,3vw,29px);font-weight:bold;line-height:1.5;margin-bottom:15px}
+#sum{border-block:1px solid #638684;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:14px 0}
+#sum strong{font-size:19px;color:#adf4e0;display:block}
+#draft{font-size:15px}#error{color:#963724;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.cards img{width:100%;height:auto;display:block;border-radius:6px}.cards h3{line-height:1.45;margin:16px 0 6px;font-size:20px}
+.cards .box{display:flex;flex-direction:column;padding:18px}.cards p{font-size:15px;margin:6px 0 16px}
+.cards nav{margin-top:auto;display:grid;gap:10px}.cards nav a{display:block;font-size:14px;line-height:1.6}
+.cards .btn{text-align:center;padding:11px 5px}.cards nav a:last-child{text-align:center}
+.section-title{margin:40px 0 8px}.sub{margin:0 0 18px;color:#435e59}
+@media(max-width:820px){.cards{grid-template-columns:1fr}.cards img{max-width:410px;margin:auto}}
+@media(max-width:420px){.pair{gap:9px}.pair label{font-size:13px}.pair input{padding-inline:7px}}
+@media print{.cards,.sub,.section-title,.intro,.actions,footer,header{display:none}#sum strong{color:#111}}
+</style></head><body>
+<header><b><a href="../../">KAMON DESIGN</a></b><a href="../">無料ツール一覧 →</a></header>
+<main>
+<section class="intro"><span class="eyebrow">賃貸仲介　／　登録不要・無料</span>
+<h1>家賃と管理費を合わせて、<wbr>月いくら？</h1>
+<p>内見した2物件の費用を比べて、そのままお客様への案内文に。見本ではAの家賃が2,000円低くても、管理費を足すとBのほうが月1,000円低くなります。</p>
+<p><a href="#examples">マイソク・比較表・募集報告書の見本を見る ↓</a></p></section>
+<div class="grid"><section class="box"><h2>毎月の費用を入力</h2>
+<p class="example" id="state">架空の金額を表示中</p>
+<div class="pair">
+<div><h3>物件A</h3><label for="ar">家賃（円）</label><input id="ar" value="80000" inputmode="numeric" autocomplete="off"><label for="af">管理費等（円）</label><input id="af" value="6000" inputmode="numeric" autocomplete="off"></div>
+<div><h3>物件B</h3><label for="br">家賃（円）</label><input id="br" value="82000" inputmode="numeric" autocomplete="off"><label for="bf">管理費等（円）</label><input id="bf" value="3000" inputmode="numeric" autocomplete="off"></div>
+</div><p class="help">管理費・共益費の月額合計を入力してください。家賃に含まれる場合は0、未確認なら空欄にします。</p><p id="error" role="alert"></p>
+<div class="actions"><button class="lite" id="clear">入力をクリア</button><button class="lite" id="reset">見本に戻す</button></div>
+<small>初期費用、更新料、駐車場代などは含みません。金額はこのブラウザ内で計算し、サイトには送信しません。</small></section>
+<section class="box result"><span class="eyebrow">家賃 ＋ 管理費等</span><div aria-live="polite"><div id="diff"></div>
+<div id="sum"><div>物件A<strong id="left"></strong></div><div>物件B<strong id="right"></strong></div></div></div>
+<pre id="draft"></pre><div class="actions"><button id="copy">案内文をコピー</button></div><span id="msg" role="status" class="linknote"></span><small>自動送信はしません。送る前にA・Bを物件名に変更し、最新の募集条件と照合してください。</small></section></div>
+<h2 class="section-title" id="examples">どの資料を作りたいですか？</h2>
+<p class="sub">画像を押すと架空の制作見本が開きます。繰り返し使う買い切り版と、個別制作の違いを比べられます。</p>
+<div class="cards">
+<article class="box"><a href="listing.png" target="_blank" rel="noopener"><img src="listing.png" alt="賃貸マイソクの制作見本を拡大"></a><h3>内見前に渡すマイソク</h3><p>写真・間取図・物件条件をA4に。個別制作は1物件・片面1案で、PDF・PNGと編集用HTMLをお渡しします。</p>
+<nav><a href="../listing/">無料で依頼文をまとめる →</a><a class="btn" href="https://coconala.com/services/4616795">1物件を依頼　11,000円 ↗</a><a href="https://kamon-design.booth.pm/items/9519311?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=compare&amp;utm_content=listing">自分で作る　4,980円 ↗</a></nav></article>
+<article class="box"><a href="comparison.png" target="_blank" rel="noopener"><img src="comparison.png" alt="2〜3物件の内見レター比較表見本を拡大"></a><h3>内見後に送る比較表</h3><p>2〜3物件の月額・一時金・希望期間の費用を一覧に。個別制作では自社ロゴやCSVの見出しに対応します。</p>
+<nav><a class="btn" href="https://kamon-design.booth.pm/items/9528041?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=compare&amp;utm_content=letter">内見レター　1,980円 ↗</a><a href="https://coconala.com/services/4618657">自社用の制作を依頼　22,000円 ↗</a></nav></article>
+<article class="box"><a href="report.png" target="_blank" rel="noopener"><img src="report.png" alt="オーナー向け募集活動報告書の法人版見本を拡大"></a><h3>オーナーへの募集報告</h3><p>反響・内見・申込と次の対応を整理。手元の集計表に合わせたい場合は、個別制作で対応範囲を相談できます。</p>
+<nav><a href="../../report/">無料で週報文を作る →</a><a class="btn" href="https://kamon-design.booth.pm/items/9529632?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=compare&amp;utm_content=report">募集レポート　5,980円 ↗</a><a href="https://coconala.com/services/4618852">個別制作を相談　33,000円 ↗</a></nav></article>
+</div>
+<p class="notice">買い切り版はBOOTH、個別制作はココナラでご案内します。販売ツールはWindows 11向けです。購入前に各ページで対応環境と仕様をご確認ください。</p>
+</main><footer><a href="../listing/">物件資料の依頼文を作る</a><a href="../../report/rates/">内見率・申込率を計算する</a></footer><script src="compare.js"></script></body></html>
