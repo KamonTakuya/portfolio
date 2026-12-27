@@ -6,7 +6,7 @@
 <meta name="description" content="不動産の募集図面をA4にまとめる前に、写真、間取り図、費用、会社情報の準備を確認。賃貸と売買の完成例を見ながら不足項目をコピー・印刷できます。登録不要。">
 <link rel="canonical" href="https://kamontakuya.github.io/portfolio/tools/listing/guide.html">
 <meta property="og:title" content="マイソクをA4一枚に。賃貸・売買の見本と無料チェックリスト">
-<meta property="og:image" content="https://kamontakuya.github.io/portfolio/tools/compare/listing.png">
+<meta property="og:image" content="https://kamontakuya.github.io/portfolio/tools/listing/maisoku-cover.png">
 <link rel="stylesheet" href="../style.css">
 <style>
 .intro h1{font-size:clamp(29px,4.2vw,46px)}
@@ -25,13 +25,13 @@ main input:is([type=checkbox],[type=radio]){width:20px;height:20px;accent-color:
 h3{margin:12px 0 6px}small{display:block;margin:12px 0}.buy a{display:block;margin:12px 0;font-size:18px}.buy p{font-size:15px}.buy .box:first-child{background:#edf5ef}
 @media(max-width:740px){.cols{grid-template-columns:1fr}.intro h1{line-height:1.45}}
 @media print{header,footer,.intro,.examples,.buy,.actions,#status,.skip{display:none!important}body{background:white}main{width:100%}#check label{padding:6px 0}.box{padding:8px}#todo{font-size:13px}}
-</style></head>
+#route button{background:#f4f7f6;color:#18443b;border:1px solid #a6bdb4;font-size:15px;padding:11px 14px}#route button[aria-pressed=true]{background:#10463c;color:white}#choice p{font-size:16px}#choice a{font-size:16px}.buy a{overflow-wrap:anywhere}#ready,#choose{scroll-margin-top:18px}</style></head>
 <body><header><b><a href="../../">KAMON DESIGN</a></b><a href="../">無料ツール一覧 →</a></header>
 <main>
 <div class="intro"><span class="eyebrow">不動産仲介　／　賃貸・売買の募集図面</span>
 <h1>マイソクの作り方。<br>何を、どこに載せる？</h1>
 <p>内見前に渡す物件資料を、A4一枚にまとめるための手順です。最初に写真と金額で候補を絞り、次に図面と条件を照合できるように並べます。</p>
-<p><a href="#ready">準備できていない資料を洗い出す ↓</a></p></div>
+<p><a href="#ready">無料チェックリストを使う ↓</a>　<a href="#choose">制作方法と料金を比べる ↓</a></p></div>
 <section class="examples"><h2>賃貸と売買の完成見本</h2><p>どちらも架空の物件です。画像を押すと拡大できます。</p>
 <div class="cols" style="margin-top:14px">
 <figure class="sample"><a href="../compare/listing.png"><img src="../compare/listing.png" alt="賃貸のマイソク見本。室内写真の下に賃料12.8万円、1LDK、46.20㎡"></a><figcaption><strong>賃貸なら、月々の負担を読み取りやすく</strong>賃料12.8万円のすぐ下で管理費を確認できるようにします。敷金・礼金は毎月かかる費用と分けて記載します。</figcaption></figure>
@@ -47,10 +47,13 @@ h3{margin:12px 0 6px}small{display:block;margin:12px 0}.buy a{display:block;marg
 <div class="actions"><button id="copy" type="button">確認メモをコピー</button><button id="print" class="lite" type="button">印刷する</button></div>
 <p id="status" role="status"></p><small>チェックはこの画面内だけで使います。表示事項の審査機能はありません。掲載前に物件と媒体に応じた表示内容を担当者が確認してください。</small>
 <noscript>チェック機能にはJavaScriptが必要です。</noscript></section>
-<section class="buy"><h2>この見本のような物件資料を作るには</h2>
-<div class="cols"><div class="box"><span class="eyebrow">1物件分を依頼する</span><p>支給資料からA4片面を1案制作。配布用PDF、確認用PNG、編集用HTMLと操作メモをお渡しします。</p>
+<section class="buy" id="choose"><h2>制作を頼む？　自社で作る？</h2>
+<div class="box" style="margin-bottom:16px"><p>今の状況に合うものを選ぶと、次に確認することを表示します。</p>
+<div class="pick" id="route" role="group" aria-label="制作方法を選ぶ"><button type="button" data-kind="request" aria-pressed="false">1物件を仕上げてほしい</button><button type="button" data-kind="own" aria-pressed="false">自社で繰り返し作りたい</button><button type="button" data-kind="prep" aria-pressed="false">素材がそろっていない</button></div>
+<div aria-live="polite" id="choice"><p>まずは下の2つの方法を比較できます。ここで注文や送信は行われません。</p></div></div>
+<div class="cols"><div class="box" id="request"><span class="eyebrow">1物件分を依頼する</span><p>支給資料からA4片面を1案制作。写真・間取図の配置、会社ロゴと配色の調整、軽微な修正をまとめて2回まで。配布用PDF、確認用PNG、編集用HTMLと操作メモをお渡しします。</p>
 <a href="https://coconala.com/services/4616795">ココナラで制作内容を見る · 11,000円 ↗</a><a href="./">無料で依頼文をまとめる →</a></div>
-<div class="box"><span class="eyebrow">自社で複数物件を作る</span><p>Windows 11向けの買い切りツール「物件メーカー」。写真や条件を自分で差し替えて使う方向けです。購入前に動作環境をご確認ください。</p>
+<div class="box" id="own"><span class="eyebrow">自社で複数物件を作る</span><p>Windows 11向けの買い切りツール「物件メーカー」。写真や条件を自分で差し替えて使う方向けです。同梱のExcel・CSVひな形から情報を取り込めます。出力は1件ずつです。スマホ・Macは動作保証外です。</p>
 <a href="https://kamon-design.booth.pm/items/9519311?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=maisoku_guide">BOOTHで仕様を見る · 4,980円 ↗</a></div></div>
 </section>
 <p class="skip"><a href="../compare/?from=maisoku">内見後はこちら。賃貸2物件の月額を比べて案内文を作る →</a></p>
@@ -75,4 +78,19 @@ el('ready').addEventListener('change',switchForm)
 el('copy').onclick=async()=>{const memo=el('todo').textContent;try{await navigator.clipboard.writeText(memo);el('status').textContent='確認メモをコピーしました。'}catch{let r=document.createRange();r.selectNodeContents(el('todo'));let sel=getSelection();sel.removeAllRanges();sel.addRange(r);el('status').textContent='選択されたメモをコピーしてください。'}}
 el('print').onclick=()=>window.print()
 switchForm()
+
+const choices={
+ request:['1物件の制作を相談','元資料、使用できる写真と間取図、希望納期をご用意ください。完成後に自社で金額を変える場合は、編集用HTMLをWindows 11のEdgeまたはChromeで使えます。','ココナラで納品内容を確認する（11,000円）','#request a'],
+ own:['物件メーカーで自作','Windows 11のEdgeまたはChromeで、賃貸・売買マンション用の固定レイアウトを使います。写真と間取図、または写真2枚を用意できる方向けです。','BOOTHで必要な環境を確認する（4,980円）','#own a'],
+ prep:['まずは不足項目を確認','上の無料チェックリストで確認済みの項目を選び、残りをコピーすると、担当者への確認に使えます。購入は不要です。','チェックリストに戻る',null]
+}
+for(const b of document.querySelectorAll('#route button'))b.onclick=()=>{
+ const [title,msg,action,selector]=choices[b.dataset.kind]
+ for(const t of document.querySelectorAll('#route button'))t.setAttribute('aria-pressed',String(t===b))
+ const heading=document.createElement('h3'),p=document.createElement('p'),a=document.createElement('a')
+ heading.textContent=title;p.textContent=msg;a.textContent=action
+ a.href=selector?document.querySelector(selector).href:'#ready'
+ if(b.dataset.kind==='own'){const u=new URL(a.href);u.searchParams.set('utm_content','chooser');a.href=u.href}
+ el('choice').replaceChildren(heading,p,a)
+}
 </script></body></html>
