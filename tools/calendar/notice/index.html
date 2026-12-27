@@ -1,0 +1,52 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年末年始・臨時休業のお知らせを無料作成｜A4貼り紙とSNS用の例文</title>
+<meta name="description" content="休業期間と営業再開日を曜日入りで表示。お店の名前を入れて店頭用の貼り紙をA4印刷し、同じ内容をSNSの文章にもできます。登録不要。">
+<link rel="canonical" href="https://kamontakuya.github.io/portfolio/tools/calendar/notice/">
+<link rel="stylesheet" href="../../style.css"><style>
+#sheet{container-type:inline-size;background:white;color:#153e39;text-align:center;aspect-ratio:210/297;padding:7%;border:1px solid #dfdfd3}
+#poster{border:1.2cqw double;padding:7cqw 2cqw;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;line-height:1.45}
+#poster h2{font-family:"Yu Mincho",serif;font-size:6.3cqw;margin:0}
+#range{font-size:8.7cqw;white-space:pre-line;line-height:1.35}
+#poster p{font-size:4.4cqw}#poster b{font-size:5.4cqw;max-width:95%;overflow-wrap:anywhere}
+#resume{border-block:1px solid;padding:3cqw 0;width:90%;color:#933923;font-size:6.5cqw;white-space:pre-line;font-weight:bold}
+#error{color:#912513}#copytext{min-height:11em;font-size:15px}
+@page{size:A4 portrait;margin:0}
+@media print{html,body,main,.grid{width:100%;margin:0;background:white}#sheet{width:209mm;height:295mm;border:0;margin:auto}#sheet[hidden]{display:none}}
+</style></head><body>
+<header><b><a href="../../../">KAMON DESIGN</a></b><a href="../">月間カレンダーを作る →</a></header>
+<main><section class="intro"><span class="eyebrow">店舗の営業案内　／　登録不要・無料</span><h1>休業のお知らせを、店頭とSNSに。</h1>
+<p>年末年始や臨時休業の貼り紙とお知らせ文を一度に作れます。見本を自店の予定に書き換えてください。入力内容はブラウザ内で処理します。</p></section>
+<div class="grid"><section class="box">
+<label for="kind">お知らせの種類</label><select id="kind"><option>年末年始休業</option><option>臨時休業</option><option>夏季休業</option><option>連休</option></select>
+<label for="shop">店名（24文字まで）</label><input id="shop" maxlength="24" value="喫茶 青葉">
+<label for="from">休み始め</label><input type="date" id="from" min="2000-01-01" max="2099-12-31" value="2026-12-30">
+<label for="to">休みの最終日（当日も休業）</label><input type="date" id="to" min="2000-01-01" max="2099-12-31" value="2027-01-04">
+<label for="time">翌日の営業開始時刻</label><input type="time" id="time" value="10:00">
+<p id="error" role="status"></p><div class="actions"><button id="print">A4印刷・PDF保存</button><button id="copy" class="lite">投稿文をコピー</button></div>
+<small>印刷は縦向きで、ヘッダーとフッターをオフにしてください。定休日も含めた連続休業に使えます。</small>
+<label for="copytext">SNS用のお知らせ文</label><textarea readonly id="copytext"></textarea></section>
+<div id="sheet"><div id="poster"><h2 id="title"></h2><p>いつもご利用いただき<br>ありがとうございます。</p><strong id="range"></strong><div id="resume"></div><p>皆さまのご来店を<br>心よりお待ちしております。</p><b id="name"></b></div></div></div>
+<section class="sales box"><h2>次は、ひと月のお休みを一覧に。</h2><p>定休日や臨時休業を入れた月間画像も無料で作れます。お店の予定に合わせて12か月分をまとめて制作するご依頼も承ります。</p>
+<a class="btn" href="../">無料で営業日カレンダーを作る →</a><a href="https://coconala.com/services/4621250">年間制作を見る（13,000円）↗</a></section></main>
+<footer><a href="../guide/">カフェ・美容室・パン屋の見本</a><a href="../../">無料ツール一覧</a></footer>
+<script>
+const el=id=>document.getElementById(id),day=d=> (d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+'日月火水木金土'[d.getUTCDay()]+'）'
+function show(){
+ const a=el('from').valueAsDate,b=el('to').valueAsDate,t=el('time').value,s=el('shop').value.trim(),h=el('kind').value+'のお知らせ'
+ const bad=!a||!b||!t||!s||!['from','to','time'].every(i=>el(i).validity.valid)?'店名・日付・時刻を確認してください。':b<a?'休みの最終日を開始日以降にしてください。':b-a>86400000*365?'休業期間は1年以内にしてください。':''
+ el('error').textContent=bad
+ el('copy').disabled=el('print').disabled=el('sheet').hidden=!!bad
+ el('copytext').value=''
+ if(bad)return
+ const next=new Date(+b+86400000),period=+a===+b?day(a):day(a)+'\n〜\n'+day(b)
+ el('name').textContent=s
+ el('title').textContent=h
+ el('range').textContent=period
+ el('resume').textContent=day(next)+'\n'+t+' より営業'
+ el('copytext').value='【'+s+'｜'+h+'】\nいつもありがとうございます。\n'+a.getUTCFullYear()+'年'+day(a)+(+a===+b?'は':'から'+(a.getUTCFullYear()===b.getUTCFullYear()?'':b.getUTCFullYear()+'年')+day(b)+'まで')+'お休みいたします。\n'+day(next)+t+'から営業いたします。\n皆さまのご来店を心よりお待ちしております。'
+}
+document.addEventListener('input',show)
+el('print').onclick=()=>window.print()
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('copytext').value);el('error').textContent='コピーしました。'}catch{el('copytext').select();el('error').textContent='選択した文章をコピーしてください。'}}
+show()
+</script></body></html>
