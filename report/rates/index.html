@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>賃貸の内見率・申込率を計算｜問い合わせからの歩留まり計算ツール</title>
+<meta name="description" content="問い合わせ、内見、申込の3つの数から賃貸の内見率・申込率を無料で計算。計算式や分母が0件の場合の考え方、オーナー向けの報告文例も紹介します。登録不要。">
+<link rel="canonical" href="https://kamontakuya.github.io/portfolio/report/rates/">
+<meta property="og:title" content="賃貸の内見率・申込率をその場で計算">
+<meta property="og:description" content="3つの数字で、問い合わせから申込までの流れを確認。無料・登録不要。">
+<meta property="og:url" content="https://kamontakuya.github.io/portfolio/report/rates/">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f5;color:#112f47;font:16px/1.7 system-ui,"Yu Gothic",sans-serif}main,header,footer{width:min(92%,900px);margin:auto}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header,footer{padding:20px 0;font-size:14px}header b{letter-spacing:.1em}a{color:#006452;font-weight:700;text-underline-offset:4px}h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,40px);line-height:1.35;margin-bottom:12px;letter-spacing:.01em}h2{font-size:20px;line-height:1.6}section{background:white;border-radius:20px;margin:16px 0;padding:clamp(18px,4vw,36px)}section p{margin:10px 0}small,.small{font-size:14px;color:#466077}.fields,.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px)}label{font-size:clamp(14px,2vw,17px);font-weight:bold}input{display:block;width:100%;font:600 23px/1.5 system-ui;padding:8px 10px;margin:6px 0 0;border:1px solid #8099a3;border-radius:9px;color:#12354c;background:#f8fcfc}input[aria-invalid=true]{border:2px solid #ad3900}button,.cta{line-height:1.5;font-family:inherit;font-weight:700;cursor:pointer;border:1px solid #c8dad6;color:#006452;background:white;padding:10px 14px;border-radius:9px;font-size:14px}.cta{display:inline-block;background:#9cecd6;border:0;color:#112f47;font-size:16px;text-decoration:none;padding:12px 18px}button:hover{background:#e9f8f5}.cta:hover{background:#afffe7}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #df8325;outline-offset:3px}.row{margin-top:14px;justify-content:flex-start}#notice{min-height:24px;margin:12px 0 0;font-size:14px;color:#47687a}#notice.bad{color:#993510;font-weight:bold}.dark{background:#112f47;color:white}.dark small,.dark a:not(.cta){color:#c3e2ee}.stats strong{display:block;font-size:clamp(21px,4vw,36px);color:#9cecd6;font-variant-numeric:tabular-nums}.track{height:6px;background:#486077;border-radius:4px;margin:8px 0}.track i{display:block;height:100%;border-radius:4px;background:#9cecd6}.stat{min-width:0}.stat b{font-size:15px}.stat small{font-size:13px}#advice{border-top:1px solid #47627a;padding-top:16px;margin:20px 0 0}.dark .row{gap:16px}.intro{font-weight:bold;color:#006452;letter-spacing:.07em;font-size:14px;margin:12px 0}details{margin:12px 0}summary{font-weight:700;cursor:pointer}footer{padding-top:0}
+@media(max-width:620px){.stats{grid-template-columns:1fr;gap:12px}.stat{display:grid;grid-template-columns:1fr auto;align-items:center}.stat small{grid-row:2;grid-column:1}.stat strong{grid-column:2;grid-row:1/3;font-size:26px}.track{grid-column:1/3;margin:6px 0 0}header{font-size:12px}input{font-size:18px;padding:9px 5px}label{font-size:13px}.row{gap:6px}button{padding:10px}.dark .row{align-items:flex-start;flex-direction:column}section{margin:12px 0}}
+</style></head>
+<body>
+<header><b>KAMON DESIGN</b><a href="../">無料の報告文メーカー →</a></header>
+<main>
+<p class="intro">賃貸管理　／　無料・登録不要</p>
+<h1>内見率・申込率を計算する</h1>
+<p>同じ物件に問い合わせた方のうち、何組が内見し、その後何組が申し込んだかを入力します。重複は1組にまとめてください。</p>
+<section aria-label="集計対象の入力">
+<div class="fields">
+<label>問い合わせ<input id="q" inputmode="numeric" autocomplete="off" value="12" aria-label="問い合わせの組数"></label>
+<label>うち内見<input id="v" inputmode="numeric" autocomplete="off" value="4" aria-label="問い合わせたうち内見した組数"></label>
+<label>うち申込<input id="a" inputmode="numeric" autocomplete="off" value="1" aria-label="内見したうち申し込んだ組数"></label>
+</div>
+<div class="row"><button id="clear">入力をクリア</button><button id="sample">架空の例に戻す</button><button id="zero">内見ゼロの例</button></div>
+<p id="notice" role="status"></p>
+</section>
+<section class="dark" aria-label="計算結果" aria-live="polite">
+<div class="stats">
+<div class="stat"><b>内見率</b><strong>—</strong><small>内見 ÷ 問い合わせ</small><div class="track"><i></i></div></div>
+<div class="stat"><b>内見後の申込率</b><strong>—</strong><small>申込 ÷ 内見</small><div class="track"><i></i></div></div>
+<div class="stat"><b>問い合わせからの申込率</b><strong>—</strong><small>申込 ÷ 問い合わせ</small><div class="track"><i></i></div></div>
+</div>
+<p id="advice"></p>
+<div class="row"><a class="cta" id="write" href="../">無料で報告文を作る →</a><a href="../examples/">状況別の文例6選</a></div>
+<p><small>報告文メーカーでは実際の週ごとの件数を入力してください。ここで入力した数値は保存・送信しません。</small></p>
+</section>
+<section>
+<h2>内見率と申込率の計算例</h2>
+<p>問い合わせ12組のうち4組が内見し、そのうち1組が申し込んだ場合、内見率は4÷12×100で33.3%。内見後の申込率は1÷4×100で25%、問い合わせからの申込率は1÷12×100で8.3%です。</p>
+<details><summary>内見ゼロなら申込率も0%？</summary><p>内見が0組なら、内見を分母とする申込率は計算できないため「—」と表示します。内見を省略した申込は、この計算とは分けて記録してください。</p></details>
+<details><summary>今週の問い合わせ数と内見数をそのまま使える？</summary><p>先週の問い合わせから今週の内見に進んだ方がいる場合、対象が異なります。計算には同じ対象者を追った数を使い、週報では各週に発生した件数を示しましょう。</p></details>
+<a href="../howto/">23秒の動画で週報の作り方を見る →</a>
+</section>
+<section><h2>複数の部屋の週報をまとめたい方へ</h2>
+<p>集計したExcel・CSVから、閲覧・問い合わせ・内見・申込の件数をオーナー別のA4報告書にまとめられます。</p>
+<a href="https://kamon-design.booth.pm/items/9529632?utm_source=report_rates&amp;utm_medium=referral&amp;utm_campaign=owner_report">BOOTHで出力見本を見る（買い切り5,980円）↗</a><p class="small">Windows 11のEdge・Chrome用</p></section>
+</main>
+<footer><a href="../">募集報告文メーカー</a><button id="share">計算ページのURLをコピー</button><span id="status" role="status" style="overflow-wrap:anywhere"></span></footer>
+<script>
+const get=id=>document.getElementById(id), inputs=['q','v','a'].map(get), outputs=[...document.querySelectorAll('.stat')];
+function update(example=false){
+const data=inputs.map(el=>el.value.trim().replace(/[０-９]/g,s=>String.fromCharCode(s.charCodeAt(0)-65248)));
+const [q,v,a]=data.map(Number);
+const invalid=data.map(x=>x!==''&&!/^\d{1,6}$/.test(x));
+const blank=data.some(x=>x==='');
+let error=invalid.some(Boolean)?'0〜999999の整数を入力してください。':'';
+if(!error&&!blank){
+ if(v>q){invalid[1]=true;error='内見した組数が問い合わせを超えています。集計対象を確認してください。'}
+ else if(a>v){invalid[2]=true;error='申込が内見を超えています。内見を経た申込だけを入力してください。'}
+}
+inputs.forEach((el,i)=>el.setAttribute('aria-invalid',String(invalid[i])));
+get('notice').className=error?'bad':'';
+get('notice').textContent=error||(blank?'3項目を入力してください。0組の場合は0を入力します。':example?'架空の入力例です。数字を変えると自動で再計算します。':'集計単位は組です。割合は小数第1位まで表示します。');
+[[v,q],[a,v],[a,q]].forEach(([num,den],i)=>{
+const r=(!error&&!blank&&den>0)?num/den*100:null;
+outputs[i].querySelector('strong').textContent=r===null?'—':r>0&&r<0.05?'<0.1%':r<100&&r>=99.95?'>99.9%':Number(r.toFixed(1))+'%';
+outputs[i].querySelector('i').style.width=(r||0)+'%';
+});
+let msg='',link='../';
+if(error||blank)msg='入力がそろうと、ここに確認のポイントが表示されます。';
+else if(!q){msg='問い合わせがないため割合は計算できません。掲載開始日と検索結果での表示を確認しましょう。';link+='?example=no-inquiries'}
+else if(!v){msg='内見後の申込率は分母が0組のため計算できません。希望日時や鍵の手配状況を確認しましょう。';link+='?example=no-viewings'}
+else if(!a){msg='内見後に気になった点や、追加で必要な資料がないか確認しましょう。';link+='?example=considering'}
+else {msg='内見した'+v+'組のうち'+a+'組が申し込みました。申込後の確認事項と、次の報告予定を伝えましょう。';link+='?example=applied'}
+get('advice').textContent=msg;get('write').href=link;
+}
+function setDemo(values){inputs.forEach((el,i)=>el.value=values[i]);update(true)}
+inputs.forEach(el=>el.oninput=()=>update());
+get('clear').onclick=()=>{setDemo(['','','']);inputs[0].focus()};
+get('sample').onclick=()=>setDemo([12,4,1]);
+get('zero').onclick=()=>setDemo([3,0,0]);
+get('share').onclick=async()=>{const url=document.querySelector('link[rel=canonical]').href;try{await navigator.clipboard.writeText(url);get('status').textContent='入力値を含まないURLをコピーしました。'}catch{get('status').textContent=url}};
+update(true);
+</script></body></html>
