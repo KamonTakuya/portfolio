@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>マイソクの作り方｜賃貸・売買のA4見本と無料チェックリスト</title>
+<title>マイソクの作り方と費用｜賃貸・売買のA4見本と無料チェックリスト</title>
 <meta name="description" content="不動産の募集図面をA4にまとめる前に、写真、間取り図、費用、会社情報の準備を確認。賃貸と売買の完成例を見ながら不足項目をコピー・印刷できます。登録不要。">
 <link rel="canonical" href="https://kamontakuya.github.io/portfolio/tools/listing/guide.html">
 <meta property="og:title" content="マイソクをA4一枚に。賃貸・売買の見本と無料チェックリスト">
@@ -30,13 +30,19 @@ main input:is([type=checkbox],[type=radio]){width:20px;height:20px;accent-color:
 h3{margin:12px 0 6px}small{display:block;margin:12px 0}.buy a{display:block;margin:12px 0;font-size:18px}.buy p{font-size:15px}.buy .box:first-child{background:#edf5ef}
 @media(max-width:740px){.cols{grid-template-columns:1fr}.intro h1{line-height:1.45}}
 @media print{header,footer,.intro,.examples,.buy,.actions,#status,.skip{display:none!important}body{background:white}main{width:100%}#check label{padding:6px 0}.box{padding:8px}#todo{font-size:13px}}
-#route button{background:#f4f7f6;color:#18443b;border:1px solid #a6bdb4;font-size:15px;padding:11px 14px}#route button[aria-pressed=true]{background:#10463c;color:white}#choice p{font-size:16px}#choice a{font-size:16px}.buy a{overflow-wrap:anywhere}#ready,#choose{scroll-margin-top:18px}</style></head>
+#fit{margin:0 0 18px}.fitFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fitFields>div{min-width:0}.fitFields select{background:white;color:var(--ink);min-height:48px;font-size:16px;padding-inline:8px}
+#choice{margin:20px 0 8px;padding:16px 20px;background:#edf5ef;border-left:4px solid #006658;border-radius:6px;overflow-wrap:anywhere}
+#choice h3{margin:0 0 6px;font-size:19px}#choice p{font-size:16px}#choice a{font-size:16px;margin-bottom:0}#choice p+p{margin-top:6px}
+#fitReset{padding:6px 0;background:none;border:none;text-decoration:underline;color:#21594e;font-size:14px}
+.buy a{overflow-wrap:anywhere}#ready,#choose{scroll-margin-top:18px}
+@media(max-width:960px){.fitFields{grid-template-columns:1fr;gap:0}#choice{padding:14px}#fit{padding:16px}}
+</style></head>
 <body><header><b><a href="../../">KAMON DESIGN</a></b><a href="../">無料ツール一覧 →</a></header>
 <main>
 <div class="intro"><span class="eyebrow">不動産仲介　／　賃貸・売買の募集図面</span>
 <h1>マイソクの作り方。<br>何を、どこに載せる？</h1>
 <p>内見前に渡す物件資料を、A4一枚にまとめるための手順です。最初に写真と金額で候補を絞り、次に図面と条件を照合できるように並べます。</p>
-<p><a href="#ready">無料チェックリストを使う ↓</a>　<a href="#choose">制作方法と料金を比べる ↓</a></p></div>
+<p><a href="#ready">無料チェックリストを使う ↓</a>　<a href="#choose">3問で制作方法と料金を確認 ↓</a></p></div>
 <section class="examples"><h2>賃貸と売買の完成見本</h2><p><a href="trial/">家賃12.8万円を12.5万円に変えて、図面を見比べる →</a><br><a href="trial/check.pdf">家賃変更時の確認表を開く（無料・A4 PDF）</a></p><p>どちらも架空の物件です。画像を押すと拡大できます。<small>このページの金額は見本画像に合わせています。noteの解説では、別の管理費・修繕積立金を使って試算しています。</small></p>
 <div class="cols" style="margin-top:14px">
 <figure class="sample"><a href="../compare/listing.png"><img src="../compare/listing.png" alt="賃貸のマイソク見本。室内写真の下に賃料12.8万円、1LDK、46.20㎡"></a><figcaption><strong>賃貸なら、月々の負担を読み取りやすく</strong>賃料12.8万円と管理費8,000円で月136,000円。敷金・礼金は別の欄に記載します。<p><a href="rent.html">賃貸の募集図面を見て月額を計算する →</a></p></figcaption></figure>
@@ -60,10 +66,19 @@ h3{margin:12px 0 6px}small{display:block;margin:12px 0}.buy a{display:block;marg
 <p id="draftStatus" role="status"></p>
 <small>コピーだけでは送信されません。希望納期や使い道を加え、内容を確認してから見積もり相談にお使いください。</small>
 </details>
-<section class="buy" id="choose"><h2>制作を頼む？　自社で作る？</h2>
-<div class="box" style="margin-bottom:16px"><p>今の状況に合うものを選ぶと、次に確認することを表示します。</p>
-<div class="pick" id="route" role="group" aria-label="制作方法を選ぶ"><button type="button" data-kind="request" aria-pressed="false">1物件を仕上げてほしい</button><button type="button" data-kind="own" aria-pressed="false">自社で繰り返し作りたい</button><button type="button" data-kind="prep" aria-pressed="false">素材がそろっていない</button></div>
-<div aria-live="polite" id="choice"><p>まずは下の2つの方法を比較できます。ここで注文や送信は行われません。</p></div></div>
+<section class="buy" id="choose">
+<span class="eyebrow">購入前チェック　／　全3問</span>
+<h2>マイソクを自作する？　制作を依頼する？</h2>
+<div class="box" id="fit">
+<p>物件名や住所の入力は不要です。選ぶと、料金の目安と不足資料が分かります。</p>
+<div class="fitFields">
+<div><label for="plan">① 作りたい資料</label><select id="plan"><option value="">選択してください</option><option value="one">1住戸を依頼したい</option><option value="many">複数住戸を依頼したい</option><option value="self">自社で作りたい</option><option value="repeat">別の号室も繰り返し自作</option></select></div>
+<div><label for="device">② 自社での編集環境</label><select id="device"><option value="">選択してください</option><option value="win">Windows 11＋Edge / Chrome</option><option value="pdf">配布用のPDFだけでよい</option><option value="other">スマホ・Macなどで編集</option><option value="unknown">まだ確認していない</option></select></div>
+<div><label for="assets">③ 掲載できる資料</label><select id="assets"><option value="">選択してください</option><option value="floor">物件概要・写真1枚・間取図</option><option value="two">物件概要・写真2枚</option><option value="missing">不足・掲載許可を確認中</option></select></div>
+</div>
+<div id="choice" aria-live="polite"></div>
+<button type="button" id="fitReset">選び直す</button>
+</div>
 <div class="cols"><div class="box" id="request"><span class="eyebrow">1物件分を依頼する</span><p>支給資料からA4片面を1案制作。写真・間取図の配置、会社ロゴと配色の調整、軽微な修正をまとめて2回まで。配布用PDF、確認用PNG、編集用HTMLと操作メモをお渡しします。</p>
 <a href="https://coconala.com/services/4616795">ココナラで制作内容を見る · 11,000円 ↗</a><a href="./">無料で依頼文をまとめる →</a></div>
 <div class="box" id="own"><span class="eyebrow">自社で複数物件を作る</span><p>Windows 11向けの買い切りツール「物件メーカー」。写真や条件を自分で差し替えて使う方向けです。同梱のExcel・CSVひな形から情報を取り込めます。出力は1件ずつです。スマホ・Macは動作保証外です。</p>
@@ -73,24 +88,28 @@ h3{margin:12px 0 6px}small{display:block;margin:12px 0}.buy a{display:block;marg
 </main><footer><a href="../">無料ツール一覧</a><a href="../../report/">オーナー向けの募集報告文を作る</a></footer>
 <script>
 const el=id=>document.getElementById(id)
-const common=['間取り・面積・所在地・交通などの元資料を照合','掲載許可のある写真を選び、表札などの写り込みを確認','最新の間取り図で方位・開口部・収納を確認','会社情報・問い合わせ先・取引態様を確認','募集状況と更新日、媒体ごとの表示事項を確認']
+const common=['間取り・面積・所在地・交通などの元資料を照合','掲載許可のある写真を選び、表札などの写り込みを確認','間取図の方位・開口部・収納を確認、または掲載用の写真2枚目を用意','会社情報・問い合わせ先・取引態様を確認','募集状況と更新日、媒体ごとの表示事項を確認']
 const special={'賃貸':['賃料・管理費・共益費とその他の月額費用を確認','敷金・礼金・契約条件・入居可能時期を確認'],'売買':['販売価格と購入時の諸費用を確認','管理費・修繕積立金の該当有無と金額、引渡し条件を確認']}
 function update(){
  const kind=document.querySelector('input[name=kind]:checked').value
+ const many=el('plan').value==='many'
+ const pdf=el('device').value==='pdf'
+ const device=el('device').value
  const list=[...special[kind],...common],missing=list.filter((_,i)=>!el(kind+i).checked)
  el('count').textContent=kind+'　未確認 '+missing.length+' / '+list.length+'項目'
  el('todo').textContent=kind+'のマイソク制作メモ\n'+(missing.length?missing.map(x=>'・'+x).join('\n'):'準備項目を確認しました。掲載前に最新の元資料と照合してください。')
  el('status').textContent=''
- const subjects=[...(kind==='賃貸'?['賃料・月額費用','初期費用・契約条件・入居時期']:['販売価格・購入時の諸費用','月額費用の有無・引渡し条件']),'面積・交通などの物件概要','写真の掲載許可と写り込み','間取り図','会社情報・取引態様','募集状況・更新日・表示事項']
+ const subjects=[...(kind==='賃貸'?['賃料・月額費用','初期費用・契約条件・入居時期']:['販売価格・購入時の諸費用','月額費用の有無・引渡し条件']),'面積・交通などの物件概要','写真の掲載許可と写り込み','間取図または写真2枚目','会社情報・取引態様','募集状況・更新日・表示事項']
  const group=done=>subjects.filter((_,i)=>el(kind+i).checked===done).join('、')
  el('draft').textContent=[
   kind+'物件のマイソク制作について、見積もりをお願いします。',
-  '希望内容は1物件、A4片面1案です。配布用PDF・確認用PNG・編集用HTMLを希望します。',
+  many?'希望内容は複数住戸（計［ ］件）で、各住戸A4片面1案です。共通の間取りと各住戸の違いは［ ］です。':'希望内容は1住戸、A4片面1案です。',
+  pdf?'配布用PDFを希望しています。自社での編集は予定していません。':device==='other'?'編集環境は［ ］です。Windows 11以外での編集について事前に相談させてください。':'配布用PDF・確認用PNG・編集用HTMLを希望します。',
   '',
   ...(group(true)?['確認済みの項目','・'+group(true)]:[]),
   ...(group(false)?['これから確認する項目','・'+group(false)]:['チェックリストの7項目はすべて確認済みです。']),
   '',
-  'この内容で11,000円の基本料金に収まるか、必要な資料と、資料がそろってからの納期の目安を教えていただけますか。'
+  many?'全住戸分の見積もりと、必要な資料、資料がそろってからの納期を教えていただけますか。':'この内容で11,000円の基本料金に収まるか、必要な資料と、資料がそろってからの納期の目安を教えていただけますか。'
  ].join('\n')
  el('draftStatus').textContent=''
 }
@@ -127,18 +146,43 @@ if(['x','ig','note'].includes(channel)){
  link.href=target.href
 }
 
-const choices={
- request:['1物件の制作を相談','元資料、使用できる写真と間取図、希望納期をご用意ください。完成後に自社で金額を変える場合は、編集用HTMLをWindows 11のEdgeまたはChromeで使えます。','ココナラで納品内容を確認する（11,000円）','#request a'],
- own:['物件メーカーで自作','Windows 11のEdgeまたはChromeで、賃貸・売買マンション用の固定レイアウトを使います。写真と間取図、または写真2枚を用意できる方向けです。','BOOTHで必要な環境を確認する（4,980円）','#own a'],
- prep:['まずは不足項目を確認','上の無料チェックリストで確認済みの項目を選び、残りをコピーすると、担当者への確認に使えます。購入は不要です。','チェックリストに戻る',null]
+const fields=['plan','device','assets'].map(el)
+function suggest(){
+ update()
+ const values=fields.map(f=>f.value),[plan,device,assets]=values
+ const box=el('choice')
+ box.replaceChildren()
+ const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;box.append(e);return e}
+ const link=(text,url)=>{add('a',text).href=url}
+ const left=values.filter(v=>!v).length
+ if(left){add('p','あと'+left+'項目で、準備するものと次の手順を表示します。');return}
+ const own=['self','repeat'].includes(plan),many=plan==='many'
+ const src=assets==='floor'?'写真1枚と間取図1枚':assets==='two'?'写真2枚（間取図なし）':'掲載許可を確認した写真・間取図'
+ if(assets==='missing'){
+  add('h3','先に、使える資料をそろえましょう')
+  add('p','住戸ごとに最新の物件概要と、写真1枚＋間取図1枚、または写真2枚を用意します。間取図の新規作成は基本料金に含まれません。')
+  link('準備した資料にチェックを入れる ↑','#ready')
+ }else if(own && device!=='win'){
+  add('h3',device==='pdf'?'PDFだけ必要なら、制作依頼も選べます':'購入前にパソコンの確認が必要です')
+  add('p','物件メーカーでの編集とPDF出力にはWindows 11のEdgeかChromeを想定しています。スマホやMacの動作は保証していません。')
+  add('p','編集をせずPDFを受け取る場合、個別制作は1住戸11,000円。複数住戸は事前にご相談ください。')
+  link('個別制作の内容を確認する ↓','#request')
+ }else if(own){
+  add('h3','自社で作るなら、物件メーカー　4,980円')
+  add('p','買い切りのWindows向けツールです。物件概要と'+src+'を使い、マンション向けの固定レイアウトに自分で配置します。')
+  add('p',plan==='repeat'?'別の号室は作成済みデータを複製して変更できます。専用のExcel・CSVひな形から見本を含め最大20件まで取り込み、PDFは1件ずつ出力します。':'1件なら手入力で作成し、ブラウザの印刷画面からPDFに保存できます。価格に制作代行は含まれません。')
+  const u=new URL(document.querySelector('#own a').href)
+  u.searchParams.set('utm_content','fit_'+plan)
+  link('BOOTHで画面と動作条件を見る ↗',u)
+ }else{
+  add('h3',many?'複数住戸は、件数を伝えて個別見積もり':'1住戸の制作を依頼　11,000円')
+  add('p',many?'11,000円は1住戸・A4片面1案の料金です。住戸数、共通の間取り、号室ごとの差分、希望納期をお知らせください。':'A4片面1案。物件概要と'+src+'をもとに、配布用PDF・確認用PNG・物件専用の編集用HTML・操作メモをお渡しします。')
+  add('p',device==='win'?'納品後の価格・写真の変更はお手元のパソコンで行えます。':device==='pdf'?'PDFの配布に編集操作は必要ありません。':'納品後の編集にはWindows 11のEdgeまたはChromeが必要です。別の環境で編集したい場合は購入前にご相談ください。')
+  const brief=add('a','選択内容を反映した相談文を確認 ↑');brief.href='#inquiry';brief.onclick=()=>{el('inquiry').open=true}
+  link('ココナラで納期と見積もりを相談する ↗',document.querySelector('#request a').href)
+ }
 }
-for(const b of document.querySelectorAll('#route button'))b.onclick=()=>{
- const [title,msg,action,selector]=choices[b.dataset.kind]
- for(const t of document.querySelectorAll('#route button'))t.setAttribute('aria-pressed',String(t===b))
- const heading=document.createElement('h3'),p=document.createElement('p'),a=document.createElement('a')
- heading.textContent=title;p.textContent=msg;a.textContent=action
- a.href=selector?document.querySelector(selector).href:'#ready'
- if(b.dataset.kind==='own'){const u=new URL(a.href);u.searchParams.set('utm_content','chooser');a.href=u.href}
- el('choice').replaceChildren(heading,p,a)
-}
+fields.forEach(f=>f.addEventListener('change',suggest))
+el('fitReset').onclick=()=>{fields.forEach(f=>f.selectedIndex=0);suggest();fields[0].focus()}
+suggest()
 </script></body></html>
