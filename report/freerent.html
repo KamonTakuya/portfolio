@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>フリーレントと家賃値下げ、何か月で逆転？｜大家さんの無料比較計算</title>
+<meta name="description" content="フリーレント1か月と家賃の値下げを比較。賃貸オーナー・管理会社向けに家賃収入が逆転する月と12・24・36か月の差額を無料計算。登録不要で報告文もコピーできます。">
+<link rel="canonical" href="https://kamontakuya.github.io/portfolio/report/freerent.html">
+<meta property="og:url" content="https://kamontakuya.github.io/portfolio/report/freerent.html">
+<meta property="og:type" content="website"><meta property="og:title" content="フリーレントと値下げ、何か月で逆転する？">
+<meta property="og:description" content="家賃と入居期間を変えて、オーナーの家賃収入と逆転する月を比較。">
+<meta property="og:image" content="https://kamontakuya.github.io/portfolio/report/freerent-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../tools/style.css">
+<style>
+.grid{align-items:stretch}#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#fields label{margin:0 0 12px;font-size:14px}input{margin-top:5px}#out{background:#123f3c;color:white}#out .eyebrow,#diff{color:#d9f791}#diff{font-size:clamp(21px,3vw,31px);line-height:1.4;margin-bottom:15px}#out p{font-size:15px}#turn{margin-top:15px;padding-top:13px;border-top:1px solid #68958b;font-weight:bold}
+.panel{margin-top:18px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px 0;border-bottom:1px solid var(--hair)}th:first-child{text-align:left}
+small{display:block;color:#46615c;margin-top:10px}#err{color:#a13223}#memo{font-size:16px;min-height:140px}#advice{margin-top:22px}.nextlink{display:block;margin-top:13px}#advice a{margin-top:12px}#advice h2{font-size:19px}
+@media(max-width:720px){.grid,.list{grid-template-columns:1fr}table{font-size:13px}#memo{min-height:205px}}
+@media print{header,footer,#fields,.actions,#advice,.nextlink,button{display:none!important}#out,#diff,#out .eyebrow{color:#123f3c;background:white}.grid{display:block}.box{padding:10px}textarea{width:100%}}
+</style></head>
+<body><header><b><a href="./">不動産の資料室</a></b><a href="../tools/">無料ツール一覧</a></header>
+<main><div class="intro"><span class="eyebrow">賃貸オーナー・管理会社向け　／　無料・登録不要</span>
+<h1>フリーレントと家賃の値下げ、<br>何か月で逆転する？</h1>
+<p>同じ日に入居した場合の家賃収入を比べます。月12万円なら、最初の1か月を無料にする案と毎月5,000円下げる案は、入居24か月で同額です。</p></div>
+<div class="grid"><section class="box"><h2>募集条件を変えて試す</h2>
+<div id="fields"><label>月の家賃（円）<input id="rent" inputmode="numeric" value="120000"></label><label>毎月の値下げ額（円）<input id="cut" inputmode="numeric" value="5000"></label><label>無料期間（か月）<input id="free" inputmode="numeric" value="1"></label><label>入居期間（か月）<input id="stay" inputmode="numeric" value="24"></label></div>
+<p id="err" role="alert"></p><button type="button" class="lite" id="reset">例の数字に戻す</button><small>入力内容はブラウザ内だけで計算します。</small></section>
+<section id="out" class="box" aria-live="polite"><span class="eyebrow" id="when">家賃収入の比較</span><h2 id="diff">計算中</h2>
+<noscript>計算するにはJavaScriptを有効にしてください。</noscript>
+<p id="a"></p><p id="b"></p><p id="turn"></p></section></div>
+<section class="box panel" id="periods"><h2>入居期間ごとの比較</h2>
+<table><thead><tr><th scope="col">期間</th><th scope="col">無料期間あり</th><th scope="col">毎月値下げ</th></tr></thead><tbody id="rows"></tbody></table>
+<small>入居開始月からの家賃のみを計算します。管理費、広告料、違約金、税金、日割り、更新時の変更は含みません。無料期間が入居期間を超える場合、その期間の家賃収入は0円です。</small>
+<a class="nextlink" href="vacancy.html">入居時期が異なる場合は空室期間を変えて比較 →</a></section>
+<section class="box panel" id="copybox"><label for="memo">オーナー向けの説明文</label><textarea id="memo" readonly></textarea>
+<div class="actions"><button id="copy">説明文をコピー</button><button class="lite" id="print">印刷・PDF保存</button></div></section>
+<p id="status" role="status"></p>
+<section class="box panel"><h2>なぜ24か月で同額になる？</h2>
+<p>月12万円の1か月分と、5,000円×24か月分の値下げが、どちらも12万円だからです。入居が25か月続くと、毎月値下げする案だけ減額がもう1回増え、無料期間を設けた案の収入が5,000円多くなります。</p></section>
+<div id="advice" class="list"><section class="box"><span class="eyebrow">募集条件を決めたら</span><h2>物件資料の制作を相談する</h2><p>家賃と適用条件が伝わるマイソクを1住戸・A4片面で制作。下の依頼文に希望納期を添えてご相談ください。</p>
+<label for="brief">相談用の文例</label><textarea readonly id="brief">賃貸1住戸のマイソク制作を相談します。家賃とキャンペーンの適用条件を分けて掲載したいです。写真・間取りの支給方法と、納品までの日数を教えてください。</textarea>
+<div class="actions"><button class="lite" id="sendcopy">依頼文をコピー</button></div><p id="briefStatus" role="status"></p>
+<a class="nextlink" href="https://coconala.com/services/4616795">ココナラで制作例を見る（11,000円）↗</a></section>
+<section class="box"><span class="eyebrow">オーナーへの定期報告に</span><h2>複数物件の反響をまとめる</h2><p>条件を変える前後で、問い合わせや内見の件数を報告する方へ。募集活動報告書の見本を確認できます。</p>
+<a class="nextlink" href="https://kamon-design.booth.pm/items/9529632?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=freerent">BOOTHで報告書の見本を見る（5,980円）↗</a><small>Windows 11用の募集活動報告書作成ツールです。この比較計算は無料で使えます。</small><a class="nextlink" href="./">まず無料で募集報告文を作る →</a></section></div>
+</main><footer><a href="rates/">内見率・申込率を確認する</a><a href="examples/">募集報告の例文を見る</a></footer>
+<script>
+const el=id=>document.getElementById(id),fields=['rent','cut','free','stay'],yen=v=>v.toLocaleString('ja-JP')+'円';
+function update(){
+const [r,d,f,n]=fields.map(id=>{const s=el(id).value.normalize('NFKC').trim();return /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s)?Number(s.replaceAll(',','')):NaN});
+const err=!(r>=1&&r<=9999999)?'月の家賃は1〜9,999,999円の整数で入力してください。':!(d>0&&d<r)?'値下げ額は1円以上、家賃未満の整数で入力してください。':!(f>=1&&f<=12)?'無料期間は1〜12か月の整数で入力してください。':!(n>=1&&n<=600)?'入居期間は1〜600か月の整数で入力してください。':'';
+el('err').textContent=err;el('status').textContent='';
+for(const id of ['periods','copybox'])el(id).hidden=!!err;
+for(const id of ['a','b','turn','when','rows'])el(id).textContent='';
+el('memo').value='';
+if(err){el('diff').textContent='入力条件をご確認ください';return}
+const A=m=>r*Math.max(0,m-f),B=m=>(r-d)*m,x=A(n)-B(n),q=Math.floor(r*f/d);
+const result=x===0?'両案の家賃収入は同額':(x>0?'フリーレント案':'値下げ案')+'が'+yen(Math.abs(x))+'多い';
+el('when').textContent=n+'か月間の家賃収入';el('diff').textContent=result;
+el('a').textContent='無料期間あり　'+yen(r)+' × '+Math.max(0,n-f)+'か月 ＝ '+yen(A(n));
+el('b').textContent='毎月値下げ　'+yen(r-d)+' × '+n+'か月 ＝ '+yen(B(n));
+el('turn').textContent=(r*f%d===0?q+'か月で同額。':q+'か月までは値下げ案の収入が多く、')+(q+1)+'か月目からフリーレント案の収入が上回ります。';
+for (const m of [...new Set([12,24,36,n])].sort((a,b)=>a-b)){
+const row=el('rows').insertRow();for(const s of [m+'か月',yen(A(m)),yen(B(m))])row.insertCell().textContent=s;
+if(m===n)row.style.background='#e5f3ea'}
+el('memo').value='同じ入居日から'+n+'か月の家賃収入を試算しました。月'+yen(r)+'で最初の'+f+'か月を無料とする場合は'+yen(A(n))+'、毎月'+yen(d)+'値下げする場合は'+yen(B(n))+'です。'+result+'という試算です。管理費・諸費用・税金・違約金・日割りは含みません。';
+}
+for(const id of fields)el(id).oninput=update;
+el('reset').onclick=()=>{for(const id of fields)el(id).value=el(id).defaultValue;update()};
+el('print').onclick=()=>window.print();
+async function copy(id,status){try{await navigator.clipboard.writeText(el(id).value);el(status).textContent='コピーしました。'}catch{el(id).select();el(status).textContent='選択した文をコピーしてください。'}}
+el('copy').onclick=()=>copy('memo','status');el('sendcopy').onclick=()=>copy('brief','briefStatus');update();
+</script></body></html>
