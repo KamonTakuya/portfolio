@@ -49,5 +49,5 @@ $('rent').onclick=()=>change(0);$('sale').onclick=()=>change(1);$('reset').oncli
 $('before').onclick=()=>{before=true;render()};$('after').onclick=()=>{before=false;render()};$('zoom').onclick=()=>{full=!full;render()};
 for(let k of ['wide','close'])$(k).onclick=()=>{clearPhoto();crop=k==='close';before=false;render()};
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;let id=++serial;try{if(!/^image\/(jpeg|png)$/.test(f.type)||f.size>10485760)throw Error();let a=await createImageBitmap(f);if(id!==serial)return;if(a.width*a.height>36e6)throw Error();photo=a;before=crop=false;notice.textContent='';render()}catch{if(id===serial){notice.textContent='画像を読み込めません。10MB・3,600万画素以内のJPEGかPNGを選んでください。';$('file').value=''}}};
-Promise.all(imgs.map(im=>im.decode())).then(()=>{ready=true;change(0)}).catch(()=>{$('err').textContent='見本を読み込めません。別のブラウザでお試しください。'})
+Promise.all(imgs.map(im=>im.decode())).then(()=>{ready=true;change(new URLSearchParams(location.search).get('kind')==='sale'?1:0)}).catch(()=>{$('err').textContent='見本を読み込めません。別のブラウザでお試しください。'})
 </script></html>
