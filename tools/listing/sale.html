@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>売買マイソクの見本｜マンションの管理費・修繕積立金の書き方と合計｜KAMON DESIGN</title><link rel="canonical" href="https://kamontakuya.github.io/portfolio/tools/listing/sale.html">
+<meta name="description" content="中古マンションの販売図面を例に、販売価格と管理費・修繕積立金の見せ方を紹介。2項目の月額を計算し、購入検討者への案内文を無料で作れます。"><meta property="og:type" content="article"><meta property="og:title" content="売買マイソクの見本｜マンションの管理費・修繕積立金の書き方と合計"><meta property="og:url" content="https://kamontakuya.github.io/portfolio/tools/listing/sale.html"><meta property="og:description" content="中古マンションの販売図面を例に、販売価格と管理費・修繕積立金の見せ方を紹介。2項目の月額を計算し、購入検討者への案内文を無料で作れます。"><meta property="og:image" content="https://kamontakuya.github.io/portfolio/tools/listing/sale.png"><meta property="og:image:alt" content="2LDK・68.43㎡のマンション外観と間取りを掲載した販売図面"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{--teal:#253c58;--mist:#f4ebdf;background:#faf9f5}main{margin-top:26px}h1{font-size:clamp(27px,4vw,42px);margin:10px 0 18px;color:var(--teal)}.lead{margin-bottom:18px}.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:12px}figcaption{font-size:13px;margin:8px 0}section{margin:28px 0}.calc{background:var(--mist);border-radius:18px;padding:clamp(17px,3vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:22px}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}input{font-variant-numeric:tabular-nums}label{margin-top:4px}#answer{font-size:clamp(24px,3vw,34px);font-weight:bold;color:var(--teal)}.message{background:white;padding:18px;border-radius:10px;min-width:0}.message button{margin-top:12px}.message span{display:block;font-size:14px}#line{white-space:pre-wrap;user-select:all}.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tips h3{font-size:17px;line-height:1.5;margin:6px 0}.tips p,.lead{font-size:15px}.tips article{padding:16px 0;border-top:2px solid var(--teal)}.tips b{color:#916034}.buy{display:grid;grid-template-columns:1fr 1fr;gap:15px}.buy a{display:inline-block;margin-top:14px}.buy p{font-size:15px}h2{color:var(--teal)}@media(max-width:760px){.hero,.calc,.tips,.buy{grid-template-columns:1fr;gap:12px}.tips article{padding:10px 0}.inputs{gap:8px}.inputs label{font-size:14px}.hero figure{max-width:480px;margin:auto}.calc{padding:16px}.actions{margin:8px 0}section{margin:20px 0}}@media print{header,footer,.actions,button,.buy,.hero a.btn,figcaption,#status{display:none!important}.hero,.calc{grid-template-columns:1fr 1fr}section{break-inside:avoid}}
+</style></head>
+<body><header><b><a href="../../">KAMON DESIGN</a></b><a href="guide.html">マイソクの作り方へ</a></header>
+<main><div class="hero"><div><span class="eyebrow">売買マイソクの見本　／　販売図面</span>
+<h1>購入したあとも、<br>毎月かかる費用は？</h1><p class="lead">中古マンションの販売図面を例に、販売価格と管理費・修繕積立金の見せ方を紹介。2項目の月額を計算し、購入検討者への案内文を無料で作れます。</p><div class="actions"><a href="#monthly" class="btn">月額と案内文を作る ↓</a><a href="#make">資料の制作方法を見る ↓</a></div></div>
+<figure><a href="../listing/sale.png"><img src="../listing/sale.png" alt="2LDK・68.43㎡のマンション外観と間取りを掲載した販売図面（拡大する）" width="1400" height="1400"></a><figcaption>架空の物件の自主制作例です。写真はAI生成。画像を押すと拡大できます。</figcaption></figure></div>
+<section id="monthly" class="calc"><div><h2>管理費と修繕積立金の月額計算</h2>
+<p>見本の数字を入れています。お手元の資料に合わせて変更できます。</p>
+<div class="inputs"><label>売買（円）<input inputmode="numeric" autocomplete="off" id="first" value="12400"></label><label>修繕積立金（円）<input inputmode="numeric" autocomplete="off" id="second" value="9600"></label></div>
+<output id="answer" aria-live="polite"></output><small>金額が未確認なら空欄、費用がかからないと確認できた場合は0を入力します。入力は外部に送信されません。</small><button class="lite" id="reset" type="button">見本の金額に戻す</button></div>
+<div class="message"><h2>そのまま使える案内文</h2><p id="line"></p><button id="copy" type="button">案内文をコピー</button><span id="status" role="status"></span><small>コピー後に元資料と照合してください。画像は固定の見本です。</small></div></section>
+<section><h2>売買の販売図面を作るときの3つのポイント</h2><div class="tips"><article><b>01</b><h3>販売価格と広さをひとまとめに</h3><p>写真の下には4,680万円、2LDK、68.43㎡。購入時の価格と月々の支払いは離して載せます。</p></article><article><b>02</b><h3>管理費と修繕積立金を隣り合わせに</h3><p>条件表の月12,400円と月9,600円は、何に払う費用なのか内訳を残します。合計だけを記載すると、どちらがいくらか分かりません。</p></article><article><b>03</b><h3>引渡しと駐車場は別々に確認</h3><p>見本の現況は空室ですが、引渡し時期は相談です。駐車場の空き状況も更新されるため、案内前に確認します。</p></article></div>
+<a href="guide.html?kind=sale#ready">売買の7項目を確認して見積もり相談文を作る →</a></section>
+<section class="buy" id="make"><div class="box"><h2>この見本のような資料を頼む</h2><p>写真と元資料からA4片面を1物件・1案制作。配布用PDF、確認用PNG、編集用HTMLと操作メモをお渡しします。軽微な修正はまとめて2回まで。</p><a href="https://coconala.com/services/4616795" target="_blank" rel="noopener noreferrer">ココナラで制作を相談する（11,000円）↗</a></div>
+<div class="box"><h2>毎回自分で差し替える</h2><p>Windows 11のEdgeまたはChromeで使う買い切りの「物件メーカー」。マンションの写真と物件条件を固定レイアウトに入れ、1件ずつ仕上げます。</p><a href="https://kamon-design.booth.pm/items/9519311?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=maisoku_sale" target="_blank" rel="noopener noreferrer">BOOTHで仕様を見る（4,980円）↗</a></div></section>
+</main><footer><a href="rent.html">賃貸の募集図面と見比べる →</a><a href="../">無料ツール一覧</a></footer>
+<script>
+const el=id=>document.getElementById(id),inputs=[el('first'),el('second')]
+const names=['管理費','修繕積立金']
+function read(input){
+ const v=input.value.normalize('NFKC').trim()
+ if(!v)return null
+ if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(v))return NaN
+ const n=Number(v.replaceAll(',',''))
+ return n<=999999999?n:NaN
+}
+const yen=n=>n.toLocaleString('ja-JP')+'円'
+function update(){
+ const amounts=inputs.map(read),invalid=amounts.some(Number.isNaN),partial=amounts.includes(null)
+ inputs.forEach((input,i)=>input.setAttribute('aria-invalid',String(Number.isNaN(amounts[i]))))
+ el('status').textContent=''
+ el('copy').disabled=invalid
+ if(invalid){el('answer').textContent='入力を確認';el('line').textContent='金額は9桁以内の整数（円）で入力してください。';return}
+ const total=partial?'合計は確認中':'月額 '+yen(amounts[0]+amounts[1])
+ el('answer').textContent=total
+ const detail=amounts.map((n,i)=>names[i]+'は'+(n===null?'確認中':'月'+yen(n))).join('、')
+ el('line').textContent=detail+'です。'+(partial?'未確認の費用があるため、合計は未確定です。':'この2項目の合計は'+total.replace(' ','')+'です。')+'\n\n管理費と修繕積立金だけの合計です。ローン返済や駐車料などは含みません。改定予定は最新の管理資料でご確認ください。'
+}
+for(const box of inputs)box.oninput=update
+el('reset').onclick=()=>{for(const box of inputs)box.value=box.defaultValue;update()}
+el('copy').onclick=async()=>{
+ const text=el('line').textContent
+ try{await navigator.clipboard.writeText(text);if(text===el('line').textContent)el('status').textContent='コピーしました。'}
+ catch{const r=document.createRange();r.selectNodeContents(el('line'));const s=getSelection();s.removeAllRanges();s.addRange(r);el('status').textContent='選択した文章をコピーしてください。'}
+}
+update()
+</script></body></html>
