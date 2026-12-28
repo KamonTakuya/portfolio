@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家賃を下げる？空室のまま待つ？ 家賃収入の比較シミュレーション｜無料</title>
+<meta name="description" content="現行家賃と改定案、それぞれの空室期間から家賃収入の差を無料計算。12・24・36か月で比較し、オーナーへの説明文をコピーできます。登録不要。">
+<link rel="canonical" href="https://kamontakuya.github.io/portfolio/report/vacancy.html">
+<meta property="og:title" content="家賃を3,000円下げる？ もう1か月待つ？"><meta property="og:description" content="家賃と空室期間を変えて、収入の差を確認。オーナー向けの説明文も作れます。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://kamontakuya.github.io/portfolio/report/vacancy.html">
+<link rel="stylesheet" href="../tools/style.css">
+<style>
+header b{letter-spacing:.06em}.intro h1{font-size:clamp(26px,4vw,41px);text-wrap:initial}.intro p{max-width:46em}
+.grid{align-items:stretch}.period{display:flex;align-items:center;gap:12px;margin-bottom:19px}.period label{margin:0}.period select{width:auto;padding:7px 12px}
+fieldset{border:none;padding:0;margin:12px 0;min-width:0}legend{font-weight:bold;padding:0;line-height:1.4}fieldset+fieldset{padding-top:0;margin-top:24px}legend b{display:inline-block;background:#e4f2e7;padding:2px 9px;border-radius:6px;margin-right:7px}
+#form .pair{grid-template-columns:minmax(0,1.33fr) minmax(0,1fr)}.pair label{font-size:14px;margin:7px 0 0}.pair input{margin-top:4px;font:600 19px/1.4 system-ui;padding:9px}
+input[aria-invalid=true]{border-color:#a32d21;background:#fff2f1}
+#err{color:#9e281b;font-weight:700;margin-top:10px}#err:empty{display:none}
+#reset{font-size:14px;padding:6px 10px}.result{background:#113e38}.result h2{color:#b9e8d0;font-size:15px;margin:0}
+#lead{font-size:clamp(19px,2.6vw,25px);line-height:1.45;margin:9px 0 16px}#lead strong{color:#ebf6ac;white-space:nowrap;font:700 clamp(26px,4vw,36px)/1.3 system-ui}
+.val{display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap;font-size:14px;align-items:baseline}.val b{font-size:18px}.bar{height:10px;border-radius:4px;background:#38625d;margin:5px 0 15px}.bar i{display:block;border-radius:4px;height:100%;background:#81dacc}#bBar{background:#f4cf89}
+#limit{border-top:1px solid #54726c;padding-top:12px;font-size:15px}.result small{color:#cae1d9}.box.memo{margin:18px auto}#report{font-size:16px;line-height:1.8;background:#f5f6f1;padding:14px;border-left:3px solid #16786b;user-select:text}
+#state{color:#145244;font-size:14px}#breakdown{margin-top:14px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:8px 4px;border-bottom:1px solid #d0ded9}th:first-child{text-align:left}tr.active{background:#e7f4ec}.next{margin:27px 0 6px}.next h3{font-size:18px;margin:0 0 7px}.next a{display:block;margin-top:12px}.next p{font-size:15px}
+@media(max-width:500px){.pair label{font-size:13px}.pair input{padding:8px;font-size:17px}#form .pair{gap:8px}td,th{padding:7px 2px}table{font-size:13px}#report{padding:10px;font-size:15px}.period{gap:8px}.period select{padding:7px}.period label{font-size:14px}}
+@media screen and (max-width:580px){
+table,tbody,tr,td,th{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody tr{display:grid;grid-template-columns:1fr 1fr;padding:8px;border-bottom:1px solid #ccc}
+td,th{border:none;text-align:left;line-height:1.5;font-size:14px}
+tbody td:nth-child(2)::before{content:"Aの収入　";display:block;font-size:12px}
+tbody td:nth-child(3)::before{content:"Bの収入　";display:block;font-size:12px}
+tbody th,tbody td:last-child{grid-column:span 2}tbody td:last-child::before{content:"差額（B−A）　"}tbody td:last-child{font-weight:bold}
+}
+@media print{header,footer,.next,.faq,#state,button,.intro p,.intro span,#form,.actions{display:none!important}.intro{display:block}body{font-size:11pt}main{width:100%}.intro h1{font-size:20pt}#lead strong,.result h2,.result small{color:#113e38}.box{padding:14px}.bar{display:none}#report{font-size:11pt}.memo,table{break-inside:avoid}}
+</style></head>
+<body>
+<header><b><a href="../">不動産の資料室</a></b><a href="./">募集報告文メーカー →</a></header>
+<main>
+<div class="intro"><span class="eyebrow">賃貸管理　／　無料・登録不要</span>
+<h1>家賃を下げる？　<wbr>空室のまま待つ？</h1>
+<p>どちらも今日から同じ期間で比べます。家賃を変えてもすぐに入居が決まらない場合は、改定案にも空室月数を入れてください。</p></div>
+<div class="grid">
+<section class="box" id="form" aria-label="試算条件">
+<div class="period"><label for="term">比較する期間</label><select id="term"><option value="12">12か月</option><option value="24" selected>24か月</option><option value="36">36か月</option></select></div>
+<fieldset><legend><b>A</b>今の家賃を維持</legend>
+<div class="pair"><label>月額家賃（円）<input id="a" inputmode="numeric" value="128000" maxlength="12" autocomplete="off"></label><label>空室（月）<input id="av" inputmode="numeric" value="1" maxlength="2" autocomplete="off"></label></div></fieldset>
+<fieldset><legend><b>B</b>家賃を見直す</legend>
+<div class="pair"><label>月額家賃（円）<input id="b" inputmode="numeric" value="125000" maxlength="12" autocomplete="off"></label><label>空室（月）<input id="bv" inputmode="numeric" value="0" maxlength="2" autocomplete="off"></label></div></fieldset>
+<p class="help">空室0か月は初月から家賃が発生する想定です。入力内容は外部に送信しません。</p>
+<p id="err" role="alert"></p><div class="actions"><button class="lite" type="button" id="reset">見本の数値に戻す</button></div>
+</section>
+<section class="box result" aria-live="polite"><h2 id="summary">家賃収入の比較</h2>
+<div id="lead">条件を入力してください。</div><div id="detail" hidden>
+<div class="val"><span id="aName"></span><b id="aTotal"></b></div><div class="bar"><i id="aBar"></i></div>
+<div class="val"><span id="bName"></span><b id="bTotal"></b></div><div class="bar"><i id="bBar"></i></div>
+<p id="limit"></p></div>
+<small>家賃のみの単純比較です。入居時期や成約を予測するものではありません。管理費、税金、修繕・広告費、日割り、途中退去などは含みません。</small></section></div>
+<noscript>計算にはJavaScriptを有効にしてください。</noscript>
+<section class="box memo" id="memo" hidden>
+<h2>比較期間を変えた場合</h2>
+<table><thead><tr><th scope="col">期間</th><th scope="col">Aの収入</th><th scope="col">Bの収入</th><th scope="col">差額<br>（B−A）</th></tr></thead><tbody id="rows"></tbody></table><small>単位は円。空室期間が比較期間以上のときは収入を0円とします。</small>
+<h2 style="margin-top:22px">オーナーへの説明文</h2>
+<pre id="report"></pre>
+<div class="actions"><button id="copy">説明文をコピー</button><button class="lite" id="print">印刷・PDF保存</button></div><p id="state" role="status"></p>
+</section>
+<details class="faq"><summary>計算方法と見本の読み方</summary><p>家賃収入は「月額家賃 × 家賃が発生する月数」です。見本では、Aは128,000円 × 23か月で2,944,000円。Bは125,000円 × 24か月で3,000,000円です。Bも1か月空室なら2,875,000円になり、Aが69,000円上回ります。</p><p>比較期間とBの条件を固定し、Aの空室が何か月以上でBの収入が上回るかを月単位で表示します。同額の場合は「上回る」には含めません。</p></details>
+<section class="next"><h2>試算のあとに</h2><div class="list">
+<article class="box"><span class="eyebrow">条件を相談する</span><h3>内見や問い合わせの状況も一緒に</h3><p>今週の反響と、次に試すことをオーナーに伝えられます。</p><a href="./">無料で募集報告文を作る →</a><a href="https://kamon-design.booth.pm/items/9529632?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=vacancy">複数物件の報告書を作るツールを見る ↗</a><small>BOOTH・5,980円／Windows 11用。家賃比較とは別の募集活動報告用ツールです。</small></article>
+<article class="box"><span class="eyebrow">新しい家賃が決まったら</span><h3>マイソクの変更漏れを防ぐ</h3><p>家賃と写真の更新を試し、敷金などの確認箇所を見直せます。</p><a href="../tools/listing/trial/">無料体験と賃料改定チェックシート →</a><a href="https://coconala.com/services/4616795">編集できるマイソク制作を相談する ↗</a><small>ココナラ・1住戸11,000円／A4片面1案。編集はWindows 11のEdge・Chrome対応。</small></article></div></section>
+</main><footer><a href="rates/">内見率・申込率を計算する</a><a href="../tools/">ほかの無料ツールを見る</a></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), num=n=>n.toLocaleString('ja-JP'), yen=n=>num(n)+'円'
+const keys=['a','av','b','bv']
+function amount(el,months){
+ const s=el.value.trim().normalize('NFKC')
+ if(!(months?/^\d{1,2}$/:/^(?:\d+|\d{1,3}(?:,\d{3})+)$/).test(s))return null
+ const n=Number(s.replaceAll(',',''))
+ return months?(n<=36?n:null):(n>=1&&n<=9999999?n:null)
+}
+const total=(r,v,t)=>r*Math.max(0,t-v)
+function draw(){
+ const term=Number($('term').value)
+ const values=keys.map((k,i)=>{const v=amount($(k),i%2);$(k).setAttribute('aria-invalid',String(v===null));return v})
+ $('state').textContent=''
+ const bad=values.includes(null)
+ $('memo').hidden=$('detail').hidden=bad
+ $('err').textContent=bad?'月額家賃は1〜9,999,999円、空室は0〜36か月の整数で入力してください。':''
+ $('summary').textContent='今後'+term+'か月の家賃収入'
+ if(bad){$('lead').textContent='入力欄をご確認ください。';$('report').textContent='';return}
+ const [a,av,b,bv]=values,A=total(a,av,term),B=total(b,bv,term),diff=B-A
+ const high=diff>0?'B':'A',delta=yen(Math.abs(diff))
+ $('lead').replaceChildren()
+ if(diff){const strong=document.createElement('strong');strong.textContent=delta;$('lead').append(high+'の方が ',strong,' 多い')}else $('lead').textContent='AとBは同額です'
+ for(const [k,fee,empty,t] of [['a',a,av,A],['b',b,bv,B]]){
+  $(k+'Name').textContent=k.toUpperCase()+'　'+yen(fee)+' × '+Math.max(0,term-empty)+'か月'
+  $(k+'Total').textContent=yen(t)
+  $(k+'Bar').style.width=(t/Math.max(A,B,1)*100)+'%'
+ }
+ const threshold=term-Math.ceil(B/a)+1
+ $('limit').textContent=B===0?'この期間はBの家賃収入が0円のため、BがAを上回ることはありません。':threshold<=0?'Bの条件を固定すると、Aが初月から入居でもBの収入が上回ります。':'Bの空室を'+bv+'か月とすると、Aの空室が'+threshold+'か月以上でBの収入が上回ります。'
+ $('rows').replaceChildren()
+ for(const n of [12,24,36]){
+  const x=total(a,av,n),y=total(b,bv,n),tr=document.createElement('tr')
+  if(n===term)tr.className='active'
+  ;[n+'か月',num(x),num(y),(y>x?'+':'')+num(y-x)].forEach((t,i)=>{const c=document.createElement(i?'td':'th');if(!i)c.scope='row';c.textContent=t;tr.append(c)})
+  $('rows').append(tr)
+ }
+ $('report').textContent=['今後'+term+'か月の募集条件を比較しました。','A　家賃'+yen(a)+'・空室'+av+'か月の場合、収入は'+yen(A)+'。','B　家賃'+yen(b)+'・空室'+bv+'か月の場合、収入は'+yen(B)+'。',diff?'この想定では'+high+'の家賃収入が'+delta+'多くなります。':'この想定では家賃収入は同額です。','空室期間は仮定で、諸費用や途中退去は含みません。実際の反響と周辺の募集条件も踏まえてご相談できれば幸いです。'].join('\n')
+}
+$('form').addEventListener('input',draw)
+$('term').addEventListener('change',draw)
+$('reset').onclick=()=>{keys.forEach(id=>$(id).value=$(id).defaultValue);$('term').value='24';draw()}
+$('print').onclick=()=>window.print()
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('report').textContent);$('state').textContent='説明文をコピーしました。送付前に入力条件をご確認ください。'}catch{const r=document.createRange();r.selectNodeContents($('report'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);$('state').textContent='選択した説明文を端末のコピー操作でお使いください。'}}
+draw()
+</script></body></html>
