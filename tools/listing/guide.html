@@ -22,6 +22,11 @@ main>section{margin:26px 0}ol{padding-left:1.5em}li+li{margin-top:8px}
 main input:is([type=checkbox],[type=radio]){width:20px;height:20px;accent-color:#006658;margin:4px 0 0;padding:0;flex-shrink:0}
 #todo{white-space:pre-wrap;font:inherit;background:#edf5ef;padding:15px;border-radius:12px;color:#163d36;overflow-wrap:anywhere;margin:0}
 #status{margin:8px 0;color:#145240}
+#inquiry{margin-top:16px;border-top:1px solid var(--hair);padding-top:8px}
+#inquiry summary{cursor:pointer;color:#10463c;font-weight:700;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+#draft{border-left:4px solid #28704e;padding:14px;background:#f5f7f4;font-size:15px}
+#inquiry a{display:inline-block;padding:10px 0}#draftStatus{color:#145240}
+@media print{#inquiry{display:none}}
 h3{margin:12px 0 6px}small{display:block;margin:12px 0}.buy a{display:block;margin:12px 0;font-size:18px}.buy p{font-size:15px}.buy .box:first-child{background:#edf5ef}
 @media(max-width:740px){.cols{grid-template-columns:1fr}.intro h1{line-height:1.45}}
 @media print{header,footer,.intro,.examples,.buy,.actions,#status,.skip{display:none!important}body{background:white}main{width:100%}#check label{padding:6px 0}.box{padding:8px}#todo{font-size:13px}}
@@ -47,6 +52,14 @@ h3{margin:12px 0 6px}small{display:block;margin:12px 0}.buy a{display:block;marg
 <div class="actions"><button id="copy" type="button">確認メモをコピー</button><button id="print" class="lite" type="button">印刷する</button></div>
 <p id="status" role="status"></p><small>チェックはこの画面内だけで使います。表示事項の審査機能はありません。掲載前に物件と媒体に応じた表示内容を担当者が確認してください。</small>
 <noscript>チェック機能にはJavaScriptが必要です。</noscript></section>
+<details class="box" id="inquiry" hidden>
+<summary>チェック結果から見積もり相談文を作る（無料）</summary>
+<p>1物件の制作を依頼したい方へ。上のチェックを変えると文面も更新されます。未確認の項目は、確認が必要なものとして記載します。</p>
+<pre id="draft"></pre>
+<div class="actions"><button id="copyDraft" type="button">相談文をコピー</button><a href="https://coconala.com/services/4616795" target="_blank" rel="noopener noreferrer">ココナラで制作内容を見る（11,000円）↗</a></div>
+<p id="draftStatus" role="status"></p>
+<small>コピーだけでは送信されません。希望納期や使い道を加え、内容を確認してから見積もり相談にお使いください。</small>
+</details>
 <section class="buy" id="choose"><h2>制作を頼む？　自社で作る？</h2>
 <div class="box" style="margin-bottom:16px"><p>今の状況に合うものを選ぶと、次に確認することを表示します。</p>
 <div class="pick" id="route" role="group" aria-label="制作方法を選ぶ"><button type="button" data-kind="request" aria-pressed="false">1物件を仕上げてほしい</button><button type="button" data-kind="own" aria-pressed="false">自社で繰り返し作りたい</button><button type="button" data-kind="prep" aria-pressed="false">素材がそろっていない</button></div>
@@ -68,6 +81,18 @@ function update(){
  el('count').textContent=kind+'　未確認 '+missing.length+' / '+list.length+'項目'
  el('todo').textContent=kind+'のマイソク制作メモ\n'+(missing.length?missing.map(x=>'・'+x).join('\n'):'準備項目を確認しました。掲載前に最新の元資料と照合してください。')
  el('status').textContent=''
+ const subjects=[...(kind==='賃貸'?['賃料・月額費用','初期費用・契約条件・入居時期']:['販売価格・購入時の諸費用','月額費用の有無・引渡し条件']),'面積・交通などの物件概要','写真の掲載許可と写り込み','間取り図','会社情報・取引態様','募集状況・更新日・表示事項']
+ const group=done=>subjects.filter((_,i)=>el(kind+i).checked===done).join('、')
+ el('draft').textContent=[
+  kind+'物件のマイソク制作について、見積もりをお願いします。',
+  '希望内容は1物件、A4片面1案です。配布用PDF・確認用PNG・編集用HTMLを希望します。',
+  '',
+  ...(group(true)?['確認済みの項目','・'+group(true)]:[]),
+  ...(group(false)?['これから確認する項目','・'+group(false)]:['チェックリストの7項目はすべて確認済みです。']),
+  '',
+  'この内容で11,000円の基本料金に収まるか、必要な資料と、資料がそろってからの納期の目安を教えていただけますか。'
+ ].join('\n')
+ el('draftStatus').textContent=''
 }
 for(const kind of Object.keys(special)){
  const group=document.createElement('div');group.id=kind;el('check').append(group)
@@ -75,9 +100,31 @@ for(const kind of Object.keys(special)){
 }
 function switchForm(){for(const k of Object.keys(special))el(k).hidden=document.querySelector('input[name=kind]:checked').value!==k;update()}
 el('ready').addEventListener('change',switchForm)
-el('copy').onclick=async()=>{const memo=el('todo').textContent;try{await navigator.clipboard.writeText(memo);el('status').textContent='確認メモをコピーしました。'}catch{let r=document.createRange();r.selectNodeContents(el('todo'));let sel=getSelection();sel.removeAllRanges();sel.addRange(r);el('status').textContent='選択されたメモをコピーしてください。'}}
+function bindCopy(button,source,status,name){
+ el(button).onclick=async()=>{
+  const content=el(source).textContent
+  try{
+   await navigator.clipboard.writeText(content)
+   if(el(source).textContent===content)el(status).textContent=name+'をコピーしました。'
+  }catch{
+   const r=document.createRange(),sel=getSelection()
+   r.selectNodeContents(el(source));sel.removeAllRanges();sel.addRange(r)
+   el(status).textContent='選択された'+name+'をコピーしてください。'
+  }
+ }
+}
+bindCopy('copy','todo','status','確認メモ')
+bindCopy('copyDraft','draft','draftStatus','相談文')
 el('print').onclick=()=>window.print()
 switchForm()
+el('inquiry').hidden=false
+const channel=new URLSearchParams(location.search).get('from')
+if(['x','ig','note'].includes(channel)){
+ const link=document.querySelector('#own a'),target=new URL(link.href)
+ target.searchParams.set('utm_source',channel)
+ target.searchParams.set('utm_medium','social')
+ link.href=target.href
+}
 
 const choices={
  request:['1物件の制作を相談','元資料、使用できる写真と間取図、希望納期をご用意ください。完成後に自社で金額を変える場合は、編集用HTMLをWindows 11のEdgeまたはChromeで使えます。','ココナラで納品内容を確認する（11,000円）','#request a'],
