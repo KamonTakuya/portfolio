@@ -16,6 +16,10 @@
 small{display:block;color:#46615c;margin-top:10px}#err{color:#a13223}#memo{font-size:16px;min-height:140px}#advice{margin-top:22px}.nextlink{display:block;margin-top:13px}#advice a{margin-top:12px}#advice h2{font-size:19px}
 @media(max-width:720px){.grid,.list{grid-template-columns:1fr}table{font-size:13px}#memo{min-height:205px}}
 @media print{header,footer,#fields,.actions,#advice,.nextlink,button{display:none!important}#out,#diff,#out .eyebrow{color:#123f3c;background:white}.grid{display:block}.box{padding:10px}textarea{width:100%}}
+
+.buy{margin-top:32px}.buy .list{align-items:stretch}.buy article{display:flex;flex-direction:column;gap:12px}.buy h3{margin:0;line-height:1.5;font-size:20px}.buy .eyebrow,.buy small{margin:0}.buy small{font-size:13px;display:block;color:#425c56;font-weight:400}.buy .price{font-weight:700;font-size:24px;color:#123f3c}.buy img{display:block;width:100%;height:auto;border-radius:10px}.buy .btn{text-align:center;line-height:1.6}.buy article .btn{margin-top:auto}.buy #quoteHelp{margin-top:18px;scroll-margin-top:16px}.buy #qfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 18px}.buy select{display:block;width:100%;margin-top:4px}.buy textarea{margin-top:8px;height:16em}.buy .actions{margin:14px 0;align-items:stretch}.buy #briefStatus{color:#006658;font-weight:bold}
+@media(max-width:730px){.buy .list,.buy #qfields{grid-template-columns:1fr}.buy .actions>*{width:100%}}
+@media print{.buy{display:none}}
 </style></head>
 <body><header><b><a href="./">不動産の資料室</a></b><a href="../tools/">無料ツール一覧</a></header>
 <main><div class="intro"><span class="eyebrow">賃貸オーナー・管理会社向け　／　無料・登録不要</span>
@@ -36,12 +40,59 @@ small{display:block;color:#46615c;margin-top:10px}#err{color:#a13223}#memo{font-
 <p id="status" role="status"></p>
 <section class="box panel"><h2>なぜ24か月で同額になる？</h2>
 <p>月12万円の1か月分と、5,000円×24か月分の値下げが、どちらも12万円だからです。入居が25か月続くと、毎月値下げする案だけ減額がもう1回増え、無料期間を設けた案の収入が5,000円多くなります。</p></section>
-<div id="advice" class="list"><section class="box"><span class="eyebrow">募集条件を決めたら</span><h2>物件資料の制作を相談する</h2><p>家賃と適用条件が伝わるマイソクを1住戸・A4片面で制作。下の依頼文に希望納期を添えてご相談ください。</p>
-<label for="brief">相談用の文例</label><textarea readonly id="brief">賃貸1住戸のマイソク制作を相談します。家賃とキャンペーンの適用条件を分けて掲載したいです。写真・間取りの支給方法と、納品までの日数を教えてください。</textarea>
-<div class="actions"><button class="lite" id="sendcopy">依頼文をコピー</button></div><p id="briefStatus" role="status"></p>
-<a class="nextlink" href="https://coconala.com/services/4616795">ココナラで制作例を見る（11,000円）↗</a></section>
-<section class="box"><span class="eyebrow">オーナーへの定期報告に</span><h2>複数物件の反響をまとめる</h2><p>条件を変える前後で、問い合わせや内見の件数を報告する方へ。募集活動報告書の見本を確認できます。</p>
-<a class="nextlink" href="https://kamon-design.booth.pm/items/9529632?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=freerent">BOOTHで報告書の見本を見る（5,980円）↗</a><small>Windows 11用の募集活動報告書作成ツールです。この比較計算は無料で使えます。</small><a class="nextlink" href="./">まず無料で募集報告文を作る →</a></section></div>
+<section class="buy" aria-labelledby="nextstep">
+<h2 id="nextstep">試算のあと、何を用意しますか？</h2>
+<div class="list">
+<article class="box">
+<span class="eyebrow">入居を検討する方へ</span>
+<h3>家賃と写真を更新できるマイソク</h3>
+<p class="price">11,000円 <small>ココナラ ｜ 見積り相談後に購入</small></p>
+<a href="../tools/compare/listing.png" class="preview"><img src="../tools/compare/listing.png" alt="賃貸の募集図面の見本を拡大する" width="1400" height="1400" loading="lazy"></a>
+<small>架空の賃貸物件の自主制作例。写真はAI生成。タップで拡大できます。</small>
+<p>住戸1件・A4縦片面1案。配布用PDF、確認用PNG、物件専用の編集用HTMLと操作メモを納品します。</p>
+<p>編集はWindows 11のEdge・Chromeに対応。初稿後の軽微な修正はまとめて2回まで。撮影・間取図作成は含みません。</p>
+<a href="../tools/listing/trial/">家賃・写真の差し替えを無料で試す →</a>
+<a class="btn" href="#quoteHelp">5項目の見積り依頼文を作る ↓</a>
+</article>
+<article class="box">
+<span class="eyebrow">オーナーへの定期報告に</span>
+<h3>複数の部屋の募集活動をA4に集計</h3>
+<p class="price">5,980円 <small>BOOTH ｜ 買い切り・Windows 11用</small></p>
+<a class="preview" href="owner-example.png"><img src="owner-example.png" width="1200" height="1200" alt="2棟4室の募集活動報告書の出力見本を拡大する" loading="lazy"></a>
+<small>架空の2棟4室の集計例。タップで拡大できます。</small>
+<p>Excel・CSVから、部屋別の閲覧・問い合わせ・内見・申込件数を整理。実施したことと次の対応を書き加えて、印刷・PDF保存できます。</p>
+<p>1件の報告文だけなら無料版をお使いください。複数物件をまとめて管理する方には標準版があります。</p>
+<a href="./">無料で募集報告文を作る →</a>
+<a class="btn" href="https://kamon-design.booth.pm/items/9529632?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=freerent">BOOTHで標準版の仕様を見る ↗</a>
+</article></div>
+<section id="quoteHelp" class="box">
+<span class="eyebrow">賃貸マイソク制作 ｜ 相談の準備</span><h2>手元の資料に合わせて、依頼文を作る</h2>
+<p>分かる項目だけ選べます。試算した家賃は転記しません。物件名や入居者の個人情報は不要です。</p>
+<div id="qfields"></div>
+<label for="brief">ココナラの見積り相談に貼り付ける文章</label>
+<textarea readonly id="brief" rows="7" aria-label="見積り依頼文"></textarea>
+<div class="actions"><button id="sendcopy" type="button">依頼文をコピー</button><a class="btn" href="https://coconala.com/services/4616795">ココナラで無料見積り相談へ ↗</a></div>
+<small id="briefStatus" role="status"></small><small>コピーだけでは送信されません。商品ページの「無料で見積り相談」から、希望日などを追記してご利用ください。</small>
+</section></section>
+<script>
+(()=>{
+const area=document.getElementById('qfields'),memo=document.getElementById('brief'),status=document.getElementById('briefStatus');
+const options=[['物件種別','マンション','アパート','戸建て','その他'],['用途','店頭配布','内見用','メール添付'],['希望納期','応相談','希望日あり（送信前に追記）'],['物件概要・費用・必須表記','支給可能','一部準備中','既存図面あり'],['掲載許可のある素材','写真1枚と間取図1枚あり','写真2枚あり','素材について要相談'],['会社情報・ロゴ','どちらも支給可能','会社情報のみ支給可能'],['希望色','おまかせ','会社のロゴに合わせる','希望色あり（送信前に追記）'],['Windows 11のEdge・Chromeで編集','利用可能','利用できないため要相談']];
+const selects=options.map(([title,...values])=>{
+const label=document.createElement('label'),sel=document.createElement('select');label.textContent=title;
+for(const value of ['未定',...values])sel.add(new Option(value,value));
+label.append(sel);area.append(label);return sel});
+function prepare(){
+ const [type,use,date,source,photo,logo,color,pc]=selects.map(s=>s.value);
+ memo.value=['賃貸1住戸のマイソク制作を相談します。','① 賃貸／物件種別：'+type+'／用途：'+use+'／希望納期：'+date,'② 物件概要・確定条件・必須表記：'+source,'③ 掲載許可のある素材：'+photo,'④ 会社情報・ロゴ：'+logo+'／希望色：'+color,'⑤ Windows 11のEdgeまたはChromeでの編集：'+pc,'この条件での制作可否とお見積もりをお願いします。'].join('\n');
+ status.textContent='';
+}
+area.addEventListener('change',prepare);prepare();
+document.getElementById('sendcopy').onclick=async()=>{
+try{await navigator.clipboard.writeText(memo.value);status.textContent='依頼文をコピーしました。'}catch{memo.select();status.textContent='選択された文章をコピーしてください。'}
+};
+})();
+</script>
 </main><footer><a href="rates/">内見率・申込率を確認する</a><a href="examples/">募集報告の例文を見る</a></footer>
 <script>
 const el=id=>document.getElementById(id),fields=['rent','cut','free','stay'],yen=v=>v.toLocaleString('ja-JP')+'円';
@@ -68,5 +119,5 @@ for(const id of fields)el(id).oninput=update;
 el('reset').onclick=()=>{for(const id of fields)el(id).value=el(id).defaultValue;update()};
 el('print').onclick=()=>window.print();
 async function copy(id,status){try{await navigator.clipboard.writeText(el(id).value);el(status).textContent='コピーしました。'}catch{el(id).select();el(status).textContent='選択した文をコピーしてください。'}}
-el('copy').onclick=()=>copy('memo','status');el('sendcopy').onclick=()=>copy('brief','briefStatus');update();
+el('copy').onclick=()=>copy('memo','status');update();
 </script></body></html>
