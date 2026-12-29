@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../tools/style.css">
 <style>
 main{max-width:960px}.intro{margin:30px 0 24px}h1{font-size:clamp(25px,4vw,40px);text-wrap:initial}h2{font-size:clamp(19px,3vw,23px)}.sample{background:#113d39;color:white;border-radius:18px;padding:clamp(16px,3vw,30px)}.sample .eyebrow{color:#d9f791}table{width:100%;text-align:right;border-collapse:collapse;font-size:clamp(13px,2vw,17px);font-variant-numeric:tabular-nums}th:first-child{text-align:left}th,td{padding:10px 1px;border-bottom:1px solid #ffffff44}tfoot{color:#d9f791;font-weight:bold}.sample p{font-size:14px;margin-top:14px}.panel{margin:22px 0}.btn{text-align:center}.soft{color:#12443c;background:#dfede8}.aside{font-size:14px;color:#44615b;margin:12px 0}.actions{gap:10px}#choose{scroll-margin-top:20px}#choose .list{gap:8px 20px}select{margin-top:4px}#out{border-left:4px solid #007664;background:#eef6ed;padding:16px;margin:18px 0 10px}#out strong{font-size:18px}#out p{margin:6px 0 12px}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:12px}figcaption{font-size:13px;color:#46615c;margin-top:6px}.box h3{font-size:17px;margin:18px 0 3px}p a{overflow-wrap:anywhere}summary{font-weight:bold;cursor:pointer}details{margin-top:16px}details p{margin-top:8px}@media(max-width:590px){.actions>*{width:100%}.intro{margin-top:20px}.box{padding:16px}#out{padding:12px}}@media print{#choose,.actions{display:none}}
+#request{scroll-margin-top:15px}#request summary{font-size:18px;color:var(--teal)}#request label{display:block;min-width:0}#request select,#request textarea{width:100%;max-width:100%;font-size:16px}#request textarea{min-height:16em;line-height:1.6}#request .list{margin:16px 0}#request button{margin:6px 0}.nextstep{margin:14px 0}.nextstep a{display:inline-block}
 </style></head>
 <body><header><b><a href="./">不動産の資料室</a></b><a href="../tools/">無料ツール一覧</a></header>
 <main>
@@ -18,7 +19,7 @@ main{max-width:960px}.intro{margin:30px 0 24px}h1{font-size:clamp(25px,4vw,40px)
 <h1>募集活動報告書のための<br>部屋別集計表と記入例</h1>
 <p>今週、問い合わせは増えたのに、内見がなかったのはどの部屋？　Excelで開けるCSVに、1室・1期間を1行ずつ記録します。</p>
 <div class="actions"><a class="btn" href="rooms-blank.csv" download>無料のひな形を保存（CSV）</a><a class="btn soft" href="rooms-example.csv" download>2室・2週間の記入例（CSV）</a></div>
-<p class="aside">集計用の表です。自動集計やPDF作成の機能は含みません。<a href="#choose">自社の表で報告書を作れるか確認する ↓</a></p></div>
+<p class="aside">記録だけなら無料です。自動集計とPDF出力は標準版（買い切り5,980円）の機能です。<a href="#choose">自社の表で報告書を作れるか確認する ↓</a></p></div>
 <section class="sample"><span class="eyebrow">架空の記入例　／　ひよりハイツ　12月8日〜14日</span><h2>内見2件は、どちらも101号室</h2>
 <table aria-label="2室の募集状況"><thead><tr><th>号室</th><th>閲覧</th><th>問合せ</th><th>内見</th><th>申込</th></tr></thead><tbody><tr><th>101</th><td>120</td><td>5</td><td>2</td><td>1</td></tr><tr><th>202</th><td>80</td><td>3</td><td>0</td><td>0</td></tr></tbody><tfoot><tr><th>合計</th><td>200</td><td>8</td><td>2</td><td>1</td></tr></tfoot></table>
 <p>報告文の例　「202号室は問い合わせが前週の1件から3件に増え、内見は0件でした。次回は内見の候補日を複数案内し、日程調整の状況もご報告します。」</p><p><a href="rooms-output.html" style="color:#d9f791">この2室のA4報告書と送付文の見本を見る →</a></p></section>
@@ -28,7 +29,7 @@ main{max-width:960px}.intro{margin:30px 0 24px}h1{font-size:clamp(25px,4vw,40px)
 <h3>③ 空欄と0を分ける</h3><p>確認して実績がなければ「0」、まだ集計していなければ空欄にします。空欄を0にすると、確認前の数字が報告に混ざります。</p>
 <details><summary>CSVの10項目とExcelで開くときの注意</summary><p>オーナーID、オーナー名、物件名、号室、開始日、終了日、閲覧数、問い合わせ数、内見数、申込数。日付は2026-12-08のように記入します。先頭に0のある号室やIDは、Excelの「テキストまたはCSVから」で文字列として取り込んでください。</p></details></section>
 <section class="box panel" id="choose"><span class="eyebrow">購入前の確認　／　ファイル送信不要</span><h2>今の管理表をそのまま使える？</h2>
-<p>必要な作業と手元の環境を選ぶと、無料で済む方法や購入前に確認したい点を表示します。</p>
+<p>表の列名や並びが異なるだけなら、標準版で取り込む列を指定できます。社名・ロゴや指定色を反映する場合は、<a href="#request" id="jumpRequest">個別制作の相談文を作る</a>へ。</p>
 <div class="list">
 <label>作りたいもの<select id="task"><option value="">選んでください</option><option value="memo">1室の報告メール</option><option value="table">反響を記録する表だけ</option><option value="pdf">複数の部屋をオーナー別にA4へ集計</option><option value="custom">社名・ロゴや自社書式の指定あり</option></select></label>
 <label>利用環境<select id="pc"><option value="">未確認</option><option value="yes">Windows 11のEdgeまたはChrome</option><option value="no">スマホ・Mac・その他の環境</option></select></label>
@@ -36,10 +37,24 @@ main{max-width:960px}.intro{margin:30px 0 24px}h1{font-size:clamp(25px,4vw,40px)
 <label>ファイルの形式と上限<select id="format"><option value="">未確認</option><option value="ok">下記の条件をすべて満たす</option><option value="other">変換・分割や数式の処理が必要</option></select></label></div>
 <p class="aside">標準版の条件　CSVまたは.xlsxの1シート。5MB・データ5,000行・80列以内。数式は値に変換します。自動での物件情報取得やメール送信はできません。</p>
 <div id="out" role="status"><strong id="heading">まず「作りたいもの」を選択</strong><p id="reason">選択内容はこのページ内だけで処理します。実ファイルを検査する機能ではありません。</p><a id="go" hidden></a></div><button class="lite" id="clear">選択をリセット</button></section>
+<details class="box panel" id="request">
+<summary>社名・ロゴ入りの募集報告書を相談する（33,000円）</summary>
+<p>1社・入力表1書式・標準の報告書1書式が対象です。列の対応、社名・支給ロゴ1点・指定色1色、見出し2か所と送付文の定型句を調整します。既存帳票の完全再現や元データの集計代行は含みません。</p>
+<p class="aside">実データは不要です。選択すると相談文が変わります。この画面からは送信されません。</p>
+<div class="list">
+<label>管理表の形式<select id="kind"><option>未確認</option><option>Excel（.xlsx）</option><option>CSV</option></select></label>
+<label>集計の単位<select id="freq"><option>応相談</option><option>週ごと</option><option>月ごと</option><option>隔週</option></select></label>
+<label>対象の部屋数<select id="units"><option>未定</option><option>1〜10室</option><option>11〜50室</option><option>51〜100室</option><option>101室以上</option></select></label>
+<label>資料のデザイン<select id="look"><option>相談したい</option><option>社名と指定色を反映したい</option><option>社名・指定色と使用許諾のあるロゴを反映したい</option></select></label>
+</div>
+<label for="draft">見積もり相談文</label><textarea id="draft" rows="10" readonly></textarea>
+<p class="aside">コピー後、必要に応じて希望納期や見出しを記入してください。添付する場合は列名と架空の2〜3行だけにし、実在の氏名・物件名・連絡先は含めないでください。</p>
+<div class="actions"><button id="take" type="button">相談文をコピー</button><a href="https://coconala.com/services/4618852" target="_blank" rel="noopener noreferrer">ココナラの個別制作を確認 ↗</a></div>
+<span role="status" id="done"></span></details>
 <section class="box grid panel" id="example"><figure><a href="owner-example.png"><img src="owner-example.png" width="1200" height="1200" loading="lazy" alt="募集レポートの出力例を拡大"></a><figcaption>上の画像は2棟4室の例です。<a href="rooms-output.html">配布CSVと同じ2室の例を見る</a></figcaption></figure>
 <div><h2>標準版でできること</h2><p>集計済みの表からオーナーごとに部屋をまとめ、前回との差と次の対応をA4の報告書に整理。宛先ごとに印刷・PDF保存できます。</p><p class="aside">Windows 11のEdge・Chrome用。ZIPを展開し、HTMLを開いて使います。集計前の明細の変換や独自帳票の制作は含みません。</p><div class="actions"><a class="btn" id="product" href="https://kamon-design.booth.pm/items/9529632?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=rooms_template">BOOTHで仕様を見る（買い切り5,980円）↗</a></div>
 <p class="aside"><a id="custom" href="https://coconala.com/services/4618852">自社向けの個別制作を相談する（ココナラ・33,000円）↗</a></p></div></section>
-</main><footer><a href="./">無料の募集報告文メーカー</a><a href="rates/">内見率と申込率の計算</a><a href="freerent.html">フリーレントと値下げの比較</a></footer>
+<p class="nextstep">募集図面の写真や家賃も更新する場合は、<a href="../tools/listing/trial/">架空物件で差し替えを無料体験 →</a></p></main><footer><a href="./">無料の募集報告文メーカー</a><a href="rates/">内見率と申込率の計算</a><a href="freerent.html">フリーレントと値下げの比較</a></footer>
 <script>
 const $=id=>document.getElementById(id),fields=['task','pc','source','format'].map($);
 const sourceTag=new URLSearchParams(location.search).get('from');
@@ -58,11 +73,26 @@ function render(){
  if(!task)return show(...initial);
  if(task==='memo')return show('無料の報告文メーカーで作れます','物件ごとの件数と次の対応を入力すると、メール用の文面をコピーできます。','1室分の報告文を作る →','./');
  if(task==='table')return show('このページの無料CSVが使えます','記録用の表だけなら標準版の購入は不要です。','ひな形を保存する','rooms-blank.csv');
- if(task==='custom')return show('独自書式は個別にご相談ください','標準版ではレイアウトを変更できません。架空の記入例とご希望の利用環境を添え、対応可否を先にご確認ください。','個別制作の見積り相談へ（33,000円）↗',$('custom').href);
+ if(task==='custom'){
+ const limits=pc==='no'||source==='raw'||source==='none'||format==='other';
+ show('個別制作の範囲を確認しましょう',limits?'選択した条件に対象外の項目があります。Windows 11・集計済みの10項目・ファイル上限を確認し、整えられるかご相談ください。':'標準レイアウトに社名・ロゴ・指定色を反映します。既存帳票の完全再現は対象外です。','ココナラで仕様を確認（33,000円）↗',$('custom').href);
+ $('request').open=true;return;
+ }
  if(pc==='no')return show('標準版の動作対象外です','Windows 11のEdgeまたはChromeを使えるかご確認ください。','無料で報告文を作る →','./');
  if(source==='raw'||source==='none'||format==='other')return show('先に管理表を整えてください','10項目をひな形に合わせ、期間別・部屋別に集計します。数式は値に変換し、ファイルの上限を確認してください。','ひな形を保存する','rooms-blank.csv');
  if(!pc||!source||!format)return show('残りの条件を確認してください','標準版の利用環境、元データ、ファイルの形式と上限をすべて選ぶと、判定できます。');
  show('選択した条件は標準版の対象です','オーナーごとの集計とA4出力に使えます。実際の表の列と記入例を比べてからご検討ください。','BOOTHで出力見本と価格を見る（5,980円）↗',$('product').href);
 }
-fields.forEach(f=>f.onchange=render);$('clear').onclick=()=>{fields.forEach(f=>f.selectedIndex=0);render()};render();
+const briefFields=['kind','freq','units','look'].map($);
+function makeBrief(){
+ const [kind,freq,units,look]=briefFields.map(x=>x.value);
+ const notes=[$('pc').value==='no'?'Windows 11以外の環境です。':'', ['raw','none'].includes($('source').value)?'管理表は準備中です。':'',$('format').value==='other'?'ファイルの変換や分割が必要です。':''].filter(Boolean).join('');
+ $('draft').value=['募集活動報告書の個別制作を検討しています。','① 管理表　'+kind+'。列名と架空の記入例を用意する際の注意点を教えてください。','② 集計単位　'+freq+'／対象　'+units+'／希望納期　応相談','③ 書式　'+look+'。見出しと送付文は相談希望です。',notes,'上記での対応可否、事前に必要な準備、お見積もりをお願いします。'].filter(Boolean).join('\n');
+ $('done').textContent='';
+}
+briefFields.forEach(f=>f.onchange=makeBrief);
+$('take').onclick=async()=>{try{await navigator.clipboard.writeText($('draft').value);$('done').textContent='コピーしました。内容をご確認のうえ、相談欄に貼り付けてください。'}catch{$('draft').focus();$('draft').select();$('done').textContent='選択中の文を手動でコピーしてください。'}};
+$('jumpRequest').onclick=()=>$('request').open=true;
+if(location.hash==='#request')$('request').open=true;
+fields.forEach(f=>f.onchange=()=>{render();makeBrief()});makeBrief();$('clear').onclick=()=>{[...fields,...briefFields].forEach(f=>f.selectedIndex=0);$('request').open=false;render();makeBrief()};render();
 </script></body></html>
