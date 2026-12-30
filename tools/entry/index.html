@@ -29,7 +29,7 @@
 <h2>この傷、写真2枚で場所が伝わる？</h2>
 <p>左右の枠を押して、同じ箇所を遠くから撮った写真と、近くから撮った写真を並べてください。</p>
 <small>JPEG・PNGで各15MBまで。写真は端末内だけで表示し、アップロードも保存もしません。元の写真はお手元に残してください。</small>
-<div class="paperbox">
+<div style="margin:12px 0"><button id="example" type="button">写真なしで試す　窓際の傷の見本</button><p id="desc" hidden role="status" style="font-size:15px;color:#125d55">イラストの記入例　洋室の窓の手前に、約5cmの線状の傷があります。</p></div><div class="paperbox">
 <div class="paperhead"><b>入居時の確認記録</b><label>場所　<select id="place" aria-label="記録場所"></select></label></div>
 <div class="shots"><label class="slot"><span class="caption">① 全景</span><span class="scene"><span id="hint0">部屋のどこ？</span><img id="photo0" hidden alt="① 全景のプレビュー"></span><input aria-label="① 全景を選ぶ" id="image0" type="file" accept="image/jpeg,image/png"></label><label class="slot"><span class="caption">② 接写</span><span class="scene"><span id="hint1">どんな状態？</span><img id="photo1" hidden alt="② 接写のプレビュー"></span><input aria-label="② 接写を選ぶ" id="image1" type="file" accept="image/jpeg,image/png"></label></div>
 <p class="tip" id="advice" role="status"></p>
@@ -68,23 +68,39 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('memo').te
  for(const [label] of prompts)place.add(new Option(label,label));
  let touched=false;place.onchange=()=>{touched=true};
  const urls=['',''],versions=[0,0];
+ const demo=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjY0Ij48cGF0aCBmaWxsPSIjZTJkNGJjIiBkPSJNMCAwaDQ0MHYyNjRIMHoiLz48cGF0aCBmaWxsPSIjYWZjZmNmIiBzdHJva2U9IiM3MzViNDIiIHN0cm9rZS13aWR0aD0iOCIgZD0iTTYzIC04aDMxMHYxNDhINjN6Ii8+PHBhdGggc3Ryb2tlPSIjNzM1YjQyIiBzdHJva2Utd2lkdGg9IjgiIGQ9Ik0yMTYgMHYxNDBNMCAxNDdoNDQwIi8+PHBhdGggZmlsbD0iI2RjYmE5MyIgZD0iTTAgMTUxaDQ0MHYxMTNIMHoiLz48cGF0aCBzdHJva2U9IiNiNDkxNjciIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTgwIDE1MUwwIDI2NG0xNTctMTEzLTMzIDExM205OS0xMTMgMiAxMTNtNzYtMTEzIDM4IDExM20zNS0xMTMgNjYgMTEzTTAgMjIyaDQ0MCIvPjxwYXRoIHN0cm9rZT0iIzZkNDUyYSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMjYxIDIwN2wxMC04IDExLTMgMTItNyIvPjxjaXJjbGUgY3g9IjI3OCIgY3k9IjE5OCIgcj0iNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NlNGEyNCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjY0Ij48cGF0aCBmaWxsPSIjZGNiYTkzIiBkPSJNMCAwaDQ0MHYyNjRIMHoiLz48cGF0aCBzdHJva2U9IiNiYTkwNmIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTM2IDBsMTAgMjY0TTMxMiAwbDk1IDI2NE0wIDIwMGg0NDAiLz48cGF0aCBzdHJva2U9IiM3ODRkMzUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTAiIGQ9Ik0xMzIgMTgxbDQ3LTQxIDUyLTE0IDU4LTM2Ii8+PHBhdGggc3Ryb2tlPSIjZjdlNmNiIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIGQ9Ik0xMzcgMTkwbDQ3LTQwIDU1LTE3IDU1LTMzIi8+PC9zdmc+"];
+ let mode=false,prev=2;
+ const ref=new URLSearchParams(location.search).get('via');
+ if(['yt','ig','x'].includes(ref)){const to=new URL(link.href);to.searchParams.set('utm_source','entry_'+ref);link.href=to.href}
+ $('example').onclick=()=>{
+ if(mode){reset();return}
+ if(urls.some(Boolean))return;
+ prev=place.selectedIndex;place.selectedIndex=2;mode=true;
+ for(let i of [0,1]){versions[i]++;const im=$('photo'+i);im.src=urls[i]=demo[i];im.hidden=false;$('hint'+i).hidden=true}
+ $('problem').hidden=true;sync()
+ };
  function sync(){
  const count=urls.filter(Boolean).length;
  $('advice').textContent=count===2?'2枚を配置しました。全景で位置が分かり、接写で傷や汚れの形が分かるか確認してください。':count===1?'もう一方の枠にも写真を選んでください。枠を押すと写真を変更できます。':'写真がなくても下の完成見本を確認できます。';
  const mark=states.map((v,n)=>v===2?n:-1).filter(n=>n>=0);
+ $('example').hidden=!!count&&!mode;
+ $('example').textContent=mode?'見本を閉じて自分の写真で試す':'写真なしで試す　窓際の傷の見本';
+ $('desc').hidden=!mode;place.disabled=mode;
+ $('clearPhotos').textContent=mode?'見本を閉じる':'写真を外す';
+ if(mode)$('advice').textContent='左の全景で窓との位置関係、右の接写で傷の形が分かります。枠を押すと自分の写真に切り替わります。';
  if(!touched&&!count)place.selectedIndex=mark[0]??2;
  $('nextStep').textContent=mark.length?'要記録 '+mark.length+'項目。写真は各2枚で計'+mark.length*2+'枚が目安です。':'写真を台帳に残すには';
- const u=new URL(link.href);u.searchParams.set('utm_content',count===2?'pair_complete':'preview');link.href=u.href;
+ const u=new URL(link.href);u.searchParams.set('utm_content',mode?'example':count===2?'pair_complete':'preview');link.href=u.href;
  $('clearPhotos').disabled=!count;
  }
  function release(i){if(urls[i])URL.revokeObjectURL(urls[i]);urls[i]='';const img=$('photo'+i);img.removeAttribute('src');img.hidden=true;$('hint'+i).hidden=false}
- function reset(){for(const i of [0,1]){versions[i]++;release(i);$('image'+i).value=''}$('problem').hidden=true;$('copyState').textContent='';sync()}
+ function reset(){if(mode){mode=false;place.selectedIndex=prev}for(const i of [0,1]){versions[i]++;release(i);$('image'+i).value=''}$('problem').hidden=true;$('copyState').textContent='';sync()}
  for(const i of [0,1])$('image'+i).onchange=async e=>{
  let f=e.target.files[0];if(!f)return;
  let v=++versions[i],url; e.target.value='';$('problem').hidden=true;
  try{if(!['image/jpeg','image/png'].includes(f.type)||f.size>15728640)throw Error();
  url=URL.createObjectURL(f);let pic=new Image();pic.src=url;await pic.decode();if(v!==versions[i]){URL.revokeObjectURL(url);return}
- release(i);urls[i]=url;let out=$('photo'+i);out.src=url;out.hidden=false;$('hint'+i).hidden=true;sync()
+ if(mode){reset()}release(i);urls[i]=url;let out=$('photo'+i);out.src=url;out.hidden=false;$('hint'+i).hidden=true;sync()
  }catch{if(url)URL.revokeObjectURL(url);if(v===versions[i]){$('problem').hidden=false;$('problem').textContent='写真は変更されていません。15MB以下のJPEGかPNGを選んでください。'}}
  };
  $('list').addEventListener('click',sync);$('reset').addEventListener('click',sync);$('clearPhotos').onclick=reset;window.addEventListener('pagehide',reset);
