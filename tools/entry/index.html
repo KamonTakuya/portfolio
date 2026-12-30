@@ -23,6 +23,16 @@
 #outputSample .msg{white-space:pre-line;font-size:14px;line-height:1.65;color:#163c37}
 #outputSample .fine{padding:0 14px 12px;margin:0;font-size:13px}
 @media(max-width:660px){#outputSample .outputs{grid-template-columns:1fr;padding:12px}#outputSample img{max-width:340px;margin:0 auto 8px}}
+
+#letterFilm{scroll-margin-top:110px;border:1px solid #b1cdc6;border-radius:12px;background:white;margin:14px 0}
+#letterFilm summary{padding:13px 12px;cursor:pointer;font-size:15px;font-weight:bold;line-height:1.55;color:#124746}
+#letterFilm summary span{display:inline-block;background:#ffdf8d;color:#153d40;padding:2px 8px;border-radius:20px;margin:0 6px 3px 0;font-size:13px}
+#letterFilm .watch{display:grid;grid-template-columns:minmax(0,275px) minmax(0,1fr);align-items:center;gap:22px;padding:10px 18px 20px}
+#letterFilm video{display:block;width:100%;height:auto;max-width:275px;background:#103b40;aspect-ratio:9/16;border-radius:10px;margin:auto}
+#letterFilm h3{font-size:19px;margin:0 0 8px}#letterFilm p{font-size:15px;margin:6px 0 14px}
+#letterFilm .btn{display:inline-block;text-align:center;max-width:100%;margin-top:6px}
+#outputSample{scroll-margin-top:108px}
+@media(max-width:650px){#letterFilm .watch{grid-template-columns:1fr;padding:0 12px 16px;gap:14px}#letterFilm video{max-width:min(270px,36vh)}#letterFilm .btn{width:100%;font-size:15px}}
 </style></head><body><main>
 <header><b>KAMON DESIGN</b><a href="../">無料ツール一覧</a></header>
 <section class="lead"><span class="tag">引越し当日　／　賃貸の入居チェック</span><h1>荷物を置く前に、<br class="no"><b>傷と汚れを確認。</b></h1>
@@ -41,7 +51,14 @@
 <h2>この傷、写真2枚で場所が伝わる？</h2>
 <p>左右の枠を押して、同じ箇所を遠くから撮った写真と、近くから撮った写真を並べてください。</p>
 <small>JPEG・PNGで各15MBまで。写真は端末内だけで表示し、アップロードも保存もしません。元の写真はお手元に残してください。</small>
-<div style="margin:12px 0"><button id="example" type="button">写真なしで試す　窓際の傷の見本</button><p id="desc" hidden role="status" style="font-size:15px;color:#125d55">イラストの記入例　洋室の窓の手前に、約5cmの線状の傷があります。</p></div><div class="paperbox">
+<div style="margin:12px 0"><button id="example" type="button">写真なしで試す　窓際の傷の見本</button><p id="desc" hidden role="status" style="font-size:15px;color:#125d55">イラストの記入例　洋室の窓の手前に、約5cmの線状の傷があります。</p></div><details id="letterFilm"><summary><span>▶ 18秒</span>床の傷、管理会社に何と送る？</summary>
+<div class="watch"><video controls playsinline preload="none" width="1080" height="1920" poster="report-poster.png" aria-label="入居時の傷を管理会社に伝える手順。無音、字幕付き" aria-describedby="filmText"><source src="report-demo.mp4" type="video/mp4"></video>
+<div><h3>撮った後は、何を書けばいい？</h3>
+<p id="filmText">確認日と部屋番号に、場所と傷の状態を添えます。例「洋室の窓枠の手前に約5cmの線状の傷があります」。最後に写真台帳を添付し、受領の返信をお願いします。</p>
+<p><a id="seeLetter" href="#outputSample">実際の台帳と連絡文を読む ↓</a></p>
+<p>写真2枚の配置はこのページで無料。最大12か所の台帳と連絡文をまとめて作るには、Windows 11・Edge用の製品版を使います。</p>
+<a id="filmOffer" class="btn" target="_blank" rel="noopener noreferrer" href="https://kamon-design.booth.pm/items/9567124?utm_source=entry&amp;utm_medium=referral&amp;utm_campaign=pair_trial&amp;utm_content=film_panel">BOOTHで見る　780円・買い切り ↗</a></div></div></details>
+<div class="paperbox">
 <div class="paperhead"><b>入居時の確認記録</b><label>場所　<select id="place" aria-label="記録場所"></select></label></div>
 <div class="shots"><label class="slot"><span class="caption">① 全景</span><span class="scene"><span id="hint0">部屋のどこ？</span><img id="photo0" hidden alt="① 全景のプレビュー"></span><input aria-label="① 全景を選ぶ" id="image0" type="file" accept="image/jpeg,image/png"></label><label class="slot"><span class="caption">② 接写</span><span class="scene"><span id="hint1">どんな状態？</span><img id="photo1" hidden alt="② 接写のプレビュー"></span><input aria-label="② 接写を選ぶ" id="image1" type="file" accept="image/jpeg,image/png"></label></div>
 <p class="tip" id="advice" role="status"></p>
@@ -94,12 +111,17 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('memo').te
  for(const [label] of prompts)place.add(new Option(label,label));
  let touched=false;place.onchange=()=>{touched=true};
  const urls=['',''],versions=[0,0];
- const sample=$('outputSample');
+ const sample=$('outputSample'),film=$('letterFilm'),movie=film.querySelector('video');
+ function deep(){if(location.hash==='#letterFilm')film.open=true;if(location.hash==='#outputSample')sample.open=true}
+ deep();window.addEventListener('hashchange',deep);
+ film.addEventListener('toggle',()=>{if(!film.open)movie.pause()});
+ $('seeLetter').addEventListener('click',()=>{movie.pause();sample.open=true});
+ movie.addEventListener('ended',()=>{const a=$('filmOffer'),u=new URL(a.href);u.searchParams.set('utm_content','film_finished');a.href=u.href});
  sample.addEventListener('toggle',()=>{const u=new URL(link.href);u.searchParams.set('utm_content',sample.open?'letter_sample':mode?'example':urls.every(Boolean)?'pair_complete':'preview');link.href=u.href});
  const demo=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjY0Ij48cGF0aCBmaWxsPSIjZTJkNGJjIiBkPSJNMCAwaDQ0MHYyNjRIMHoiLz48cGF0aCBmaWxsPSIjYWZjZmNmIiBzdHJva2U9IiM3MzViNDIiIHN0cm9rZS13aWR0aD0iOCIgZD0iTTYzIC04aDMxMHYxNDhINjN6Ii8+PHBhdGggc3Ryb2tlPSIjNzM1YjQyIiBzdHJva2Utd2lkdGg9IjgiIGQ9Ik0yMTYgMHYxNDBNMCAxNDdoNDQwIi8+PHBhdGggZmlsbD0iI2RjYmE5MyIgZD0iTTAgMTUxaDQ0MHYxMTNIMHoiLz48cGF0aCBzdHJva2U9IiNiNDkxNjciIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTgwIDE1MUwwIDI2NG0xNTctMTEzLTMzIDExM205OS0xMTMgMiAxMTNtNzYtMTEzIDM4IDExM20zNS0xMTMgNjYgMTEzTTAgMjIyaDQ0MCIvPjxwYXRoIHN0cm9rZT0iIzZkNDUyYSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMjYxIDIwN2wxMC04IDExLTMgMTItNyIvPjxjaXJjbGUgY3g9IjI3OCIgY3k9IjE5OCIgcj0iNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NlNGEyNCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjY0Ij48cGF0aCBmaWxsPSIjZGNiYTkzIiBkPSJNMCAwaDQ0MHYyNjRIMHoiLz48cGF0aCBzdHJva2U9IiNiYTkwNmIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTM2IDBsMTAgMjY0TTMxMiAwbDk1IDI2NE0wIDIwMGg0NDAiLz48cGF0aCBzdHJva2U9IiM3ODRkMzUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTAiIGQ9Ik0xMzIgMTgxbDQ3LTQxIDUyLTE0IDU4LTM2Ii8+PHBhdGggc3Ryb2tlPSIjZjdlNmNiIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIGQ9Ik0xMzcgMTkwbDQ3LTQwIDU1LTE3IDU1LTMzIi8+PC9zdmc+"];
  let mode=false,prev=2;
  const ref=new URLSearchParams(location.search).get('via');
- if(['yt','ig','x'].includes(ref)){for(const a of [link,document.querySelector('#kit a.btn')]){const to=new URL(a.href);to.searchParams.set('utm_source','entry_'+ref);a.href=to.href}}
+ if(['yt','ig','x'].includes(ref)){for(const a of [link,$('filmOffer'),document.querySelector('#kit a.btn')]){const to=new URL(a.href);to.searchParams.set('utm_source','entry_'+ref);a.href=to.href}}
  $('example').onclick=()=>{
  if(mode){reset();return}
  if(urls.some(Boolean))return;
