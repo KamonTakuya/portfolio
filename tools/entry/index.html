@@ -33,6 +33,14 @@
 #letterFilm .btn{display:inline-block;text-align:center;max-width:100%;margin-top:6px}
 #outputSample{scroll-margin-top:108px}
 @media(max-width:650px){#letterFilm .watch{grid-template-columns:1fr;padding:0 12px 16px;gap:14px}#letterFilm video{max-width:min(270px,36vh)}#letterFilm .btn{width:100%;font-size:15px}}
+#writeOne{background:#f2f7f4;margin:12px 12px 16px;border-radius:10px;padding:14px}
+#writeOne h3{font-size:17px}
+#writeOne p{font-size:14px;line-height:1.7;margin:4px 0 10px}
+#writeOne textarea{display:block;resize:vertical;width:100%;min-height:145px;font:inherit;font-size:16px;line-height:1.65;background:white;color:#183d39;padding:10px;border:1px solid #90b2a6;border-radius:8px;margin-bottom:10px}
+#writeOne .buy36{border-top:1px solid #c5d9ce;margin-top:14px;padding-top:12px}#writeOne [role="status"]{color:#154d41;font-weight:bold}
+#writeOne button,#writeOne .btn{font-size:15px;max-width:100%;text-align:center;white-space:normal}
+#writeOne a.btn{display:inline-block}
+@media(max-width:560px){#writeOne{padding:12px;margin:8px}#writeOne button,#writeOne a.btn{width:100%}}
 </style></head><body><main>
 <header><b>KAMON DESIGN</b><a href="../">無料ツール一覧</a></header>
 <section class="lead"><span class="tag">引越し当日　／　賃貸の入居チェック</span><h1>荷物を置く前に、<br class="no"><b>傷と汚れを確認。</b></h1>
@@ -78,7 +86,23 @@
 2．玄関｜照明スイッチの下　スイッチの下の壁に横長の灰色の汚れがあります。
 
 添付の記録をご確認のうえ、受領のご返信をいただけますと幸いです。よろしくお願いいたします。</div></div></div>
-<p class="fine">架空の記入例です。体験で選んだ写真は使いません。製品版で台帳をPDFに保存し、ご自身でメールに添付して送ります。</p></details>
+<p class="fine">架空の記入例です。体験で選んだ写真は使いません。製品版で台帳をPDFに保存し、ご自身でメールに添付して送ります。</p>
+<div id="writeOne">
+<h3>1か所だけ伝えるときの無料ひな形</h3>
+<p>コピー先で［ ］を埋め、写真を添付してから送ってください。指定の提出方法・期限がある場合はそちらを優先してください。</p>
+<textarea readonly id="letterBlank" aria-label="管理会社宛ての連絡文ひな形" rows="7">管理ご担当者様
+
+［物件名・号室］の入居時の状況についてご連絡します。
+［確認日］に、［部屋・位置］で［傷や汚れの状態］を確認しました。
+写真を添付しますので、ご確認のうえ、受領のご返信をいただけますと幸いです。
+
+［氏名］</textarea>
+<button id="copyBlank" type="button">空欄付きの文面をコピー</button>
+<p id="letterDone" role="status"></p>
+<div class="buy36"><h3>傷や汚れが何か所もある方へ</h3>
+<p>「入居きろく」は、同じ入力から最大12か所・写真24枚のA4台帳と連絡文を作成。途中保存して後から追記できます。</p>
+<p>Windows 11・Edge用。スマホの写真はPCへ移して使います。</p>
+<a id="blankOffer" class="btn" href="https://kamon-design.booth.pm/items/9567124?utm_source=entry&amp;utm_medium=referral&amp;utm_campaign=letter_template&amp;utm_content=template" target="_blank" rel="noopener noreferrer">BOOTHで見る　780円・買い切り ↗</a></div></div></details>
 <p><b>Windows 11・Edge用　買い切り</b><br>スマホでは無料体験まで。PCで続きを見るには購入先をコピーしてください。</p>
 <div class="line"><a class="btn" id="ledgerOffer" target="_blank" rel="noopener noreferrer" href="https://kamon-design.booth.pm/items/9567124?utm_source=entry&amp;utm_medium=referral&amp;utm_campaign=pair_trial&amp;utm_content=preview">BOOTHで見る　780円 ↗</a><button id="pcLink">PC用に購入先をコピー</button></div>
 <p class="tip" id="copyState" role="status"></p><small>スマホの写真はPCに移し、製品版で選び直してください。購入先のコピーに写真や記録場所は含みません。</small>
@@ -120,8 +144,13 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('memo').te
  sample.addEventListener('toggle',()=>{const u=new URL(link.href);u.searchParams.set('utm_content',sample.open?'letter_sample':mode?'example':urls.every(Boolean)?'pair_complete':'preview');link.href=u.href});
  const demo=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjY0Ij48cGF0aCBmaWxsPSIjZTJkNGJjIiBkPSJNMCAwaDQ0MHYyNjRIMHoiLz48cGF0aCBmaWxsPSIjYWZjZmNmIiBzdHJva2U9IiM3MzViNDIiIHN0cm9rZS13aWR0aD0iOCIgZD0iTTYzIC04aDMxMHYxNDhINjN6Ii8+PHBhdGggc3Ryb2tlPSIjNzM1YjQyIiBzdHJva2Utd2lkdGg9IjgiIGQ9Ik0yMTYgMHYxNDBNMCAxNDdoNDQwIi8+PHBhdGggZmlsbD0iI2RjYmE5MyIgZD0iTTAgMTUxaDQ0MHYxMTNIMHoiLz48cGF0aCBzdHJva2U9IiNiNDkxNjciIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTgwIDE1MUwwIDI2NG0xNTctMTEzLTMzIDExM205OS0xMTMgMiAxMTNtNzYtMTEzIDM4IDExM20zNS0xMTMgNjYgMTEzTTAgMjIyaDQ0MCIvPjxwYXRoIHN0cm9rZT0iIzZkNDUyYSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMjYxIDIwN2wxMC04IDExLTMgMTItNyIvPjxjaXJjbGUgY3g9IjI3OCIgY3k9IjE5OCIgcj0iNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NlNGEyNCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjY0Ij48cGF0aCBmaWxsPSIjZGNiYTkzIiBkPSJNMCAwaDQ0MHYyNjRIMHoiLz48cGF0aCBzdHJva2U9IiNiYTkwNmIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTM2IDBsMTAgMjY0TTMxMiAwbDk1IDI2NE0wIDIwMGg0NDAiLz48cGF0aCBzdHJva2U9IiM3ODRkMzUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTAiIGQ9Ik0xMzIgMTgxbDQ3LTQxIDUyLTE0IDU4LTM2Ii8+PHBhdGggc3Ryb2tlPSIjZjdlNmNiIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIGQ9Ik0xMzcgMTkwbDQ3LTQwIDU1LTE3IDU1LTMzIi8+PC9zdmc+"];
  let mode=false,prev=2;
- const ref=new URLSearchParams(location.search).get('via');
- if(['yt','ig','x'].includes(ref)){for(const a of [link,$('filmOffer'),document.querySelector('#kit a.btn')]){const to=new URL(a.href);to.searchParams.set('utm_source','entry_'+ref);a.href=to.href}}
+ const qs=new URLSearchParams(location.search),ref=qs.get('via');
+ $('copyBlank').onclick=async()=>{
+ const field=$('letterBlank'),status=$('letterDone');
+ try{await navigator.clipboard.writeText(field.value);status.textContent='コピーしました。貼り付けた後に［ ］の5項目を書き換えてください。';const to=new URL($('blankOffer').href);to.searchParams.set('utm_content','after_copy');$('blankOffer').href=to.href}
+ catch{field.focus();field.select();field.setSelectionRange(0,field.value.length);status.textContent='文面を選択しました。端末のコピー操作をお使いください。'}
+ };
+ if(['yt','ig','x'].includes(ref)){for(const a of [link,$('blankOffer'),$('filmOffer'),document.querySelector('#kit a.btn')]){const to=new URL(a.href);to.searchParams.set('utm_source','entry_'+ref);if(qs.get('clip')==='letter')to.searchParams.set('utm_campaign','report_short');a.href=to.href}}
  $('example').onclick=()=>{
  if(mode){reset();return}
  if(urls.some(Boolean))return;
