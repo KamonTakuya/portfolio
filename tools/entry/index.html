@@ -8,20 +8,38 @@
 @media(max-width:690px){main{padding:15px}section{padding:16px}.ad,#list,.pair{grid-template-columns:1fr}article p{min-height:0}article{padding:13px}.ad img{max-width:275px;margin:auto}.progress{padding:10px 13px}.progress b{font-size:15px}.lead{padding-top:12px}}
 @page{size:A4;margin:14mm}
 @media print{body{background:white;font-size:10pt}main{padding:0}.lead{padding:0}header,.no,.progress,button,footer,.ad,.pair,.btn,.group,section:not(.lead){display:none}.paper{display:block}.lead h1{font-size:21pt}.lead p{margin:4px 0}.lead{margin:0 0 12px;border:0}#list{display:block}article{padding:1.75mm 0;border:0;border-top:1px solid #adbdbb;border-radius:0;break-inside:avoid}h3{font-size:11pt;margin:0}article p{font-size:9.5pt;min-height:0;margin:0}article .paper{float:right;font-size:10pt}.bottom{margin-top:3mm;border-top:2px solid #163942;padding-top:2mm}}
+
+#preview,#kit{scroll-margin-top:104px}#preview .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#preview .slot{border:1px solid #cfdddb;border-radius:10px;overflow:hidden;position:relative;display:block;cursor:pointer;background:#f2f6f3}#preview .slot:focus-within{outline:3px solid #1b776c;outline-offset:2px}#preview .slot input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer}#preview .scene{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:#edf1eb;color:#164f4b}#preview img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;min-height:0;max-height:100%}#preview img[hidden],#preview [hidden]{display:none}#preview .caption{display:block;font-weight:bold;background:#174944;color:white;text-align:center;padding:10px 2px;font-size:14px}#preview .scene span{line-height:1.6;font-size:14px;text-align:center}#preview .scene span:before{content:'＋';display:block;font-size:22px;font-weight:bold}#preview .paperbox{margin:16px 0 10px;padding:14px;background:#fff;box-shadow:0 4px 14px #0e3b3710;border:1px solid #cad9d2;border-radius:10px}#preview .paperhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;border-bottom:1px solid #abbcb5;padding-bottom:10px;margin-bottom:12px}#preview select{font:inherit;max-width:100%;padding:8px 4px;background:white;border:1px solid #abc4bd;border-radius:7px;color:#113f3e}#preview .tip{font-size:14px;line-height:1.6;margin-bottom:4px}#preview .tip b{color:#0a635d}#preview .action{padding:14px 16px;margin-top:15px;background:#edf6ef;border-radius:12px}#preview .action p{margin:0 0 8px;font-size:15px}#preview .line{justify-content:flex-start}#preview .btn{font-size:15px}#preview a{overflow-wrap:anywhere}#preview .tip[role=status]{color:#0d5644}#preview [role=alert]{color:#932e1d}#preview h2{margin-top:6px}.previewJump{display:inline-block;margin-top:10px;font-weight:700}#preview .badges{font-size:13px;font-weight:700;color:#426564}
+@media(max-width:550px){#preview .paperbox{padding:9px}#preview .shots{gap:6px}#preview .scene span,#preview .caption{font-size:13px}#preview .action .line>*{width:100%;text-align:center}#preview .action{padding:12px}#preview .paperhead{align-items:start;flex-direction:column}}
 </style></head><body><main>
 <header><b>KAMON DESIGN</b><a href="../">無料ツール一覧</a></header>
 <section class="lead"><span class="tag">引越し当日　／　賃貸の入居チェック</span><h1>荷物を置く前に、<br class="no"><b>傷と汚れを確認。</b></h1>
 <p>気になる場所は、部屋のどこかが分かる全景と、状態が分かる接写を撮りましょう。日付の分かる原本も保管してください。</p>
 <div class="paper">確認日　　　　年　　　月　　　日　　　　物件・号室　　　　　　　　　　　　　</div>
 <p class="no note">各項目は再タップで取り消せます。写真の登録は不要です。選択は保存・送信されません。閉じる前にメモをコピーするか印刷してください。</p>
-<div class="line no"><a href="check.pdf" download="入居チェック12項目.pdf">空欄のA4シートを無料保存 ↓</a><a href="#kit">写真台帳の記入例を見る</a></div></section>
-<div class="progress" aria-live="polite"><div class="line"><b id="count">確認 0 / 12</b><small id="remain">要記録 0</small><a style="color:white;font-size:14px" href="#summary">一覧へ ↓</a></div><progress max="12" value="0"></progress></div>
+<div class="line no"><a href="check.pdf" download="入居チェック12項目.pdf">空欄のA4シートを無料保存 ↓</a><a class="previewJump" href="#preview">写真2枚で台帳を試す ↓</a></div></section>
+<div id="checksArea"><div class="progress" aria-live="polite"><div class="line"><b id="count">確認 0 / 12</b><small id="remain">要記録 0</small><a style="color:white;font-size:14px" href="#summary">一覧へ ↓</a></div><progress max="12" value="0"></progress></div>
 <p class="note no">気になる点があれば「要記録」を選びます。設備がない場合は「対象外」を選んでください。</p>
-<div id="list"></div>
+<div id="list"></div></div>
 <div class="paper bottom">管理会社の指定様式・期限をご確認ください。水漏れなどは先にご連絡を。<br>記入メモ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　<br>写真台帳の記入例と無料チェック　kamontakuya.github.io/portfolio/tools/entry/</div>
 <section id="summary" style="scroll-margin-top:100px"><h2>撮影・確認メモ</h2><p id="memo"></p><div class="group"><button class="dark" id="copy">メモをコピー</button><button id="print">印刷・PDF保存</button><button id="reset">リセット</button></div><small role="status" id="status"></small>
 <p class="note">提出方法・期限は管理会社の案内をご確認ください。水漏れや設備の故障など急ぎの連絡は、記録の完成を待たずに行ってください。</p></section>
-<section class="ad" id="kit"><div><span class="tag">写真を管理会社へ送るときに</span><h2>「どこの傷？」を全景と接写で伝える</h2>
+<section class="no" id="preview">
+<span class="tag">入居きろく　／　1か所を無料で体験</span>
+<h2>この傷、写真2枚で場所が伝わる？</h2>
+<p>左右の枠を押して、同じ箇所を遠くから撮った写真と、近くから撮った写真を並べてください。</p>
+<small>JPEG・PNGで各15MBまで。写真は端末内だけで表示し、アップロードも保存もしません。元の写真はお手元に残してください。</small>
+<div class="paperbox">
+<div class="paperhead"><b>入居時の確認記録</b><label>場所　<select id="place" aria-label="記録場所"></select></label></div>
+<div class="shots"><label class="slot"><span class="caption">① 全景</span><span class="scene"><span id="hint0">部屋のどこ？</span><img id="photo0" hidden alt="① 全景のプレビュー"></span><input aria-label="① 全景を選ぶ" id="image0" type="file" accept="image/jpeg,image/png"></label><label class="slot"><span class="caption">② 接写</span><span class="scene"><span id="hint1">どんな状態？</span><img id="photo1" hidden alt="② 接写のプレビュー"></span><input aria-label="② 接写を選ぶ" id="image1" type="file" accept="image/jpeg,image/png"></label></div>
+<p class="tip" id="advice" role="status"></p>
+<p class="tip" id="problem" role="alert" hidden></p></div>
+<div class="line"><button id="clearPhotos">写真を外す</button><a href="sample.pdf" target="_blank" rel="noopener">完成見本を開く（PDF）↗</a></div>
+<div class="action"><p><b id="nextStep">写真を台帳に残すには</b></p><p>無料体験は配置の確認まで。製品版は最大12か所・写真24枚のA4台帳と、管理会社への連絡文を作れます。</p>
+<p class="badges">Windows 11・Edge用　／　買い切り</p>
+<div class="line"><a class="btn" id="ledgerOffer" target="_blank" rel="noopener noreferrer" href="https://kamon-design.booth.pm/items/9567124?utm_source=entry&amp;utm_medium=referral&amp;utm_campaign=pair_trial&amp;utm_content=preview">BOOTHで見る　780円 ↗</a><button id="pcLink">PC用に購入先をコピー</button></div>
+<p class="tip" id="copyState" role="status"></p><small>スマホの写真はPCに移し、製品版で選び直してください。購入先のコピーに写真や記録場所は含みません。</small>
+</div></section><section class="ad" id="kit"><div><span class="tag">写真を管理会社へ送るときに</span><h2>「どこの傷？」を全景と接写で伝える</h2>
 <p>例　洋室の窓側の床。窓枠の手前に約5cmの線状の傷があります。</p>
 <p>「入居きろく」は場所と写真を並べたA4台帳と、送付用の文章を作ります。最大12箇所、写真24枚まで。データを保存して後から編集できます。</p>
 <p class="note">Windows 11・Edge向けの買い切り版です。JPEG／PNG対応。スマホで撮った写真はPCに移して使います。チェックだけなら、この無料ページで完結します。</p>
@@ -44,5 +62,33 @@ prompts.forEach(([title,desc],i)=>{let e=document.createElement('article');e.inn
 $('reset').onclick=()=>{if(confirm('チェックをすべて解除しますか？')){states.fill(0);update()}};
 $('print').onclick=()=>window.print();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('memo').textContent);$('status').textContent='メモをコピーしました。'}catch{let r=document.createRange();r.selectNodeContents($('memo'));getSelection().removeAllRanges();getSelection().addRange(r);$('status').textContent='選択したメモをコピーしてください。'}};
-</script></body></html>
+
+(()=>{
+ const place=$('place'),link=$('ledgerOffer');
+ for(const [label] of prompts)place.add(new Option(label,label));
+ let touched=false;place.onchange=()=>{touched=true};
+ const urls=['',''],versions=[0,0];
+ function sync(){
+ const count=urls.filter(Boolean).length;
+ $('advice').textContent=count===2?'2枚を配置しました。全景で位置が分かり、接写で傷や汚れの形が分かるか確認してください。':count===1?'もう一方の枠にも写真を選んでください。枠を押すと写真を変更できます。':'写真がなくても下の完成見本を確認できます。';
+ const mark=states.map((v,n)=>v===2?n:-1).filter(n=>n>=0);
+ if(!touched&&!count)place.selectedIndex=mark[0]??2;
+ $('nextStep').textContent=mark.length?'要記録 '+mark.length+'項目。写真は各2枚で計'+mark.length*2+'枚が目安です。':'写真を台帳に残すには';
+ const u=new URL(link.href);u.searchParams.set('utm_content',count===2?'pair_complete':'preview');link.href=u.href;
+ $('clearPhotos').disabled=!count;
+ }
+ function release(i){if(urls[i])URL.revokeObjectURL(urls[i]);urls[i]='';const img=$('photo'+i);img.removeAttribute('src');img.hidden=true;$('hint'+i).hidden=false}
+ function reset(){for(const i of [0,1]){versions[i]++;release(i);$('image'+i).value=''}$('problem').hidden=true;$('copyState').textContent='';sync()}
+ for(const i of [0,1])$('image'+i).onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;
+ let v=++versions[i],url; e.target.value='';$('problem').hidden=true;
+ try{if(!['image/jpeg','image/png'].includes(f.type)||f.size>15728640)throw Error();
+ url=URL.createObjectURL(f);let pic=new Image();pic.src=url;await pic.decode();if(v!==versions[i]){URL.revokeObjectURL(url);return}
+ release(i);urls[i]=url;let out=$('photo'+i);out.src=url;out.hidden=false;$('hint'+i).hidden=true;sync()
+ }catch{if(url)URL.revokeObjectURL(url);if(v===versions[i]){$('problem').hidden=false;$('problem').textContent='写真は変更されていません。15MB以下のJPEGかPNGを選んでください。'}}
+ };
+ $('list').addEventListener('click',sync);$('reset').addEventListener('click',sync);$('clearPhotos').onclick=reset;window.addEventListener('pagehide',reset);
+ $('pcLink').onclick=async()=>{const u=new URL(link.href);u.searchParams.set('utm_content','pc_copy');let memo='入居きろく｜Windows 11・Edge用　780円　'+u.href;try{await navigator.clipboard.writeText(memo);$('copyState').textContent='購入先をコピーしました。PCで開けるメモやメールに貼り付けてください。'}catch{$('copyState').textContent=memo;$('copyState').style.overflowWrap='anywhere';window.getSelection().selectAllChildren($('copyState'))}};
+ sync();
+})();</script></body></html>
 
