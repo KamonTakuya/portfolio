@@ -9,6 +9,8 @@
     const n=tiles.filter(t=>!t.img.hidden).length;
     const hint=['架空の施工例です。上で写真を2枚選ぶと、この紙面に反映されます。','もう1枚選ぶと、両方の写真が紙面に反映されます。','選んだ2枚を表示中です。変化した部分が切れていないかご確認ください。'][n];
     document.querySelector('#paperHint').textContent=hint;
+    document.querySelector('#savePair').hidden=n!==2;
+    document.querySelector('#seeExample').hidden=n===2;
     c.fillStyle='white';c.fillRect(0,0,page.width,page.height);
     function text(s,x,y,size,color='#183432',align='left'){
       c.fillStyle=color;c.font='700 '+size+'px "Yu Gothic UI",Meiryo,sans-serif';c.textAlign=align;c.fillText(s,x,y);
