@@ -11,7 +11,7 @@
   const fields=[get('scalePair'),get('moveY'),get('moveX')];
   let selected=1, movie=false;
   const via=new URLSearchParams(location.search).get('via');
-  const channel=({yt2:'youtube',ig2:'instagram'})[via];
+  const channel=({yt2:'youtube',ig2:'instagram',sheet:'field_pdf',field:'field_guide'})[via];
   const movieNote=get('movieNote'), initialNote=movieNote.textContent;
   get('movieTrial').hidden=false;
   const movePC=get('movePC');
@@ -26,10 +26,10 @@
   function source(stage){
     for(const [a,original] of buys){
       const u=new URL(original);
-      if(['yt2','ig2'].includes(via)||movie){
-        u.searchParams.set('utm_source',['yt2','ig2'].includes(via)?channel:(fromDemos?'demos':'case'));
+      if(['yt2','ig2','field','sheet'].includes(via)||movie){
+        u.searchParams.set('utm_source',['yt2','ig2','field','sheet'].includes(via)?channel:(fromDemos?'demos':'case'));
         u.searchParams.set('utm_medium','referral');
-        u.searchParams.set('utm_campaign','window31');
+        u.searchParams.set('utm_campaign',['field','sheet'].includes(via)?'sekou_sheet':'window31');
         u.searchParams.set('utm_content',(movie?'sample_':'local_')+(stage||'visit')+(a.closest('#movieOffer')?'_offer':a.closest('#proofOffer')?'_proof':'_page'));
       }else if(fromDemos||stage){
         u.searchParams.set('utm_source',fromDemos?'demos':'case');
