@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel・CSVの無料診断｜募集レポート</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112d36;background:#f3f6f6;font:16px/1.75 "Yu Gothic UI",Meiryo,sans-serif}main{max-width:850px;margin:auto;padding:24px 18px 64px}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:bold;gap:10px;margin-bottom:34px}
+a{color:#006457;text-underline-offset:4px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,5vw,39px);line-height:1.36;letter-spacing:-.025em}h2{font-size:21px;line-height:1.5}.tag{font-size:14px;font-weight:bold;color:#007060;letter-spacing:.08em}
+section{padding:clamp(17px,4vw,30px);margin:20px 0;border:1px solid #d5e0e0;background:white;border-radius:14px}button,.btn{display:inline-block;cursor:pointer;padding:12px 19px;background:#006b57;color:#fff;border:1px solid #006b57;font-family:inherit;font-size:16px;font-weight:bold;text-decoration:none;border-radius:8px;line-height:1.5}
+.alt{background:white;color:#006957}button:hover,.btn:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #d58700;outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+small,summary,header a{font-size:14px}small{display:block;color:#425861}summary{cursor:pointer;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:bold;min-width:0;display:block}
+select{display:block;width:100%;font:inherit;font-size:16px;font-weight:400;padding:10px 6px;border:1px solid #8fa5ab;border-radius:6px;background:#fff;color:inherit;margin-top:4px}
+select.need{border-color:#a44410;background:#fff6e8}#message{overflow-wrap:anywhere;white-space:pre-line}
+#result{background:#e1f5ec;border-left:5px solid #007060}#result.warn{background:#fff5df;border-left-color:#bc590b}
+#result h2{font-size:24px}#map{border-block:1px solid #d5e0e0;padding:16px 0;margin:16px 0}#info{color:#006957;font-weight:bold}.tip{color:#435963}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.row>*{width:100%;text-align:center}header{margin-bottom:22px}}
+</style><link rel="canonical" href="https://kamontakuya.github.io/portfolio/report/check.html"></head>
+<body><main><header><a href="weekly.html">募集レポート</a><a href="weekly.html#sample">A4の見本を見る</a></header>
+<p class="tag">購入前の無料診断</p><h1>いつもの集計表は、<br>そのまま使えますか？</h1>
+<p>賃貸の募集実績を1室・1期間ごとにまとめた表を選ぶと、製品版と同じ読み込み処理で10項目と各行を確認します。</p>
+<section><h2>Excel・CSVを選択</h2>
+<p>診断はこの端末内で完結します。ファイルは送信・保存されません。実データを使う前に社内規程をご確認ください。</p>
+<input id="file" type="file" accept=".xlsx,.csv" hidden>
+<div class="row"><button id="pick">ファイルを選ぶ</button><button class="alt" id="trial">架空の2室で試す</button></div>
+<small>.xlsx ／ .csv（UTF-8・Shift_JIS）　5MBまで<br>明細5,000行・80列まで。見出しは先頭100行以内。非表示行も対象です。</small>
+<details><summary>必要な10項目と注意点</summary><p>オーナーID、オーナー名、物件名、号室、開始日、終了日、閲覧数、問い合わせ数、内見数、申込数。表記が異なる場合も列を指定できます。</p><p>数式や結合セル、特殊な書式は値だけに変換し、合計行・パスワード保護を外したコピーを用意してください。旧形式の.xlsとマクロ付き.xlsmは対象外です。</p></details>
+<a href="weekly-sample.csv" download>CSVの記入例を保存</a></section>
+<div id="info" role="status"></div>
+<section id="options" hidden><h2>列の対応を確認</h2><div class="grid"><label id="tablabel">シート<select id="tab"></select></label><label>見出し行<select id="head"></select></label></div>
+<details id="mapping"><summary id="count"></summary><div class="grid" id="map"></div></details>
+<div class="row"><button id="run">選んだ列で再診断</button><button class="alt" id="reset">データを消去</button></div></section>
+<section id="result" aria-live="polite" tabindex="-1" hidden><h2 id="title"></h2><p id="message"></p>
+<div id="next" hidden><p>診断は選択したシートの読み込み可否のみです。列の対応や数値の正しさ、前回比の条件は別途確認してください。</p>
+<div class="row"><a href="weekly.html#sample">A4の仕上がりを見る</a><a class="btn" href="https://kamon-design.booth.pm/items/9529632?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=weekly12&amp;utm_content=check_pass" rel="noreferrer" target="_blank">製品版を見る　5,980円</a></div>
+<small>買い切り　Windows 11のEdge・Chrome対応</small></div></section>
+<p class="tip">製品版では集計済みデータから宛先別の報告書を出力できます。診断画面ではお手元の表から帳票を作成しません。</p>
+<noscript>診断にはJavaScriptを有効にしてください。</noscript></main>
+<script src="inflate.js"></script><script src="check.js"></script></body></html>
