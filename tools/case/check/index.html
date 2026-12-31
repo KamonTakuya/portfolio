@@ -40,9 +40,29 @@ aside{padding:clamp(18px,4vw,38px);background:#e5efea}aside p{margin:6px 0 12px}
 <aside><h2>お客様には、変わったところを一枚で。</h2>
 <p>無料体験では写真2枚の倍率と位置を手動で調整し、A4の仕上がりを確認できます。見本でも試せます。写真は端末内で処理します。</p>
 <a class="btn" href="../?via=field#photos">スマホで位置合わせを試す →</a>
-<p><a href="../sample.png">製品で作ったA4の見本を開く</a></p>
+<figure style="padding:0;margin:18px 0 0;max-width:600px"><a href="../sample.png" target="_blank" rel="noopener"><img src="../sample.png" loading="lazy" alt="施工くらべの出力例。外壁塗装の前後と説明を横一枚で比較"></a><figcaption style="font-size:13px;padding:8px 0">製品版の出力見本（架空例）／ タップで拡大</figcaption></figure>
 <p>施工箇所ごとにメモを添えて渡すなら、Windows版「施工くらべ」で最大8ページにまとめ、PNG保存や印刷画面からのPDF保存ができます。</p>
-<a href="https://kamon-design.booth.pm/items/9476120?utm_source=field_guide&amp;utm_medium=referral&amp;utm_campaign=sekou_sheet&amp;utm_content=guide" rel="noopener noreferrer">BOOTHで施工くらべを見る（買い切り1,480円）→</a>
-<small>無料体験の編集結果は保存・引き継ぎできません。製品版で写真を選び直します。</small></aside>
+<a href="https://kamon-design.booth.pm/items/9476120?utm_source=field_guide&amp;utm_medium=referral&amp;utm_campaign=sekou_sheet&amp;utm_content=guide" id="buy" rel="noopener noreferrer">BOOTHで施工くらべを見る（買い切り1,480円）→</a>
+<small>無料体験の編集結果は保存・引き継ぎできません。製品版で写真を選び直します。</small><button hidden type="button" id="sendPC" style="font:inherit;cursor:pointer;color:#075c50;border:1px solid;padding:10px 14px;background:#fff;border-radius:6px;margin-top:14px">PCで見るために商品URLをコピー</button>
+<small role="status" id="copyState" style="overflow-wrap:anywhere"></small></aside>
+<script>
+(()=>{
+ const src=new URLSearchParams(location.search).get('src');
+ const buy=document.querySelector('#buy'),url=new URL(buy.href),copy=document.querySelector('#sendPC');
+ if(['yt','ig','x'].includes(src)){
+   url.searchParams.set('utm_source',({yt:'youtube',ig:'instagram',x:'x'})[src]);
+   url.searchParams.set('utm_content','check_page');
+   buy.href=url.href;
+   for(const a of document.querySelectorAll('a[href="../?via=field#photos"]'))a.href='../?via=field_'+src+'#photos';
+ }
+ copy.hidden=false;
+ copy.onclick=async()=>{
+   const msg=document.querySelector('#copyState');
+   const pc=new URL(buy.href);pc.searchParams.set('utm_medium','copy');
+   try{await navigator.clipboard.writeText(pc.href);msg.textContent='コピーしました。ご自分のメモなどに貼って、WindowsのPCで開いてください。'}
+   catch{msg.textContent='以下のURLをコピーしてください。 '+pc.href}
+ };
+})();
+</script>
 <footer><a href="../../share/">写真の掲載前チェック</a><a href="../../demos/#sekou">製品の実演を見る</a></footer>
 </main></body></html>
