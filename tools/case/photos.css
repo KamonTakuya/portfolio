@@ -25,3 +25,15 @@
 .photo-pair.guides .photo-frame::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 calc(25% - 2px),#142929bb calc(25% - 2px) calc(25% - 1px),white calc(25% - 1px) 25%);pointer-events:none}
 #paperProof{scroll-margin-top:18vh}
 @media(max-width:470px){.adjustHead strong{font-size:14px}#adjustPair button{font-size:13px;padding:6px}.photo-pair{margin-top:12px}}
+
+#quickWindow{scroll-margin-top:12px;margin:16px auto 0}
+#quickWindow>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#quickWindow button{padding:10px 2px;min-height:44px;font-size:clamp(13px,3.5vw,16px);background:#fff;color:#23584e;border:1px solid #7a9d95}
+#quickWindow #badPair[aria-pressed=true]{background:#a73621;border-color:#a73621;color:#fff}
+#quickWindow #goodPair[aria-pressed=true]{background:#005e54;border-color:#005e54;color:#fff}
+#quickWindow p{font-size:14px;margin:8px 0 2px}
+#quickWindow a{font-size:14px}
+#quickWindow:not([hidden])+.photo-pair{margin-top:12px}
+#proofOffer:not([hidden]){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #b6cfc6}
+#proofOffer .btn{text-align:center;margin:0;font-size:15px}
+@media(max-width:730px){#proofOffer .btn{width:100%;box-sizing:border-box}}
