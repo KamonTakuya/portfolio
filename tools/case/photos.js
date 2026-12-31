@@ -5,7 +5,68 @@
     tag:el.querySelector('span'),version:0
   }));
   const page=document.querySelector('#paperProof'),c=page.getContext('2d');
+  const get=id=>document.getElementById(id);
+  const controls=get('adjustPair'),pair=document.querySelector('.photo-pair');
+  const sides=[...get('sides').querySelectorAll('button')];
+  const fields=[get('scalePair'),get('moveY'),get('moveX')];
+  let selected=1;
+  const fromDemos=new URLSearchParams(location.search).get('via')==='demos';
+  const buys=[...document.querySelectorAll('a[href*="/items/9476120"]')].map(el=>[el,el.href]);
+  function source(stage){
+    for(const [a,original] of buys){
+      const u=new URL(original);
+      if(fromDemos||stage){
+        u.searchParams.set('utm_source',fromDemos?'demos':'case');
+        u.searchParams.set('utm_campaign','pair_preview');
+        u.searchParams.set('utm_content','sekou_'+(stage||'visit')+'_'+(a.closest('#savePair')?'proof':'page'));
+      }
+      a.href=u.href;
+    }
+  }
+  function crop(t){
+    const w=t.img.naturalWidth,h=t.img.naturalHeight;
+    if(!w||!h)return;
+    const r=Math.min(w/935,h/775)*100/t.zoom;
+    const sw=Math.min(w,935*r),sh=Math.min(h,775*r);
+    const sx=(w-sw)*(100-t.x)/200,sy=(h-sh)*(100-t.y)/200;
+    Object.assign(t.img.style,{width:100*w/sw+'%',height:100*h/sh+'%',left:-100*sx/sw+'%',top:-100*sy/sh+'%'});
+    return {sx,sy,sw,sh,w,h};
+  }
+  function sync(){
+    const ready=tiles.every(t=>!t.img.hidden&&t.img.complete&&t.img.naturalWidth);
+    controls.hidden=!ready;
+    sides.forEach((b,i)=>{
+      b.setAttribute('aria-pressed',String(i===selected));
+      tiles[i].img.parentElement.classList.toggle('adjusting',ready&&i===selected);
+    });
+    if(!ready){source('');pair.classList.remove('guides');get('guide').setAttribute('aria-pressed','false');return}
+    const t=tiles[selected], box=crop(t);
+    const lock=[false,box.h-box.sh<.001,box.w-box.sw<.001];
+    const vals=[t.zoom,t.y,t.x];
+    fields.forEach((input,i)=>{
+      input.disabled=lock[i];
+      const v=lock[i]?0:vals[i];
+      input.value=v;
+      const label=i===0?v+'%':!v?'中央':(i===1?(v<0?'上':'下'):(v<0?'左':'右'))+Math.abs(v);
+      input.nextElementSibling.textContent=label;
+      input.setAttribute('aria-valuetext',label);
+    });
+    get('limits').textContent=lock.includes(true)?'動かせない方向は、先に倍率を上げてください。':'枠の外は切り取られます。補助線は仕上がりに入りません。';
+    source(tiles.some(t=>t.zoom!==100||t.y||t.x)?'adjusted':'loaded');
+  }
+  sides.forEach((b,i)=>b.onclick=()=>{selected=i;sync()});
+  fields.forEach((field,i)=>field.oninput=()=>{
+    const t=tiles[selected];
+    t[['zoom','y','x'][i]]=Number(field.value);
+    const box=crop(t);
+    if(box.w-box.sw<.001)t.x=0;
+    if(box.h-box.sh<.001)t.y=0;
+    proof();
+  });
+  get('guide').onclick=()=>get('guide').setAttribute('aria-pressed',String(pair.classList.toggle('guides')));
+  get('resetCrop').onclick=()=>{tiles.forEach(t=>Object.assign(t,{zoom:100,x:0,y:0}));proof()};
   function proof(){
+    sync();
     const n=tiles.filter(t=>!t.img.hidden).length;
     const hint=['架空の施工例です。上で写真を2枚選ぶと、この紙面に反映されます。','もう1枚選ぶと、両方の写真が紙面に反映されます。','選んだ2枚を表示中です。変化した部分が切れていないかご確認ください。'][n];
     document.querySelector('#paperHint').textContent=hint;
@@ -26,7 +87,12 @@
       text((i?'施工後':'施工前')+(demo?'（見本）':''),x+19,177,24);
       text(i?'AFTER':'BEFORE',x+467.5,176,16,teal,'right');
       if(!img.naturalWidth||!img.complete)return;
-      const w=img.naturalWidth/(demo?2:1),h=img.naturalHeight;
+      if(!demo){
+        const {sx,sy,sw,sh}=crop(t);
+        c.drawImage(img,sx,sy,sw,sh,x,202.5,467.5,387.5);
+        return;
+      }
+      const w=img.naturalWidth/2,h=img.naturalHeight;
       const scale=Math.min(w/935,h/775),sw=935*scale,sh=775*scale;
       c.drawImage(img,(demo?i*w:0)+(w-sw)/2,(h-sh)/2,sw,sh,x,202.5,467.5,387.5);
     });
@@ -37,6 +103,8 @@
   for(const t of tiles){t.demo.addEventListener('load',proof);t.img.addEventListener('load',proof)}
   function clear(t){
     t.version++;
+    Object.assign(t,{zoom:100,x:0,y:0});
+    t.img.removeAttribute('style');
     t.input.value='';
     if(t.img.hasAttribute('src')) URL.revokeObjectURL(t.img.src);
     t.img.removeAttribute('src');
@@ -45,10 +113,10 @@
     t.tag.textContent='見本';proof();
   }
   function reset(){
-    tiles.forEach(clear);
+    selected=1;tiles.forEach(clear);
     status.textContent='架空の外壁リフォームの見本です。';
   }
-  tiles.forEach(t=>t.input.addEventListener('change',async()=>{
+  tiles.forEach((t,i)=>t.input.addEventListener('change',async()=>{
     const f=t.input.files[0];
     if(!f)return;
     clear(t);
@@ -63,8 +131,9 @@
       if(t.version===version)status.textContent='読み込めない画像です。別の写真をお試しください。';return;
     }
     if(t.version!==version){URL.revokeObjectURL(url);return}
+    selected=i;
     t.img.src=url;t.img.hidden=false;t.demo.hidden=true;t.tag.textContent='選択済み';proof();
-    status.textContent=tiles.every(x=>!x.img.hidden)?'2枚を表示中です。変化が伝わる構図か確認しましょう。':'もう片方は見本です。もう1枚選ぶと比較できます。';
+    status.textContent=tiles.every(x=>!x.img.hidden)?'2枚を表示中。緑の枠の写真を調整できます。':'もう片方は見本です。もう1枚選ぶと比較できます。';
   }));
   document.querySelector('#restorePhotos').addEventListener('click',reset);
   window.addEventListener('pagehide',reset);
