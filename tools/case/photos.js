@@ -9,13 +9,29 @@
   const controls=get('adjustPair'),pair=document.querySelector('.photo-pair');
   const sides=[...get('sides').querySelectorAll('button')];
   const fields=[get('scalePair'),get('moveY'),get('moveX')];
-  let selected=1;
+  let selected=1, movie=false;
+  const via=new URLSearchParams(location.search).get('via');
+  const channel=({yt2:'youtube',ig2:'instagram'})[via];
+  const movieNote=get('movieNote'), initialNote=movieNote.textContent;
+  get('movieTrial').hidden=false;
+  const movePC=get('movePC');
+  movePC.onclick=async()=>{
+    const u=new URL(get('movieOffer').querySelector('a.btn').href);
+    u.searchParams.set('utm_medium','copy');
+    try{await navigator.clipboard.writeText(u.href);get('copyResult').textContent='コピーしました。ご自身のメモに貼り付けてPCで開けます。'}
+    catch{get('copyResult').textContent='このリンクをコピーしてください　'+u.href}
+  };
   const fromDemos=new URLSearchParams(location.search).get('via')==='demos';
   const buys=[...document.querySelectorAll('a[href*="/items/9476120"]')].map(el=>[el,el.href]);
   function source(stage){
     for(const [a,original] of buys){
       const u=new URL(original);
-      if(fromDemos||stage){
+      if(['yt2','ig2'].includes(via)||movie){
+        u.searchParams.set('utm_source',['yt2','ig2'].includes(via)?channel:(fromDemos?'demos':'case'));
+        u.searchParams.set('utm_medium','referral');
+        u.searchParams.set('utm_campaign','window31');
+        u.searchParams.set('utm_content',(movie?'sample_':'local_')+(stage||'visit')+(a.closest('#movieOffer')?'_offer':'_page'));
+      }else if(fromDemos||stage){
         u.searchParams.set('utm_source',fromDemos?'demos':'case');
         u.searchParams.set('utm_campaign','pair_preview');
         u.searchParams.set('utm_content','sekou_'+(stage||'visit')+'_'+(a.closest('#savePair')?'proof':'page'));
@@ -24,16 +40,24 @@
     }
   }
   function crop(t){
-    const w=t.img.naturalWidth,h=t.img.naturalHeight;
+    const img=movie?t.demo:t.img;
+    const w=img.naturalWidth/(movie?2:1),h=img.naturalHeight;
     if(!w||!h)return;
     const r=Math.min(w/935,h/775)*100/t.zoom;
     const sw=Math.min(w,935*r),sh=Math.min(h,775*r);
     const sx=(w-sw)*(100-t.x)/200,sy=(h-sh)*(100-t.y)/200;
-    Object.assign(t.img.style,{width:100*w/sw+'%',height:100*h/sh+'%',left:-100*sx/sw+'%',top:-100*sy/sh+'%'});
+    const base=movie&&t===tiles[1]?w:0;
+    Object.assign(img.style,{width:100*img.naturalWidth/sw+'%',height:100*h/sh+'%',left:-100*(base+sx)/sw+'%',top:-100*sy/sh+'%'});
     return {sx,sy,sw,sh,w,h};
   }
   function sync(){
-    const ready=tiles.every(t=>!t.img.hidden&&t.img.complete&&t.img.naturalWidth);
+    const ready=movie?tiles.every(t=>t.demo.complete&&t.demo.naturalWidth):tiles.every(t=>!t.img.hidden&&t.img.complete&&t.img.naturalWidth);
+    const match=movie&&tiles.every(t=>t.zoom===150&&!t.x&&!t.y);
+    get('movieOffer').hidden=!ready;
+    if(movie){
+      const cue=match?'窓の幅がそろいました。下のA4見本で外壁の変化をご覧ください。':'施工後を選び、倍率を150%に。上下・左右は中央のままにします。';
+      if(movieNote.textContent!==cue)movieNote.textContent=cue;
+    }
     controls.hidden=!ready;
     sides.forEach((b,i)=>{
       b.setAttribute('aria-pressed',String(i===selected));
@@ -52,6 +76,10 @@
       input.setAttribute('aria-valuetext',label);
     });
     get('limits').textContent=lock.includes(true)?'動かせない方向は、先に倍率を上げてください。':'枠の外は切り取られます。補助線は仕上がりに入りません。';
+    if(movie){
+      get('limits').textContent=match?'窓がそろいました。A4の仕上がりも確認できます。':'左が施工前。右の施工後を150%にすると窓の幅がそろいます。';
+      source(match?'matched':'try');return;
+    }
     source(tiles.some(t=>t.zoom!==100||t.y||t.x)?'adjusted':'loaded');
   }
   sides.forEach((b,i)=>b.onclick=()=>{selected=i;sync()});
@@ -64,12 +92,12 @@
     proof();
   });
   get('guide').onclick=()=>get('guide').setAttribute('aria-pressed',String(pair.classList.toggle('guides')));
-  get('resetCrop').onclick=()=>{tiles.forEach(t=>Object.assign(t,{zoom:100,x:0,y:0}));proof()};
+  get('resetCrop').onclick=()=>{if(movie){startMovie();return}tiles.forEach(t=>Object.assign(t,{zoom:100,x:0,y:0}));proof()};
   function proof(){
     sync();
     const n=tiles.filter(t=>!t.img.hidden).length;
     const hint=['架空の施工例です。上で写真を2枚選ぶと、この紙面に反映されます。','もう1枚選ぶと、両方の写真が紙面に反映されます。','選んだ2枚を表示中です。変化した部分が切れていないかご確認ください。'][n];
-    document.querySelector('#paperHint').textContent=hint;
+    document.querySelector('#paperHint').textContent=movie?'動画の練習用イラストで調整した仕上がりです。':hint;
     document.querySelector('#savePair').hidden=n!==2;
     document.querySelector('#seeExample').hidden=n===2;
     c.fillStyle='white';c.fillRect(0,0,page.width,page.height);
@@ -87,9 +115,9 @@
       text((i?'施工後':'施工前')+(demo?'（見本）':''),x+19,177,24);
       text(i?'AFTER':'BEFORE',x+467.5,176,16,teal,'right');
       if(!img.naturalWidth||!img.complete)return;
-      if(!demo){
+      if(!demo||movie){
         const {sx,sy,sw,sh}=crop(t);
-        c.drawImage(img,sx,sy,sw,sh,x,202.5,467.5,387.5);
+        c.drawImage(img,sx+(movie?i*img.naturalWidth/2:0),sy,sw,sh,x,202.5,467.5,387.5);
         return;
       }
       const w=img.naturalWidth/2,h=img.naturalHeight;
@@ -112,13 +140,31 @@
     t.demo.hidden=false;
     t.tag.textContent='見本';proof();
   }
+  function exitMovie(){
+    movie=false;
+    for(const t of tiles){t.demo.removeAttribute('style');Object.assign(t,{zoom:100,x:0,y:0})}
+    get('copyResult').textContent='';
+    movieNote.textContent=initialNote;
+    get('movieStart').hidden=false;
+  }
+  function startMovie(){
+    if(tiles.some(t=>!t.img.hidden))return;
+    selected=1;movie=true;
+    tiles.forEach((t,i)=>{t.demo.loading='eager';Object.assign(t,{zoom:i?100:150,x:0,y:0})});
+    status.textContent='動画の練習用イラストです。手元の写真も選べます。';
+    proof();pair.scrollIntoView({block:'start'});
+  }
+  get('movieStart').onclick=startMovie;
   function reset(){
+    exitMovie();
     selected=1;tiles.forEach(clear);
     status.textContent='架空の外壁リフォームの見本です。';
   }
   tiles.forEach((t,i)=>t.input.addEventListener('change',async()=>{
     const f=t.input.files[0];
     if(!f)return;
+    if(movie)exitMovie();
+    get('copyResult').textContent='';
     clear(t);
     const version=t.version;
     if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15*1024*1024){
@@ -131,6 +177,7 @@
       if(t.version===version)status.textContent='読み込めない画像です。別の写真をお試しください。';return;
     }
     if(t.version!==version){URL.revokeObjectURL(url);return}
+    get('movieStart').hidden=true;movieNote.textContent='動画の例を試すときは「写真を見本に戻す」を押してください。';
     selected=i;
     t.img.src=url;t.img.hidden=false;t.demo.hidden=true;t.tag.textContent='選択済み';proof();
     status.textContent=tiles.every(x=>!x.img.hidden)?'2枚を表示中。緑の枠の写真を調整できます。':'もう片方は見本です。もう1枚選ぶと比較できます。';
