@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>施工前と施工後が逆？ 施工写真の左右入替を無料体験｜施工くらべ</title>
+<meta name="description" content="キッチン改修のイラスト2枚を入れ替えて、施主に渡すA4の比較資料を確認できます。登録不要。Windows版は買い切り1,480円。">
+<link rel="canonical" href="https://kamontakuya.github.io/portfolio/tools/case/swap/">
+<meta property="og:image" content="https://kamontakuya.github.io/portfolio/tools/case/swap/sheet.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf7ed;color:#102d32;font:16px/1.75 system-ui,"Yu Gothic",sans-serif}
+main{width:min(94%,700px);margin:auto;padding:0 6px 38px}header,footer{padding:18px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:10px;flex-wrap:wrap}header{border-bottom:2px solid}
+h1{font-size:clamp(22px,6vw,39px);letter-spacing:-.04em;line-height:1.35;margin:23px 0 6px}h2{font-size:clamp(19px,5vw,28px);margin:0 0 7px;line-height:1.4}
+p{margin:6px 0 14px}button,.buy{font:inherit;cursor:pointer;font-weight:700;display:block;border:0;border-radius:9px;padding:12px 10px;text-decoration:none;text-align:center;width:100%;background:#006856;color:white}
+.buy{background:#c4f689;color:#102d32;margin-top:13px}
+a{color:#006856;font-weight:700;text-underline-offset:4px}figure{margin:0}img{width:100%;display:block;height:auto;border-radius:8px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#test[data-fixed=true] .pair figure:first-child{order:2}.pair b{display:block;text-align:center;color:white;background:#102d32;border-radius:6px;margin-bottom:6px;padding:3px}
+.tag{display:inline-block;padding:3px 9px;color:white;background:#ad301e;border-radius:4px;font-weight:bold;font-size:14px;margin-right:8px}
+[data-fixed=true] .tag{background:#006856}#note{font-size:15px;margin:13px 0}small{display:block;font-size:13px;margin:9px 0 12px}
+section{background:#102d32;color:white;padding:clamp(15px,4vw,27px);border-radius:15px;margin-top:18px}
+section a{color:#c4f689}section p{font-size:15px}#copy{background:none;border:1px solid #b9cfcb;margin-top:12px;padding:9px}#status{overflow-wrap:anywhere}
+details{margin-top:16px}summary{cursor:pointer;padding:11px 0;font-weight:700}details img{box-shadow:0 3px 14px #132c3422}
+:focus-visible{outline:3px solid #e47939;outline-offset:3px}
+</style></head>
+<body><main><header><strong>施工くらべ</strong><a href="../check/">無料の撮影メモ ↓</a></header>
+<h1>リフォームで、古くなった？</h1>
+<p>開き戸を引き出しにした現場です。施工後の写真がどちらか、見分けられますか？</p>
+<div id="test" hidden><div class="pair"><b>施工前</b><b>施工後</b></div>
+<div class="pair" id="photos" role="img" aria-label="施工前に引き出し、施工後に開き戸を誤って配置">
+<figure><img src="after.jpg" alt="青緑の引き出し" width="935" height="775"></figure><figure><img src="before.jpg" alt="木の開き戸" width="935" height="775"></figure></div>
+<p id="note" role="status"><span class="tag">失敗例</span><span id="message">新しい収納が左に。順番が逆です。</span></p>
+<button id="swap" type="button">⇄　左右入替を試す</button>
+<small>架空の施工例を使った無料体験です。見本の2枚だけを入れ替えます。</small></div>
+<details id="a4"><summary>実際に製品で作ったA4の完成見本</summary>
+<a href="sheet.png" target="_blank" rel="noopener"><img src="sheet.png" loading="lazy" width="2100" height="1485" alt="キッチン下の収納を開き戸から引き出しに変えた施工前後とメモ"></a>
+<small>画像をタップして原寸で確認できます。架空の施工例です。</small></details>
+<section><h2>自分の現場写真で、施主に渡す一枚を。</h2>
+<p>Windows版は元の写真を変えずに位置や倍率を調整し、施工箇所ごとに説明を添えられます。1か所ずつPNGに保存、または最大8ページをまとめて印刷画面からPDFに保存できます。</p>
+<a class="buy" id="buy" href="https://kamon-design.booth.pm/items/9476120?utm_source=case&amp;utm_medium=referral&amp;utm_campaign=swap01&amp;utm_content=start" rel="noopener noreferrer">BOOTHで見る｜買い切り1,480円 ↗</a>
+<small>Windows PC用のダウンロード商品です。スマホではこの見本を試せます。製品はZIPを展開し、EdgeまたはChromeで開きます。</small>
+<button id="copy" hidden>PCで開くために商品URLをコピー</button><small role="status" id="status"></small></section>
+<footer><a href="../#photos">自分の写真で位置合わせを試す →</a><a href="../../">無料ツール一覧</a></footer></main>
+<script>
+const id=s=>document.getElementById(s),src=new URLSearchParams(location.search).get("src"),dest=new URL(id("buy").href);
+if(["yt","ig","x"].includes(src))dest.searchParams.set("utm_source",({yt:"youtube",ig:"instagram",x:"x"})[src]);
+function mark(s){dest.searchParams.set("utm_content",s);id("buy").href=dest.href}
+mark("start");id("test").hidden=false;id("copy").hidden=false;
+let fixed=false;
+id("swap").onclick=()=>{
+ fixed=!fixed;id("test").dataset.fixed=String(fixed);
+ document.querySelector(".tag").textContent=fixed?"改善後":"失敗例";
+ id("message").textContent=fixed?"左が開き戸、右が引き出しです。":"新しい収納が左に。順番が逆です。";
+ id("photos").setAttribute("aria-label",fixed?"施工前が開き戸、施工後が引き出し":"施工前に引き出し、施工後に開き戸を誤って配置");
+ id("swap").textContent=fixed?"失敗例に戻す":"⇄　左右入替を試す";
+ id("a4").open=fixed;mark(fixed?"swapped":"reset")
+};
+id("a4").ontoggle=()=>{if(id("a4").open&&!fixed)mark("sample")};
+id("copy").onclick=async()=>{const url=new URL(dest);url.searchParams.set("utm_medium","copy");try{await navigator.clipboard.writeText(url.href);id("status").textContent="コピーしました。ご自分のメモなどに貼り付けてPCで開いてください。"}catch{id("status").textContent="こちらをコピーしてください。 "+url.href}};
+</script></body></html>
