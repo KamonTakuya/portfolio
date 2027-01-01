@@ -28,7 +28,7 @@ yes.onclick=()=>{
 }
 no.onclick=stop
 window.addEventListener('pagehide',()=>{if(active)stop()})
-const map={demo:'demo',reveal:'demo',tryok:'example',trybad:'example_error',swap:'demo',flip:'flip',pc:'pc_link'}
+const map={book:'workbook',demo:'demo',reveal:'demo',tryok:'example',trybad:'example_error',swap:'demo',flip:'flip',pc:'pc_link'}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a,summary')
  if(!b||b.disabled)return

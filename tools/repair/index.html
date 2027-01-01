@@ -27,6 +27,12 @@ details{margin-top:15px}summary{cursor:pointer;font-weight:bold;padding:10px 0}#
 #tool-stats button{font:inherit;cursor:pointer;color:#15433a;background:white;border:1px solid #a3bfb5;min-height:36px;margin:4px 6px 0 0;border-radius:6px;padding:4px 9px;width:auto}#tool-stats button[hidden]{display:none}
 #tool-stats details{margin:3px 0;padding:0;background:transparent;color:inherit;border:0}#tool-stats summary{font:inherit;cursor:pointer;color:inherit;padding:1px 0}#tool-stats a{color:inherit;text-decoration:underline}
 #fit{scroll-margin-top:12px}#fit p{font-size:14px;margin:5px 0 10px}#fit .options{display:grid;gap:7px}#fit .options button{display:block;margin:0;width:100%;font:600 14px/1.6 system-ui,sans-serif;padding:10px 12px;text-align:left;border-radius:8px;border:1px solid #9bb6b0;color:#153e3a;background:#fff;cursor:pointer;white-space:normal}#fit .options button:hover{background:#f1f7f4}#fit .options button[aria-pressed=true]{background:#103437;color:white}#fit [hidden],#fit[hidden]{display:none}#advice>div{padding:13px;margin-top:10px;font-size:15px;color:#103437;border-left:3px solid #26745e;background:#eff6f3}#advice a{display:inline-block;margin-right:12px;color:#125c50;font-weight:bold;font-size:14px;padding:6px 0;text-decoration:underline}#advice>div:last-child{background:#fff5e8;border-color:#b15b0e}
+
+#excel{background:#fff;border:1px solid #bad3c9;border-left:4px solid #166453;padding:13px 14px;margin:12px 0 14px;border-radius:8px;color:#163939;font-size:14px;scroll-margin-top:14px}
+#excel strong{font-size:16px;display:block}
+#excel p{margin:5px 0 9px}
+#excel a{display:inline-block;padding:9px 11px;color:white;background:#145951;border-radius:6px;font-weight:700;text-decoration:none;line-height:1.55}
+#excel small{margin-top:6px}
 </style></head><body><header><nav><b>KAMON DESIGN</b><a href="../">無料ツール一覧へ</a></nav><div><div class="label">修繕差額チェック　／　購入前の無料見本</div>
 <h1>見積も請求も77,000円。<br><em>どの工事が変わった？</em></h1>
 <p>退去後の修繕費を、見積と請求の明細で見比べます。</p>
@@ -51,7 +57,7 @@ details{margin-top:15px}summary{cursor:pointer;font-weight:bold;padding:10px 0}#
 変更の理由と金額の内訳をご教示いただけますか。変更後の見積書がございましたら、あわせてお送りいただけますと幸いです。
 よろしくお願いいたします。</p><small>文面をコピーし、［ ］の部分を差し替えてお使いください。回答を照合表に残すと、後から経緯を確認できます。</small></details></div>
 <a href="sample.pdf" class="pdf" target="_blank" rel="noopener">製品で作ったA4照合表を見る（PDF）↗</a>
-<details id="format" hidden><summary>Excelの2列を無料診断</summary><p class="hint">スマホの方は「入力例を試す」で動画の3明細と製品版の出力例を確認できます。</p><div class="row"><button id="tryok" type="button">入力例を試す</button><button id="trybad" type="button">エラー例を試す</button></div><p class="hint">ご自身の表では、見積か請求のどちらか一方から、見出し・合計行を除いた隣り合う2列を貼り付けてください。</p><small id="private">物件名・住所・氏名・機密情報は除いてください。入力内容はこの画面内で処理し、外部送信・保存はしません。</small><label for="raw">工事項目と税込金額</label><textarea id="raw" rows="4" aria-describedby="private limit" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="例　水栓交換,22000"></textarea><small id="limit">100行・30,000文字まで。手入力は項目と金額をカンマで区切ります。</small><div class="msg" id="status" role="status" aria-live="polite"></div><div id="outcome" hidden>
+<details id="format" hidden><summary>Excelの2列を無料診断</summary><div id="excel"><strong>手元に見積書がなくても試せます</strong><p>見積と請求はどちらも77,000円。金額が変わった工事はどれでしょう？</p><a download="repair-example.xlsx" id="book" href="repair-example.xlsx">無料のExcel見本をダウンロード ↓</a><small>架空の3明細・マクロなし</small><p>見積の <b>B7:C9</b> を下の欄に貼り付け、入力形式を確認します。消去後に請求の <b>E7:F9</b> でも試せます。</p></div><p class="hint">スマホでは「入力例を試す」で同じ3明細と製品版の出力例を確認できます。</p><div class="row"><button id="tryok" type="button">入力例を試す</button><button id="trybad" type="button">エラー例を試す</button></div><p class="hint">ご自身の表では、見積か請求のどちらか一方から、見出し・合計行を除いた隣り合う2列を貼り付けてください。</p><small id="private">物件名・住所・氏名・機密情報は除いてください。入力内容はこの画面内で処理し、外部送信・保存はしません。</small><label for="raw">工事項目と税込金額</label><textarea id="raw" rows="4" aria-describedby="private limit" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="例　水栓交換,22000"></textarea><small id="limit">100行・30,000文字まで。手入力は項目と金額をカンマで区切ります。</small><div class="msg" id="status" role="status" aria-live="polite"></div><div id="outcome" hidden>
 <h3>製品版で請求書と照合した例</h3>
 <small>動画と同じ架空例です。差額は請求額から見積額を引いた金額です。</small>
 <div class="entry">水栓交換<b class="up">＋5,500円</b></div>
@@ -123,7 +129,9 @@ show(false);btn.hidden=false;btn.onclick=()=>show(result.hidden)
     status.dataset.warn='false'
     status.textContent=count+'行の入力形式を確認しました。製品版で使える形式です。'+(same?'\n同名の項目は合算されます。別工事なら場所を項目名に加えてください。':'\n見積と請求で、場所を含めた項目名をそろえてください。')
     get('prolink').hidden=false
-    get('outcome').hidden=!example
+    const sampleRows=val.trim().replaceAll(',', '').replaceAll('\r','')
+    const fromBook=['台所 水栓交換\t22000\n洋室 クロス張替\t44000\n玄関 清掃\t11000','台所 水栓交換\t27500\n洋室 クロス張替\t38500\n玄関 清掃\t11000'].includes(sampleRows)
+    get('outcome').hidden=!(example||fromBook)
   }
   function set(v){example=!!v;raw.value=v;check()}
   raw.addEventListener('input',()=>{example=false;check()})
@@ -161,7 +169,13 @@ show(false);btn.hidden=false;btn.onclick=()=>show(result.hidden)
   set('');panel.hidden=false
   get('jump').hidden=false
   get('jump').addEventListener('click',()=>{panel.open=true;panel.scrollIntoView();panel.querySelector('summary').focus({preventScroll:true})})
-  function openFormat(){if(location.hash==='#format'){panel.open=true;panel.scrollIntoView()}}
+  function openFormat(){
+    if(location.hash==='#format'||location.hash==='#excel'){
+      panel.open=true
+      const destination=location.hash==='#excel'?get('excel'):panel
+      destination.scrollIntoView()
+    }
+  }
   window.addEventListener('hashchange',openFormat);openFormat()
 })()
 </script><script src="../usage.js"></script><script>

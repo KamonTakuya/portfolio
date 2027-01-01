@@ -14,7 +14,7 @@ window.addEventListener('message',ev=>{
  if(ev.origin!==location.origin||ev.source!==parent||!ev.data)return
  const {source,tool,action}=ev.data
  if(!paths.has(tool)||!['yt','ig','x','xqr','x8','pm','builder','mail_yt','mail_ig','mail_x','mail_xqr','mail_pm','other','qa'].includes(source))return
- if(!['start','demo','shop','diagnose','example','example_error','valid','copy','manual','sample','pc_link','flip','preview'].includes(action))return
+ if(!['start','demo','shop','diagnose','example','example_error','valid','copy','manual','sample','pc_link','flip','preview','workbook'].includes(action))return
  gtag('event',source==='qa'?'trial_qa':'trial_'+tool+'_'+action,{send_to:key,trial_source:source,trial_step:action,page_location:new URL(paths.get(tool)+'?src='+source,location.href).href,page_title:'Trial '+tool+' '+source,page_referrer:''})
 })
 parent.postMessage('usage-ready',location.origin)
