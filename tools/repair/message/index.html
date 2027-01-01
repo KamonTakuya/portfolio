@@ -40,6 +40,7 @@ button:disabled{opacity:.55;cursor:default}.prime,.cta{font-size:16px;background
 #tool-stats{font:13px/1.55 system-ui,sans-serif;max-width:680px;margin:12px auto;padding:10px 12px;background:#f2f6f4;color:#24423d;border-radius:9px;border:1px solid #cedfd7}
 #tool-stats button{font:inherit;cursor:pointer;color:#15433a;background:white;border:1px solid #a3bfb5;min-height:36px;margin:4px 6px 0 0;border-radius:6px;padding:4px 9px;width:auto}#tool-stats button[hidden]{display:none}
 #tool-stats details{margin:3px 0;padding:0;background:transparent;color:inherit;border:0}#tool-stats summary{font:inherit;cursor:pointer;color:inherit;padding:1px 0}#tool-stats a{color:inherit;text-decoration:underline}
+#fit{scroll-margin-top:12px}#fit p{font-size:14px;margin:5px 0 10px}#fit .options{display:grid;gap:7px}#fit .options button{display:block;margin:0;width:100%;font:600 14px/1.6 system-ui,sans-serif;padding:10px 12px;text-align:left;border-radius:8px;border:1px solid #9bb6b0;color:#153e3a;background:#fff;cursor:pointer;white-space:normal}#fit .options button:hover{background:#f1f7f4}#fit .options button[aria-pressed=true]{background:#103437;color:white}#fit [hidden],#fit[hidden]{display:none}#advice>div{padding:13px;margin-top:10px;font-size:15px;color:#103437;border-left:3px solid #26745e;background:#eff6f3}#advice a{display:inline-block;margin-right:12px;color:#125c50;font-weight:bold;font-size:14px;padding:6px 0;text-decoration:underline}#advice>div:last-child{background:#fff5e8;border-color:#b15b0e}
 </style></head>
 <body><header><nav><b>KAMON DESIGN</b><a href="../">修繕差額チェック</a></nav><div>
 <h1>見積と請求の金額が違う。<br><em>施工会社にどう聞く？</em></h1>
@@ -67,6 +68,13 @@ button:disabled{opacity:.55;cursor:default}.prime,.cta{font-size:16px;background
 <tfoot><tr><th>合計</th><td>77,000</td><td>77,000</td><td>0</td></tr></tfoot></table>
 <p>クロス張替が同額分安くなったためです。2つの変更理由をまとめて確認し、回答を記録したいときは、下の照合表をご覧ください。</p></div>確認結果を社内やオーナーに共有する方へ<br><a href="../sample.pdf" target="_blank" rel="noopener">製品で作ったA4の照合表を見る ↗</a></div>
 </section>
+<section id="fit" hidden aria-labelledby="fit-title">
+<h2 id="fit-title">無料で足りる？ 購入前の使い分け</h2>
+<p>いちばん近い作業を選んでください。</p>
+<div class="options"><button type="button" aria-pressed="false">1項目の確認メールを作る</button><button type="button" aria-pressed="false">複数の明細を照合してA4に残す</button><button type="button" aria-pressed="false">PDFや写真を直接読み込む</button></div>
+<div id="advice" aria-live="polite"><div hidden><b>無料で作成できます</b><p>見積額と請求額を入力すると、増減に合わせて確認文を作れます。</p><a id="to-mail" href="#item">無料のメール作成へ →</a></div>
+<div hidden><b>WindowsのEdgeで使うなら、製品版が候補です</b><p>工事項目と税込金額をExcelから各100行まで貼り付けて照合。変更理由の回答を添えてA4で残せます。買い切り6,980円です。</p><a id="to-check" href="../#format">まずExcelの2列を無料診断 →</a><a href="../sample.pdf" target="_blank" rel="noopener">A4の見本を開く ↗</a></div>
+<div hidden><b>直接読み込みには対応していません</b><p>紙の写真やPDFだけで自動照合したい場合は、購入をお控えください。Excelに工事項目と金額を整理できる場合は、無料診断で形式を確認できます。</p></div></div></section>
 <section><h2>複数の工事をまとめて確認するなら</h2>
 <p>Windows版「修繕差額チェック」では、Excelから見積と請求を各100行まで貼り付けて、項目ごとの増減を一覧にできます。確認文を作り、回答と一緒にA4で残せます。</p>
 <a href="../#format">手元のExcelの形式を無料診断</a>　<a href="../sample.pdf" target="_blank" rel="noopener">A4出力見本</a>
@@ -130,4 +138,12 @@ get('pc').onclick=async()=>{
  catch{get('linknote').textContent='このURLをコピーしてください。 '+target.href}
 }
 window.addEventListener('pagehide',clear);clear()
-</script><script src="../../usage.js"></script></body></html>
+</script><script src="../../usage.js"></script><script>
+(()=>{
+ const fit=document.getElementById('fit'),buttons=fit.querySelectorAll('.options button'),notes=fit.querySelectorAll('#advice>div')
+ const original=document.querySelector('a[href*="#format"]:not(#to-check)')
+ if(original)fit.querySelector('#to-check').href=original.href
+ buttons.forEach((b,i)=>b.onclick=()=>buttons.forEach((current,j)=>{current.setAttribute('aria-pressed',String(i===j));notes[j].hidden=i!==j}))
+ fit.hidden=false
+})()
+</script></body></html>
