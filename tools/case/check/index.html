@@ -21,6 +21,25 @@ strong{color:#116256;font-size:14px;letter-spacing:.07em}h1{font-size:clamp(28px
 ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:0 0 18px}li b{display:block;margin-bottom:8px}
 aside{padding:clamp(18px,4vw,38px);background:#e5efea}aside p{margin:6px 0 12px}footer{margin-top:24px;border-top:1px solid #bbcec8;border-bottom:none}
 @media(max-width:740px){article,ol{display:block}article{padding:26px 0}figure{margin:22px auto 0;max-width:330px}li{margin-bottom:18px}.btn{width:100%;padding:12px 6px}header{font-size:13px}}
+#finish{scroll-margin-top:8px;border-top:4px solid #075c50;margin:0 0 30px}
+#finish h2{margin:4px 0 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-width:680px}
+.pair span{display:block;aspect-ratio:935/775;background-size:300% auto;background-position:12.5% 50%;background-image:url(../pair.png);border-radius:5px;background-color:#e1ebde}
+.pair span+span{background-size:200% auto;background-position:100% 50%}
+.pair[data-even="true"] span+span{background-size:300% auto;background-position:87.5% 50%}
+.pairLabels{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:14px;margin-top:12px;max-width:680px}
+#finish button{font:inherit;cursor:pointer;font-weight:700}
+.switch{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.switch button{padding:9px 14px;background:white;border-radius:6px;color:#075c50;border:1px solid}
+.switch [aria-pressed="true"]{background:#075c50;color:white;border-color:#075c50}
+#caption{min-height:3.5em;font-size:15px;margin-top:10px}
+#finish details{border-block:1px solid #adcbc2;margin:14px 0}
+#finish summary{cursor:pointer;padding:12px 0;font-weight:700;color:#075c50}
+#finish p{max-width:44em}#finish figure{margin:0 0 12px;padding:0;max-width:580px}
+#finish figcaption{font-size:13px;margin-top:8px}
+#finish .btn{line-height:1.5;padding:13px;font-weight:700}
+#finish a:focus-visible,#finish button:focus-visible,#finish summary:focus-visible{outline:3px solid #9c4500;outline-offset:2px}
+@media(max-width:500px){.switch button{font-size:14px!important;flex:auto;padding:10px 4px}#finish{padding:16px 12px}#finish .btn{font-size:15px}}
 </style>
 </head>
 <body><main>
@@ -30,21 +49,30 @@ aside{padding:clamp(18px,4vw,38px);background:#e5efea}aside p{margin:6px 0 12px}
 <p>「施工前より家が小さく写った」。そんな撮り直しを減らすために、最初の一枚を撮った場所と、画面に入れた目印を残しておきましょう。</p>
 <a class="btn" href="field.pdf" download="施工写真の撮影メモ.pdf">撮影メモを無料で保存 ↓</a>
 <small>A4縦・1枚で3か所分 ／ 印刷・手書き用<br>登録不要。現場でコピーして使えます。</small>
-<p><a href="../?via=field#photos">撮影済みの2枚を無料で比べる →</a></p></div>
+<p><a href="#finish">撮影後、施主に渡す一枚を見てみる ↓</a></p></div>
 <figure><a href="field.pdf"><img src="field.png" width="722" height="1020" alt="撮影メモの記入例と3か所分のチェック欄。PDFを開く"></a></figure></article>
+<aside id="finish"><strong>施工くらべ　／　架空の外壁塗装例</strong>
+<h2>施工後だけ、家が小さく見える。</h2>
+<div id="tryPair" hidden>
+<div class="pairLabels"><b>施工前</b><b>施工後</b></div>
+<div class="pair" id="pair" role="img" aria-label="左は塗装前の外壁、右は塗装後の外壁のイラスト"></div>
+<div class="switch" role="group" aria-label="施工後の写真の倍率">
+<button type="button" aria-pressed="true" id="different">元の写真</button>
+<button type="button" aria-pressed="false" id="same">窓の幅をそろえる</button></div>
+<p id="caption" role="status">右の家が小さく写っています。「窓の幅をそろえる」を押して、外壁の色を見比べてください。</p></div>
+<a href="../?via=field#photos">手元の写真2枚で無料体験 →</a>
+<details id="output"><summary>施主に渡すA4の完成見本を開く</summary>
+<figure><a href="../sample.png" target="_blank" rel="noopener"><img src="../sample.png" loading="lazy" alt="製品版で作成した外壁塗装の施工前後と説明を並べた横長のA4見本"></a><figcaption>製品版の出力例（架空）／ タップで拡大</figcaption></figure></details>
+<p>外壁、玄関、屋根を各1ページに。Windows版なら施工箇所ごとに説明を添え、最大8ページを印刷画面からPDFにできます。画像はPNGで保存できます。</p>
+<a class="btn" href="https://kamon-design.booth.pm/items/9476120?utm_source=field_guide&amp;utm_medium=referral&amp;utm_campaign=sekou_sheet&amp;utm_content=check_page" id="buy" rel="noopener noreferrer">BOOTHで見る｜買い切り1,480円 ↗</a>
+<small>無料体験は位置合わせとA4の確認まで。写真は端末内で処理し、製品版で選び直します。</small><button hidden type="button" id="sendPC" style="font:inherit;cursor:pointer;color:#075c50;border:1px solid;padding:10px 14px;background:#fff;border-radius:6px;margin-top:14px">PCで見るために商品URLをコピー</button>
+<small role="status" id="copyState" style="overflow-wrap:anywhere"></small></aside>
 <section class="steps"><h2>施工前と施工後の写真をそろえるコツ</h2>
 <ol><li><b>01　足元を記録する</b>「門柱の内側から北向き」のように、次の担当者も同じ場所に立てる言葉で残します。</li>
 <li><b>02　窓の位置を覚える</b>「2階の窓の上端を画面の上から3分の1に」。工事後も残る目印を選び、高さと倍率も書きます。</li>
 <li><b>03　帰る前に見比べる</b>全景で場所を、接写で仕上がりを確認。角度が違うと拡大だけでは直せないので、その場で撮り直します。</li></ol>
 <small>施主への説明や社内共有向けの補助用紙です。指定の撮影・提出要領がある場合はそちらを優先してください。</small></section>
-<aside><h2>お客様には、変わったところを一枚で。</h2>
-<p>無料体験では写真2枚の倍率と位置を手動で調整し、A4の仕上がりを確認できます。見本でも試せます。写真は端末内で処理します。</p>
-<a class="btn" href="../?via=field#photos">スマホで位置合わせを試す →</a>
-<figure style="padding:0;margin:18px 0 0;max-width:600px"><a href="../sample.png" target="_blank" rel="noopener"><img src="../sample.png" loading="lazy" alt="施工くらべの出力例。外壁塗装の前後と説明を横一枚で比較"></a><figcaption style="font-size:13px;padding:8px 0">製品版の出力見本（架空例）／ タップで拡大</figcaption></figure>
-<p>施工箇所ごとにメモを添えて渡すなら、Windows版「施工くらべ」で最大8ページにまとめ、PNG保存や印刷画面からのPDF保存ができます。</p>
-<a href="https://kamon-design.booth.pm/items/9476120?utm_source=field_guide&amp;utm_medium=referral&amp;utm_campaign=sekou_sheet&amp;utm_content=guide" id="buy" rel="noopener noreferrer">BOOTHで施工くらべを見る（買い切り1,480円）→</a>
-<small>無料体験の編集結果は保存・引き継ぎできません。製品版で写真を選び直します。</small><button hidden type="button" id="sendPC" style="font:inherit;cursor:pointer;color:#075c50;border:1px solid;padding:10px 14px;background:#fff;border-radius:6px;margin-top:14px">PCで見るために商品URLをコピー</button>
-<small role="status" id="copyState" style="overflow-wrap:anywhere"></small></aside>
+
 <script>
 (()=>{
  const src=new URLSearchParams(location.search).get('src');
@@ -55,6 +83,28 @@ aside{padding:clamp(18px,4vw,38px);background:#e5efea}aside p{margin:6px 0 12px}
    buy.href=url.href;
    for(const a of document.querySelectorAll('a[href="../?via=field#photos"]'))a.href='../?via=field_'+src+'#photos';
  }
+ const pair=document.querySelector('#pair'),same=document.querySelector('#same'),different=document.querySelector('#different'),caption=document.querySelector('#caption'),initial=caption.textContent;
+ const sample=new Image();
+ sample.onload=()=>{
+   pair.append(document.createElement('span'),document.createElement('span'));
+   document.querySelector('#tryPair').hidden=false;
+ };
+ sample.src='../pair.png';
+ function mark(stage){
+   const dest=new URL(buy.href);
+   dest.searchParams.set('utm_content',stage);
+   buy.href=dest.href;
+ }
+ function change(even){
+   pair.dataset.even=String(even);
+   same.setAttribute('aria-pressed',String(even));
+   different.setAttribute('aria-pressed',String(!even));
+   caption.textContent=even?'右の写真を150％に拡大。2階の窓がそろうと、外壁の色の変化を見比べやすくなります。':initial;
+   if(even&&!document.querySelector('#output').open)mark('check_aligned');
+ }
+ same.onclick=()=>change(true);
+ different.onclick=()=>change(false);
+ document.querySelector('#output').ontoggle=e=>{if(e.target.open)mark('check_a4')};
  copy.hidden=false;
  copy.onclick=async()=>{
    const msg=document.querySelector('#copyState');
