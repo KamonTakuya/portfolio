@@ -46,7 +46,10 @@ function watch(id,fn){
  const el=document.getElementById(id)
  if(el)new MutationObserver(()=>{if(active)fn(el)}).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})
 }
-if(kind==='pair'){
+if(kind==='renovate'){
+ watch('msg',el=>{if(el.textContent.startsWith('コピーしました'))record('copy')})
+ document.getElementById('card').addEventListener('input',()=>{if(!document.getElementById('copy').disabled)record('manual')})
+}else if(kind==='pair'){
  watch('msg',el=>{if(el.textContent.startsWith('コピーしました'))record('copy')})
  document.getElementById('rooms').addEventListener('input',()=>{if(!document.getElementById('copy').disabled)record('manual')})
  document.getElementById('sample').addEventListener('click',()=>record('sample'))

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>家賃値下げと改装費、どちらが有利？｜空室期間を含めた無料試算</title>
+<meta name="description" content="家賃を下げて募集する案と、設備交換や改装をして募集する案の差額を、同じ期間で比較。工事費と空室月数を入力し、オーナー向け説明文をコピーできます。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3ed;color:#143932;font:16px/1.65 'Yu Gothic UI',Meiryo,sans-serif;font-variant-numeric:tabular-nums}main,nav{width:min(94%,850px);margin:auto}nav,.row{display:flex;justify-content:space-between;gap:9px;align-items:center;flex-wrap:wrap}nav{font-size:14px;padding:15px 0}a{color:#006153;text-underline-offset:4px}
+section,header{background:#fff;border-radius:14px;padding:clamp(15px,4vw,30px);margin-bottom:14px;border:1px solid #d6dfd6}h1,h2,h3,p{margin:0 0 .55em}header{background:#103e38;color:white;border:0}header b{font-size:14px;color:#ceefac}h1{font-size:clamp(23px,5vw,38px);line-height:1.32;margin:8px 0 14px}header p{margin:0;font-size:14px}h2{font-size:20px;line-height:1.5}h3{font-size:17px;margin:0}
+#score{border-top:1px solid #54817c;margin-top:16px;padding-top:14px;display:grid;gap:10px;grid-template-columns:1fr 1fr}#score span{font-size:14px}#score strong{display:block;color:#dbf4cf;font-size:clamp(19px,4vw,28px);overflow-wrap:anywhere}#insight{font-weight:bold;font-size:16px;margin-top:8px}
+button,select,input,textarea{font:inherit;border-radius:8px;color:#143932;border:1px solid #91aba5;background:white;min-width:0}button,a.btn{cursor:pointer;padding:9px 12px;font-weight:bold;text-decoration:none;text-align:center}button:hover{background:#e5f2ed}button:disabled{opacity:.55}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ee9c28;outline-offset:2px}.btn{display:block;background:#006451;color:white;border:0;border-radius:8px;width:100%;padding:13px;margin-top:12px}.btn:hover{background:#004837}
+#mode{font-size:15px;color:#006451}.row button{font-size:14px}.rooms{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:12px 0}.room{background:#f6f8f4;border-radius:10px;padding:12px;min-width:0}.room p{font-weight:bold;font-size:14px;margin:12px 0 0;color:#045c4e;overflow-wrap:anywhere}.r{display:grid;gap:7px;grid-template-columns:5.5em 1fr 1fr;font-size:14px;align-items:center;margin-top:8px}.r b{text-align:center;font-size:13px}input{padding:8px 4px;text-align:center;font-size:17px;font-weight:bold;width:100%;min-height:44px}input[aria-invalid=true]{border:2px solid #b74b19}label{display:block}select{width:100%;margin:5px 0 10px;padding:9px}textarea{width:100%;padding:11px;resize:vertical;display:block;line-height:1.7;font-size:16px;background:#fcfdfb}small,aside{font-size:13px;color:#435d55;display:block;margin-top:8px}#warn{color:#95300a;font-weight:bold}#product{border-top:4px solid #007463}#product p{font-size:15px}#product a:not(.btn){display:inline-block;margin:5px 10px 5px 0}aside{padding:12px 4px 32px}aside details{margin:6px 0}aside button{margin-right:5px}summary{cursor:pointer}@media(max-width:460px){.r{grid-template-columns:5.2em 1fr 1fr}textarea{min-height:240px}.row button{font-size:13px}#score{gap:4px}}
+
+input{text-align:right;padding:9px;width:100%}.term{display:flex;align-items:center;gap:10px}#term{width:auto;margin:0}#score strong{font-size:clamp(16px,4vw,24px)}.room label{font-size:14px;margin-top:9px}#card .room{padding:14px}.room output{display:block;font-weight:700;color:#075545;font-size:19px;overflow-wrap:anywhere}
+#insight{font-size:clamp(20px,5vw,29px);color:#d6f590;overflow-wrap:anywhere}#decision{padding:12px;background:#eaf4e9;color:#103e38;border-radius:8px;margin:.8em 0}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:15px}th,td{padding:8px 2px;border-bottom:1px solid #d2dedb;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left}tbody tr.on{background:#eaf4e9;font-weight:bold}#result details{margin-top:12px;font-size:14px}#result details p{margin-top:8px}
+@media(max-width:530px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#card .room{padding:7px}.room label{font-size:13px}.room h3{font-size:15px}table{table-layout:fixed;font-size:12px}table th:first-child{width:15%}.room output{font-size:15px}input{padding:7px 4px;font-size:16px}}
+</style></head><body>
+<nav><b>不動産の資料室</b><a href="vacancy.html">家賃と空室だけで比べる</a></nav>
+<main><header><b>空室対策　／　無料シミュレーション</b>
+<h1>家賃を下げる？<br>設備を替えて募集する？</h1>
+<p id="mode">架空例　月5,000円の値下げと10万円の改装を比較</p>
+<div id="score"><span>A　値下げ案<strong id="netA">—</strong></span><span>B　改装案<strong id="netB">—</strong></span></div>
+<p id="insight" aria-live="polite"></p><p>比較期間中の家賃収入から、各案の初期費用を引いた金額です。</p></header>
+<section id="card">
+<div class="row"><div class="term"><label for="term">比較期間</label><select id="term"><option value="12">12か月</option><option value="24" selected>24か月</option><option value="36">36か月</option><option value="48">48か月</option><option value="60">60か月</option></select></div>
+<button id="demo">例に戻す</button></div>
+<div class="rooms">
+<div class="room"><h3>A　値下げ案</h3><label>月額家賃（円）<input id="ra" value="75000" aria-label="値下げ案の月額家賃" autocomplete="off" maxlength="12" inputmode="numeric"></label><label>空室（月）<input id="va" value="0" aria-label="値下げ案の空室月数" autocomplete="off" maxlength="2" inputmode="numeric"></label><label>初期費用（円）<input id="ca" value="0" aria-label="値下げ案の初期費用" autocomplete="off" maxlength="12" inputmode="numeric"></label></div>
+<div class="room"><h3>B　改装案</h3><label>月額家賃（円）<input id="rb" value="80000" aria-label="改装案の月額家賃" autocomplete="off" maxlength="12" inputmode="numeric"></label><label>空室（月）<input id="vb" value="1" aria-label="改装案の空室月数" autocomplete="off" maxlength="2" inputmode="numeric"></label><label>初期費用（円）<input id="cb" value="100000" aria-label="改装案の初期費用" autocomplete="off" maxlength="12" inputmode="numeric"></label></div></div>
+<p id="warn" role="alert" hidden></p>
+<small>改装中の空室も含めます。初月から家賃が入る場合は0か月。初期費用は貸主が負担する工事費・広告料などの合計を入力してください。数値は端末内だけで計算し、保存・送信しません。</small>
+</section>
+<section id="result"><h2>何か月で差が変わる？</h2>
+<div id="decision"></div>
+<table><thead><tr><th>月数</th><th>A 値下げ</th><th>B 改装</th><th>差額 B−A</th></tr></thead><tbody id="rows"></tbody></table>
+<small>単位は円。プラスは改装案、マイナスは値下げ案の方が多く残ります。</small>
+<details><summary>計算方法と前提を確認する</summary><p>比較開始からの月額家賃 ×（比較期間 − 空室月数）− 初期費用。空室が比較期間以上の場合は家賃収入を0円とし、初期費用は全額差し引きます。AとBの比較開始日は共通です。</p><p>空室後は同じ賃料で満室が続く仮定です。途中退去、税金、日割り、管理費、継続する維持費、資金調達費用などは含めていません。入居時期や実際の利益を予測するものではありません。</p></details>
+</section>
+<section><h2>家主様への説明文</h2><textarea readonly aria-label="説明文" id="message" rows="7"></textarea>
+<button class="btn" id="copy">説明文をコピー</button><span role="status" id="msg"></span><small>実際の見積額と募集条件を確認してからお使いください。自動送信はしません。</small></section>
+<section id="product"><h2>改装案で進める前に、見積の内訳を確認</h2>
+<p>総額が同じでも、設備交換の増額と内装費の減額が相殺されていることがあります。工事後は、見積と請求を項目ごとに比べてみてください。</p>
+<a id="sample" href="../tools/repair/sample.pdf" target="_blank" rel="noopener">差額と理由を残すA4見本 ↗</a>
+<a id="check" href="../tools/repair/#format">Excelの2列を無料診断 →</a>
+<p>Windows版「修繕差額チェック」は、見積と請求の項目名と税込金額を貼り付けて差額を確認し、回答を記録できます。家賃の比較はこの無料ページで完結します。</p>
+<a id="shop" class="btn" href="https://kamon-design.booth.pm/items/9599485?utm_source=renovation&amp;utm_medium=referral&amp;utm_campaign=repair_option" rel="noopener noreferrer" target="_blank">BOOTHで見る　買い切り6,980円 ↗</a>
+<small>WindowsのEdge用。入力内容は製品には引き継がれません。</small></section>
+<aside id="tool-stats" data-tool="renovate"><span>利用状況の集計にご協力いただけますか？（任意）</span><details><summary>Google Analytics・Cookieの使用について</summary>同意したページで操作の種類と流入元を集計し、改善に使います。Googleに端末情報などが送信されます。入力内容・写真・ファイル名は集計に含めません。いつでも停止でき、同意なしでも全機能を使えます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">詳細</a></details><button type="button" data-yes>同意する</button><button type="button" data-no>計測せず使う</button></aside></main>
+<script>
+const el=s=>document.getElementById(s),ids=['ra','va','ca','rb','vb','cb'],fields=ids.map(el)
+const fmt=x=>x.toLocaleString('ja-JP'),yen=x=>fmt(x)+'円',net=(r,v,c,t)=>r*Math.max(0,t-v)-c
+function read(e,i){
+ const s=e.value.normalize('NFKC').trim()
+ const n=/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s)?Number(s.replaceAll(',','')):NaN
+ const ok=Number.isInteger(n)&&n>=(i%3===0?1:0)&&n<=[9999999,60,99999999][i%3]
+ e.setAttribute('aria-invalid',String(!ok));return ok?n:null
+}
+function compute(){
+ const t=Number(el('term').value),nums=fields.map(read),bad=nums.includes(null)
+ el('msg').textContent='';el('warn').hidden=!bad;el('copy').disabled=bad;el('result').hidden=bad
+ if(bad){
+ el('message').value=el('insight').textContent=el('rows').textContent=el('decision').textContent=''
+ el('netA').textContent=el('netB').textContent='—'
+ el('warn').textContent='月額家賃は1〜9,999,999円、空室は0〜60か月、初期費用は0〜99,999,999円の整数で入力してください。';return
+ }
+ const [a,v,c,b,w,k]=nums,A=m=>net(a,v,c,m),B=m=>net(b,w,k,m),diff=B(t)-A(t),room=diff+k
+ const verdict=diff===0?t+'か月で両案は同額':t+'か月で'+(diff>0?'改装案':'値下げ案')+'が'+yen(Math.abs(diff))+'多く残ります'
+ el('netA').textContent=yen(A(t));el('netB').textContent=yen(B(t));el('insight').textContent=verdict
+ el('decision').textContent=room<0?'この期間では、改装案の初期費用が0円でも値下げ案が'+yen(-room)+'上回ります。':'この期間で両案が同額になる改装案の初期費用は'+yen(room)+'です。'
+ el('rows').innerHTML=[12,24,36,48,60].map(m=>'<tr class="'+(m===t?'on':'')+'"><td>'+m+'</td><td>'+fmt(A(m))+'</td><td>'+fmt(B(m))+'</td><td>'+(B(m)>A(m)?'＋':'')+fmt(B(m)-A(m))+'</td></tr>').join('')
+ el('message').value=['空室対策の2案を、同じ開始日から'+t+'か月間で試算しました。','A　家賃'+yen(a)+'・空室'+v+'か月・初期費用'+yen(c)+' → '+yen(A(t)),'B　家賃'+yen(b)+'・空室'+w+'か月・初期費用'+yen(k)+' → '+yen(B(t)),verdict+(diff===0?'です。':'。'),'入居後は同じ賃料で入居が続くと仮定し、税金や継続的な維持費などは含めていません。'].join('\n')
+}
+function reset(){fields.forEach(e=>e.value=e.defaultValue);el('term').value='24';el('mode').textContent='架空例　月5,000円の値下げと10万円の改装を比較';compute()}
+fields.forEach(e=>e.oninput=()=>{el('mode').textContent='入力した条件での試算';compute()})
+el('term').onchange=compute;el('demo').onclick=reset;el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('message').value);el('msg').textContent='コピーしました。'}catch{el('message').select();el('msg').textContent='選択した文面を手動でコピーしてください。'}}
+if(new URLSearchParams(location.search).get('src')==='pm'){el('check').href='../tools/repair/?src=pm#format';const u=new URL(el('shop').href);u.searchParams.set('utm_campaign','repair_option_pm');el('shop').href=u.href}
+window.addEventListener('pagehide',reset);reset()
+</script><script src="../tools/usage.js"></script></body></html>
