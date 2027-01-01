@@ -55,6 +55,14 @@ details{margin-top:16px}summary{cursor:pointer;padding:11px 0;font-weight:700}de
 #exampleText{display:block;overflow-wrap:anywhere;background:#f4f6f2;border-left:3px solid #006856;padding:5px 8px;margin-top:10px;min-height:2.4em}
 #report .buy{background:#103437;color:white;font-size:15px}
 #report small{margin-bottom:0}
+</style><style>
+#handover{scroll-margin-top:14px}
+#handover label{display:block;font-size:15px;font-weight:bold;margin:14px 0 5px}
+#handover select,#handover textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;padding:10px;background:#fff;border:1px solid #9aafaf;color:#163837;border-radius:8px;font:16px/1.65 system-ui,sans-serif}
+#handover textarea{resize:vertical;height:15em;margin-bottom:12px}
+#handover small{display:block;margin:10px auto;line-height:1.65;font-size:14px}
+#noticeStatus{font-weight:bold;color:#194e42}
+#handover .buy{white-space:normal;text-align:center}
 </style></head>
 <body><main><header><strong>施工くらべ</strong><a href="../check/">無料の撮影メモ ↓</a></header><aside id="tool-stats" data-tool="photo"><span>利用状況の集計にご協力いただけますか？（任意）</span><details><summary>Google Analytics・Cookieの使用について</summary>同意したページで操作の種類と流入元を集計し、改善に使います。Googleに端末情報などが送信されます。入力内容・写真・ファイル名は集計に含めません。いつでも停止でき、同意なしでも全機能を使えます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">詳細</a></details><button type="button" data-yes>同意する</button><button type="button" data-no>計測せず使う</button></aside>
 <h1>リフォームで、古くなった？</h1>
@@ -91,6 +99,18 @@ details{margin-top:16px}summary{cursor:pointer;padding:11px 0;font-weight:700}de
 <div id="caption"></div></div>
 <p id="next">ここでは仕上がりの確認まで。Windows版では位置や倍率を調整し、最大8ページを印刷画面からPDFに保存できます。写真はPCで選び直してください。</p>
 <a id="toShop" class="buy" rel="noopener noreferrer" href="#plan">Windows版を見る　1,480円 ↗</a></div></details>
+<details id="handover" hidden><summary>写真に添える工事完了報告文を作る（無料）</summary>
+<p>工事と送り先を選んで、写真で見てほしい箇所をひと言添えられます。</p>
+<label for="workKind">工事の種類</label><select id="workKind"><option>原状回復</option><option>屋根補修</option><option>外壁補修</option><option>水回りの改修</option><option>雨漏り補修</option></select>
+<label for="noticeType">送り先</label><select id="noticeType"><option value="owner">施主・オーナー向けのメール</option><option value="manager">管理会社向けの短い報告</option></select>
+<label for="noticeText">報告文のひな形</label><textarea id="noticeText" readonly></textarea>
+<button id="copyNotice" type="button">報告文をコピー</button>
+<span role="status" id="noticeStatus"></span>
+<small>貼り付けた後に【　】と工事内容を実際の状況に合わせ、写真の添付をご確認ください。ここからメールは送信されません。</small>
+<p><a href="#local">無料で施工前後の写真を並べてみる</a></p>
+<small>写真の比較シートを添付するなら、Windows版「施工くらべ」で1か所ずつPNG保存、最大8ページをまとめて印刷・PDF保存ができます。</small>
+<a class="buy" id="noticeBuy" target="_blank" rel="noopener noreferrer" href="#plan">買い切り 1,480円 ｜ BOOTHで見る ↗</a>
+</details>
 <details id="a4"><summary>製品で作ったA4の完成見本（キッチン）</summary>
 <a href="sheet.png" target="_blank" rel="noopener"><img src="preview.jpg" loading="lazy" decoding="async" width="1120" height="792" alt="キッチン下の収納を開き戸から引き出しに変えた施工前後とメモ"></a>
 <small>画像をタップして原寸で確認できます。架空の施工例です。</small></details>
@@ -172,4 +192,25 @@ panel.hidden=false
 function showReport(){if(location.hash==='#report'){panel.open=true;panel.scrollIntoView()}}
 showReport();window.addEventListener('hashchange',showReport);window.addEventListener('pagehide',()=>preset(1))
 
+
+;(()=>{
+const box=id('handover'),kind=id('workKind'),mode=id('noticeType'),out=id('noticeText'),status=id('noticeStatus')
+const points=['同じ位置から撮った補修前後の違い','地上から見えにくい屋根の補修箇所','外壁の全景と補修した部分の位置関係','設備の配置や使い勝手の変化','雨漏りの補修を行った位置とその仕上がり']
+function refresh(){
+const work=kind.value, point=points[kind.selectedIndex]
+out.value=(mode.value==='owner'?[
+'件名　【物件名】'+work+'の完了報告','',
+'【お名前】様','お世話になっております。【会社名・担当者名】です。','【完了日】に【施工箇所】の'+work+'が完了しました。',
+'添付の施工前後の写真で、'+point+'をご確認いただけます。',
+'気になる点がございましたら、このメールにご返信ください。'
+]:['【物件名・号室】'+work+'完了のご報告','完了日　【日付】','施工箇所　【場所・作業内容】','添付写真では、'+point+'をご確認ください。','担当　【会社名・担当者名】']).join('\n')
+status.textContent=''
+}
+kind.onchange=mode.onchange=refresh
+id('copyNotice').onclick=async()=>{try{await navigator.clipboard.writeText(out.value);status.textContent='コピーしました。'}catch{out.focus();out.select();status.textContent='選択した文を手動でコピーしてください。'}}
+const url=new URL(dest);url.searchParams.set('utm_content','completion_note');id('noticeBuy').href=url.href
+box.hidden=false;refresh()
+function openNote(){if(location.hash==='#handover'){box.open=true;box.scrollIntoView()}}
+window.addEventListener('hashchange',openNote);openNote()
+})()
 </script><script src="../../usage.js"></script></body></html>

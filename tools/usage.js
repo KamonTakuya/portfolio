@@ -62,6 +62,7 @@ if(kind==='mail'){
   report.addEventListener('click',e=>{if(e.target.closest('button'))record('example')})
  }
  watch('finished',el=>{if(!el.hidden)record('preview')})
+ watch('noticeStatus',el=>{if(el.textContent.startsWith('コピーしました'))record('copy')})
  watch('status',el=>{if(el.textContent.startsWith('コピーしました'))record('pc_link')})
 }
 })()
