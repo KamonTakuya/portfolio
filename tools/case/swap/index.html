@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>施工前と施工後が逆？ 施工写真の左右入替を無料体験｜施工くらべ</title>
-<meta name="description" content="キッチン改修のイラスト2枚を入れ替えて、施主に渡すA4の比較資料を確認できます。登録不要。Windows版は買い切り1,480円。">
+<meta name="description" content="施工写真2枚の左右入替を端末内で試せます。キッチン改修のA4見本付き。登録不要。Windows版は買い切り1,480円。">
 <link rel="canonical" href="https://kamontakuya.github.io/portfolio/tools/case/swap/">
 <meta property="og:title" content="リフォームで古くなった？施工前後の入れ替えを無料体験"><meta property="og:description" content="動画のキッチンを左右入替。施主に渡せるA4の完成見本も無料でご覧いただけます。">
 <meta property="og:image" content="https://kamontakuya.github.io/portfolio/tools/case/swap/preview.jpg">
@@ -18,6 +18,15 @@ a{color:#006856;font-weight:700;text-underline-offset:4px}figure{margin:0}img{wi
 section{background:#102d32;color:white;padding:clamp(15px,4vw,27px);border-radius:15px;margin-top:18px}
 section a{color:#c4f689}section p{font-size:15px}#copy{background:none;border:1px solid #b9cfcb;margin-top:12px;padding:9px}#status{overflow-wrap:anywhere}
 details{margin-top:16px}summary{cursor:pointer;padding:11px 0;font-weight:700}details img{box-shadow:0 3px 14px #132c3422}
+#local{border-block:1px solid #afc4b9;padding:4px 0;color:#06483e}
+#local label{min-width:0;position:relative;cursor:pointer;text-align:center;font-weight:bold}
+#local label:focus-within{outline:3px solid #e47939}
+#local input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#local .tile{display:grid;place-items:center;background:#e1ede6;border-radius:8px;aspect-ratio:5/4;font-size:14px}
+#local img{width:100%;height:100%;object-fit:contain;min-height:0;aspect-ratio:5/4;box-shadow:none}
+#local [hidden]{display:none}#local label small{margin:4px 0 10px}#flip:disabled{background:#607572;cursor:default}
+#clear{background:transparent;color:#006856;width:auto;padding:4px 0;font-size:14px;text-decoration:underline}
+#tip{font-size:14px;margin:9px 0 0}.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14px;margin:7px 0}
 :focus-visible{outline:3px solid #e47939;outline-offset:3px}
 </style></head>
 <body><main><header><strong>施工くらべ</strong><a href="../check/">無料の撮影メモ ↓</a></header>
@@ -28,11 +37,17 @@ details{margin-top:16px}summary{cursor:pointer;padding:11px 0;font-weight:700}de
 <figure><img src="after.jpg" alt="青緑の引き出し" width="935" height="775"></figure><figure><img src="before.jpg" alt="木の開き戸" width="935" height="775"></figure></div>
 <p id="note" role="status"><span class="tag">失敗例</span><span id="message">新しい収納が左に。順番が逆です。</span></p>
 <button id="swap" type="button">⇄　左右入替を試す</button>
-<small>架空の施工例を使った無料体験です。見本の2枚だけを入れ替えます。</small></div>
-<details id="a4"><summary>実際に製品で作ったA4の完成見本</summary>
+<small>架空の施工例を使った無料体験です。下ではご自身の写真も試せます。</small></div>
+<details id="local" hidden><summary>自分の写真2枚で左右入替を試す</summary>
+<small>写真はこの端末内だけで表示し、送信・保存しません。元の写真は変わりません。JPEG・PNG・WebP各20MBまで。</small>
+<div class="pair"><label><b>施工前</b><span class="tile"><span>＋ 写真を選ぶ</span><img hidden alt="施工前のプレビュー"></span><input type="file" accept="image/jpeg,image/png,image/webp" aria-label="施工前の写真を選ぶ"><small>タップで変更</small></label><label><b>施工後</b><span class="tile"><span>＋ 写真を選ぶ</span><img hidden alt="施工後のプレビュー"></span><input type="file" accept="image/jpeg,image/png,image/webp" aria-label="施工後の写真を選ぶ"><small>タップで変更</small></label></div>
+<button id="flip" disabled>⇄　写真を左右入替</button>
+<p id="tip" role="status">左右に1枚ずつ写真を選んでください。</p>
+<div class="actions"><button id="clear">写真をクリア</button><a href="#plan">A4に仕上げるには ↓</a></div></details>
+<details id="a4"><summary>製品で作ったA4の完成見本（キッチン）</summary>
 <a href="sheet.png" target="_blank" rel="noopener"><img src="preview.jpg" loading="lazy" decoding="async" width="1120" height="792" alt="キッチン下の収納を開き戸から引き出しに変えた施工前後とメモ"></a>
 <small>画像をタップして原寸で確認できます。架空の施工例です。</small></details>
-<section><h2>自分の現場写真で、施主に渡す一枚を。</h2>
+<section id="plan"><h2>自分の現場写真で、施主に渡す一枚を。</h2>
 <p>Windows版は元の写真を変えずに位置や倍率を調整し、施工箇所ごとに説明を添えられます。1か所ずつPNGに保存、または最大8ページをまとめて印刷画面からPDFに保存できます。</p>
 <a class="buy" id="buy" href="https://kamon-design.booth.pm/items/9476120?utm_source=case&amp;utm_medium=referral&amp;utm_campaign=swap01&amp;utm_content=start" rel="noopener noreferrer">BOOTHで見る｜買い切り1,480円 ↗</a>
 <small>Windows PC用のダウンロード商品です。スマホではこの見本を試せます。製品はZIPを展開し、EdgeまたはChromeで開きます。</small>
@@ -54,4 +69,35 @@ id("swap").onclick=()=>{
 };
 id("a4").ontoggle=()=>{if(id("a4").open&&!fixed)mark("sample")};
 id("copy").onclick=async()=>{const url=new URL(dest);url.searchParams.set("utm_medium","copy");try{await navigator.clipboard.writeText(url.href);id("status").textContent="コピーしました。ご自分のメモなどに貼り付けてPCで開いてください。"}catch{id("status").textContent="こちらをコピーしてください。 "+url.href}};
+const local=id("local"),tiles=[...local.querySelectorAll("label")],pictures=[null,null],pending=[null,null];
+function render(tip){
+ tiles.forEach((tile,i)=>{
+  const img=tile.querySelector("img");
+  if(pictures[i])img.src=pictures[i];else img.removeAttribute("src");
+  img.hidden=!pictures[i];img.previousElementSibling.hidden=!!pictures[i];
+  tile.querySelector("small").textContent=pictures[i]?"タップで変更":"選択待ち";
+ });
+ id("tip").textContent=tip;
+ id("flip").disabled=!pictures.every(Boolean)||pending.some(Boolean);
+}
+function release(list,i){if(list[i])URL.revokeObjectURL(list[i]);list[i]=null}
+tiles.forEach((tile,i)=>{
+ const file=tile.querySelector("input");
+ file.onchange=async()=>{
+  const f=file.files[0];file.value="";if(!f)return;
+  release(pending,i);
+  if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>20000000){render("20MB以内のJPEG・PNG・WebPを選んでください。");return}
+  const u=URL.createObjectURL(f),probe=new Image();pending[i]=u;probe.src=u;render("読み込み中…");
+  try{await probe.decode()}catch{if(pending[i]===u){release(pending,i);render("この画像は読めません。別の写真を選んでください。")}return}
+  if(pending[i]!==u)return;
+  release(pictures,i);pictures[i]=u;pending[i]=null;
+  render(pictures.every(Boolean)?"施工前が左、施工後が右になっていますか？":"もう1枚選んでください。");
+ };
+});
+id("flip").onclick=()=>{pictures.reverse();render("左右を入れ替えました。もう一度押すと戻せます。");mark("local_swapped")};
+function clearLocal(){for(let i of [0,1]){release(pictures,i);release(pending,i)}render("左右に1枚ずつ写真を選んでください。")}
+id("clear").onclick=clearLocal;window.addEventListener("pagehide",clearLocal);
+local.hidden=false;clearLocal();
+function showLocal(){if(location.hash==="#local"){local.open=true;local.scrollIntoView()}}
+showLocal();window.addEventListener("hashchange",showLocal);
 </script></body></html>
