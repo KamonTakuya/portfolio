@@ -6,6 +6,7 @@
 <meta property="og:title" content="修繕差額チェック｜合計は同じ。内訳は違う。"><meta property="og:image" content="https://kamontakuya.github.io/portfolio/tools/repair/cover.png"><meta property="og:url" content="https://kamontakuya.github.io/portfolio/tools/repair/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#103437;font:16px/1.8 'Yu Gothic Medium','Meiryo',sans-serif;font-feature-settings:'palt';letter-spacing:.015em}nav,main,header>div,footer{width:min(760px,92%);margin:auto}header{background:#102f33;color:white;padding:20px 0 70px}nav,footer,.total{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{border-bottom:1px solid #72908e;padding-bottom:14px;font-size:13px}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}h1{font-size:clamp(26px,5.9vw,48px);line-height:1.35;letter-spacing:.015em;margin:10px 0 14px}em{color:#c7f48e;font-style:normal}header p{margin:0;font-size:15px}small,.label{display:block;font-size:13px;line-height:1.7}.label{margin-top:28px;letter-spacing:.06em;font-weight:bold;color:#c7f48e}main{margin-top:-44px}section{background:white;border:1px solid #d6e0d9;padding:clamp(16px,4vw,32px);margin:0 0 20px;border-radius:16px;box-shadow:0 4px 14px #122d2806}h2{margin:0;font-size:clamp(20px,4vw,26px);line-height:1.5}h3{margin:20px 0 6px;font-size:17px}p{margin:8px 0 16px}.total small,small{color:#536866}.total{padding-bottom:20px}.total strong{font:700 clamp(21px,5vw,36px)/1.25 Arial,sans-serif;letter-spacing:-.04em}.total i{font:700 22px Arial;color:#547875}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:normal;letter-spacing:0;font-size:clamp(13px,2.4vw,17px)}th,td{padding:12px 4px;border-bottom:1px solid #dde6dd}th{text-align:left}thead{background:#eff4f1;font-size:.88em}thead th:not(:first-child){text-align:right}td{font-family:Arial,sans-serif}th span{font-weight:400;color:#54645c;margin-right:6px;font-size:.85em}.up,.down{font-weight:bold}.up{color:#ac3b06}.down{color:#006781}.action{cursor:pointer;text-align:center;display:block;text-decoration:none;font:inherit;font-weight:700;background:#103437;color:white;border:none;width:100%;padding:14px 8px;border-radius:9px;margin:18px 0 10px}.action:hover{background:#1b5251}.action:focus-visible,a:focus-visible{outline:3px solid #e79a2d;outline-offset:4px}.note{padding:14px;background:#f4f6f0;font-size:.93em;border-left:3px solid #95b96d}.answer{margin:18px 0 4px;font-weight:bold}.pdf{display:inline-block;font-weight:bold;margin-top:12px}.price{font-size:22px;font-weight:700}footer{font-size:14px;flex-wrap:wrap;padding:10px 0 44px}ul{padding-left:1.2em}li+li{margin-top:5px}[hidden]{display:none!important}@media(max-width:540px){th span{display:block;line-height:1.2}th,td{padding:10px 2px}.total{gap:3px}.total small{font-size:11px}nav{font-size:12px}.total strong{font-size:clamp(18px,5.7vw,26px)}.total i{font-size:16px}body{font-size:15px}}
+details{margin-top:15px}summary{cursor:pointer;font-weight:bold;padding:10px 0}#format{border:1px solid #b6c9c7;padding:12px 16px;border-radius:12px;background:#f4f8f5;scroll-margin-top:12px}#format summary{color:#075454}#format textarea{display:block;resize:vertical;width:100%;border:1px solid #638883;border-radius:6px;color:#102f33;background:white;font:16px/1.7 monospace;padding:9px;tab-size:4;margin:8px 0}#format label{font-weight:bold}#format button{cursor:pointer;font:inherit;color:inherit;border:1px solid #8aaa9e;background:white;border-radius:8px;padding:9px 13px;font-size:14px;font-weight:bold}#format button:disabled{opacity:.5;cursor:default}#format .row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}#format .hint{font-size:14px;margin:4px 0 12px}#format .msg{border-left:4px solid #087260;color:#075443;background:white;padding:12px;font-size:15px;white-space:pre-line;margin:12px 0;font-weight:bold}#format .msg[data-warn="true"]{border-color:#b44710;color:#8e350c}#format .msg:empty{display:none}#format :focus-visible{outline:3px solid #dd8f1f;outline-offset:2px}#format a{font-weight:bold}#format .jump{font-size:15px;display:inline-block;padding:8px 0}#format .jump[hidden]{display:none}#format button:not(:disabled):hover{background:#e2efe8}#buy{scroll-margin-top:16px}
 </style></head><body><header><nav><b>KAMON DESIGN</b><a href="../">無料ツール一覧へ</a></nav><div><div class="label">修繕差額チェック　／　購入前の無料見本</div>
 <h1>見積も請求も77,000円。<br><em>どの工事が変わった？</em></h1>
 <p>賃貸の退去後に届いた請求書。合計が同じでも、工事ごとの金額まで同じでしょうか。</p></div></header>
@@ -16,13 +17,14 @@
 <tr><th><span>洋室</span>クロス張替</th><td>44,000</td><td>38,500</td><td data-delta class="down">−5,500</td></tr>
 <tr><th><span>玄関</span>清掃</th><td>11,000</td><td>11,000</td><td data-delta>0</td></tr>
 </tbody></table>
-<small>架空の固定例・単位は円。ご自身の明細は入力できません。</small>
+<small>架空の固定例・単位は円。実際の照合には製品版が必要です。</small>
 <button hidden class="action" id="reveal" aria-controls="result" aria-expanded="false">3項目の差額をチェックする ↓</button>
 <div id="result" aria-live="polite"><p class="answer">確認したいのは2項目。水栓交換の増額とクロス張替の減額が相殺されています。</p>
 <h3>施工会社への確認文例</h3><p class="note">台所の水栓交換が見積より5,500円増え、洋室のクロス張替が5,500円減っています。変更の理由とそれぞれの内訳をお知らせいただけますか。</p>
 <small>差額は確認のきっかけです。誤請求かどうかは原本や変更の経緯と照らし合わせてください。</small></div>
-<a href="sample.pdf" class="pdf" target="_blank" rel="noopener">製品で作ったA4照合表を見る（PDF）↗</a></section>
-<section><h2>手元の見積と請求を比べるには</h2><p>Windows版「修繕差額チェック」なら、Excelから工事項目と税込金額の2列をコピーし、見積と請求に分けて貼り付けます。</p>
+<a href="sample.pdf" class="pdf" target="_blank" rel="noopener">製品で作ったA4照合表を見る（PDF）↗</a>
+<details id="format" hidden><summary>Excelの2列を無料診断</summary><p class="hint">見積か請求のどちらか一方を使います。Excelで見出し・合計行を除き、隣り合う2列をコピーしてください。貼り付けるとすぐに判定します。</p><small id="private">物件名・住所・氏名・機密情報は除いてください。入力内容はこの画面内で処理し、外部送信・保存はしません。</small><div class="row"><button id="tryok" type="button">入力例を試す</button><button id="trybad" type="button">エラー例を試す</button></div><label for="raw">工事項目と税込金額</label><textarea id="raw" rows="4" aria-describedby="private limit" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="例　水栓交換,22000"></textarea><small id="limit">100行・30,000文字まで。手入力は項目と金額をカンマで区切ります。</small><div class="msg" id="status" role="status" aria-live="polite"></div><div class="row"><button type="button" id="erase">入力を消す</button><a id="prolink" class="jump" href="#buy" hidden>Windows版の機能を見る ↓</a></div><small>入力形式のみを確認します。明細同士の照合・確認文の作成は製品版で行えます。</small></details></section>
+<section id="buy"><h2>手元の見積と請求を比べるには</h2><p>Windows版「修繕差額チェック」なら、Excelから工事項目と税込金額の2列をコピーし、見積と請求に分けて貼り付けます。</p>
 <ul><li>各100行まで照合。片方にしかない項目や同名行の合算も表示。</li><li>確認文の作成、回答メモの保存、作業の再開、A4印刷・PDF保存に対応。</li><li>WindowsのEdgeで開き、明細を外部に送らず処理。</li></ul>
 <small>項目名をそろえてお使いください。Excel・PDFの直接読込、負の金額、数量・単価の照合には対応していません。</small>
 <a class="action" href="https://kamon-design.booth.pm/items/9599485?utm_source=repair_sample&amp;utm_medium=referral&amp;utm_campaign=repair01" target="_blank" rel="noopener noreferrer">BOOTHで製品を見る　6,980円 ↗</a>
@@ -32,4 +34,51 @@
 const btn=document.getElementById('reveal'),result=document.getElementById('result'),cells=[...document.querySelectorAll('[data-delta]')],values=cells.map(c=>c.textContent);
 function show(open){result.hidden=!open;cells.forEach((c,i)=>{c.textContent=open?values[i]:'？';c.style.color=open?'':'#536866'});btn.textContent=open?'もう一度試す':'3項目の差額をチェックする ↓';btn.setAttribute('aria-expanded',String(open))}
 show(false);btn.hidden=false;btn.onclick=()=>show(result.hidden)
+
+// This is a format test only. Never collect, log or echo the pasted text.
+;(()=>{
+  const get=id=>document.getElementById(id),panel=get('format'),raw=get('raw'),status=get('status')
+  let example=false;function check(){
+    const val=raw.value
+    get('tryok').disabled=get('trybad').disabled=Boolean(val)&&!example
+    get('erase').disabled=!val
+    get('prolink').hidden=true
+    status.dataset.warn='true'
+    status.textContent=''
+    if(val.length>30000){status.textContent='30,000文字までに収めてください。';return}
+    if(!val.trim())return
+    const warnings=[],names=new Set()
+    let count=0,same=0
+    val.split(/\r?\n/).forEach((row,i)=>{
+      if(!row.trim())return
+      count++
+      const line=row.normalize('NFKC'),tab=line.includes('\t')
+      const cols=tab?line.split('\t'):line.split(/,(.*)/s).slice(0,2)
+      const item=cols[0].trim().replace(/\s+/g,' '),amount=(cols[1]||'').trim().replace(/^[¥￥]\s*/,'').replace(/円$/,'').trim()
+      const warn=text=>warnings.push((i+1)+'行目　'+text)
+      if(!tab&&/^\d+,\d{3}(?:,\d{3})*$/.test(line.trim()))return warn('金額の前に工事項目を入れてください。')
+      if(cols.length!==2)return warn('工事項目と税込金額の2列だけをコピーしてください。')
+      if(/^(?:総?合計|小計|消費税|請求総額|税込合計|合計金額)$/.test(item))return warn('合計や税の行を除いてください。')
+      if(!item||item.length>65||/["\u0000-\u001f]/.test(item))return warn('項目名は1〜65文字で、二重引用符や改行を除いてください。')
+      if(/金額|税込|価格|請求額|見積額/.test(amount))return warn('見出しを除いて、工事の明細行だけを選んでください。')
+      if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(amount)||Number(amount.replaceAll(',',''))>999999999)return warn('税込金額を0〜999,999,999円の整数で入力してください。')
+      if(names.has(item))same++
+      names.add(item)
+    })
+    if(count>100){status.textContent='明細は100行までです。現在は'+count+'行あります。';return}
+    if(warnings.length){status.textContent=['修正が必要です（'+warnings.length+'行）',...warnings.slice(0,3),...(warnings.length>3?['ほか'+(warnings.length-3)+'行']:[])].join('\n');return}
+    status.dataset.warn='false'
+    status.textContent=count+'行の入力形式を確認しました。製品版で使える形式です。'+(same?'\n同名の項目は合算されます。別工事なら場所を項目名に加えてください。':'\n見積と請求で、場所を含めた項目名をそろえてください。')
+    get('prolink').hidden=false
+  }
+  function set(v){example=!!v;raw.value=v;check()}
+  raw.addEventListener('input',()=>{example=false;check()})
+  get('tryok').onclick=()=>set('台所 水栓交換\t22,000\n洋室 クロス張替\t44,000\n玄関 清掃\t11,000')
+  get('trybad').onclick=()=>set('工事項目\t税込金額\n台所 水栓交換\t22,000\n合計\t22,000')
+  get('erase').onclick=()=>{set('');raw.focus()}
+  window.addEventListener('pagehide',()=>set(''))
+  set('');panel.hidden=false
+  function openFormat(){if(location.hash==='#format'){panel.open=true;panel.scrollIntoView()}}
+  window.addEventListener('hashchange',openFormat);openFormat()
+})()
 </script></body></html>
