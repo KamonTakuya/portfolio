@@ -31,6 +31,12 @@ button:disabled{opacity:.55;cursor:default}.prime,.cta{font-size:16px;background
 #linknote{overflow-wrap:anywhere;color:#075443;margin-top:6px}
 #offer{font-size:14px;background:#eff5f0;padding:12px;border-radius:8px;margin:14px 0 0}
 #offer a{display:inline-block;font-weight:bold;padding:5px 0}
+#compare{padding:0 0 10px;margin:0 0 8px;border-bottom:1px solid #aacabd}
+#compare b{font-size:17px;line-height:1.5}#compare p{margin:6px 0}
+#compare table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#compare th,#compare td{padding:6px 2px;text-align:right;border-bottom:1px solid #cadad4}
+#compare th:first-child{text-align:left}#compare tfoot{font-weight:bold}
+@media(max-width:400px){#compare table{font-size:12px}#compare th,#compare td{padding:6px 1px}}
 </style></head>
 <body><header><nav><b>KAMON DESIGN</b><a href="../">修繕差額チェック</a></nav><div>
 <h1>見積と請求の金額が違う。<br><em>施工会社にどう聞く？</em></h1>
@@ -48,7 +54,15 @@ button:disabled{opacity:.55;cursor:default}.prime,.cta{font-size:16px;background
 <textarea id="mail" aria-label="コピー用の確認メール" rows="8" readonly hidden style="display:none" autocomplete="off"></textarea>
 <button id="copy" class="prime" disabled>件名と本文をコピー</button><div id="msg" role="status"></div>
 <small>宛名と対象物件を追記し、見積書と請求書の原本を確認してからお送りください。変更の合意内容と日付は書面に残しましょう。</small>
-<div id="offer" hidden>確認結果を社内やオーナーに共有する方へ<br><a href="../sample.pdf" target="_blank" rel="noopener">製品で作ったA4の照合表を見る ↗</a></div>
+<div id="offer" hidden><div id="compare" hidden>
+<small>動画の続き　｜　架空の3明細・税込（円）</small>
+<b>水栓交換は5,500円増。<br>でも、合計は変わりません。</b>
+<table aria-label="3明細の比較例"><thead><tr><th>工事</th><th>見積</th><th>請求</th><th>差額</th></tr></thead>
+<tbody><tr><th>水栓交換</th><td>22,000</td><td>27,500</td><td data-dir="up">＋5,500</td></tr>
+<tr><th>クロス張替</th><td>44,000</td><td>38,500</td><td data-dir="down">−5,500</td></tr>
+<tr><th>清掃</th><td>11,000</td><td>11,000</td><td>0</td></tr></tbody>
+<tfoot><tr><th>合計</th><td>77,000</td><td>77,000</td><td>0</td></tr></tfoot></table>
+<p>クロス張替が同額分安くなったためです。2つの変更理由をまとめて確認し、回答を記録したいときは、下の照合表をご覧ください。</p></div>確認結果を社内やオーナーに共有する方へ<br><a href="../sample.pdf" target="_blank" rel="noopener">製品で作ったA4の照合表を見る ↗</a></div>
 </section>
 <section><h2>複数の工事をまとめて確認するなら</h2>
 <p>Windows版「修繕差額チェック」では、Excelから見積と請求を各100行まで貼り付けて、項目ごとの増減を一覧にできます。確認文を作り、回答と一緒にA4で残せます。</p>
@@ -73,7 +87,7 @@ function update(){
  const l=value(est),r=value(bill),d=get('delta'),bad=Number.isNaN(l)||Number.isNaN(r),filled=[item,est,bill].some(v=>v.value!=='')
  get('msg').textContent='';get('error').textContent=bad?'金額は0〜999,999,999円の整数で入力してください。':''
  demo.disabled=filled&&!sample;get('reset').disabled=!filled;get('mode').textContent=sample?'動画の架空例':'手入力用'
- get('offer').hidden=true
+ get('offer').hidden=true;get('compare').hidden=true
  mail.value='';mail.hidden=true;mail.style.display='none';copy.disabled=true;d.dataset.dir=''
  get('guide').textContent='金額を2つ入力すると、増額・減額に合わせて文面が変わります。'
  if(bad||l===null||r===null){d.textContent=bad?'入力を確認':'金額を入力';return}
@@ -83,7 +97,7 @@ function update(){
  const key=item.value.trim()||'対象工事'
  get('guide').textContent=sample?'架空の入力例を使った文面です。':''
  mail.value=['件名　修繕費の内訳についての確認','','お世話になっております。','「'+key+'」の費用について確認させてください。','見積書では'+fmt(l)+'、請求書では'+fmt(r)+'（いずれも税込）で、見積額より'+abs+(diff>0?'増えています。':'減っています。'),'','変更の理由と内訳をお知らせいただけますでしょうか。変更後の見積書がありましたら、あわせてお送りいただけますと幸いです。','よろしくお願いいたします。'].join('\n')
- get('offer').hidden=false
+ get('offer').hidden=false;get('compare').hidden=!sample
  mail.hidden=false;mail.style.display='block';copy.disabled=false
 }
 function clear(){sample=false;item.value=est.value=bill.value='';update()}
@@ -96,6 +110,11 @@ const shop=new URL(get('shop').href)
 if(['yt','ig','x','xqr'].includes(campaign)){
   shop.searchParams.set('utm_campaign','repair_mail01_'+campaign)
   get('shop').href=shop.href
+  for(const link of document.querySelectorAll('a[href="../"],a[href="../#format"]')){
+    const destination=new URL(link.href)
+    destination.searchParams.set('src','mail_'+campaign)
+    link.href=destination.href
+  }
 }
 get('pc').onclick=async()=>{
  const target=new URL(shop.href)

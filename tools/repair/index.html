@@ -120,11 +120,21 @@ show(false);btn.hidden=false;btn.onclick=()=>show(result.hidden)
   get('trybad').onclick=()=>set('工事項目\t税込金額\n台所 水栓交換\t22,000\n合計\t22,000')
   get('erase').onclick=()=>{set('');raw.focus()}
   window.addEventListener('pagehide',()=>set(''))
-  // Only forward the fixed campaign name from the published X link.
-  if(new URLSearchParams(location.search).get('src')==='x8'){
+  // Propagate only the fixed source codes. No form data or arbitrary query values.
+  const sourceCode=new URLSearchParams(location.search).get('src')
+  const fromMail=['mail_yt','mail_ig','mail_x','mail_xqr'].includes(sourceCode)
+  if(fromMail){
+    for(const link of document.querySelectorAll('a[href="message/"]')){
+      const destination=new URL(link.href)
+      destination.searchParams.set('src',sourceCode.slice(5))
+      link.href=destination.href
+    }
+  }
+  if(sourceCode==='x8'||fromMail){
     for(const link of [get('direct'), document.querySelector('#buy a.action')]){
       const target=new URL(link.href)
-      target.searchParams.set('utm_campaign','repair_x8')
+      target.searchParams.set('utm_campaign',fromMail?'repair_mail01_'+sourceCode.slice(5):'repair_x8')
+      if(fromMail)target.searchParams.set('utm_content','via_'+target.searchParams.get('utm_content'))
       link.href=target.href
     }
   }
