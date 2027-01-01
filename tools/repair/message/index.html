@@ -24,6 +24,13 @@ button:disabled{opacity:.55;cursor:default}.prime,.cta{font-size:16px;background
 #msg{font-size:14px;color:#036350}#out{scroll-margin-top:10px}#error{color:#9b370a;font-size:14px}
 #reset{border:0;text-decoration:underline;font-weight:400;padding:8px 0}footer{padding:0 0 36px;font-size:14px}
 :focus-visible{outline:3px solid #d48726;outline-offset:3px}
+
+#handoff{margin:12px 0 0;border-top:1px solid #cedbd8;padding-top:12px}
+#handoff summary{font-weight:bold;cursor:pointer}
+#handoff p{font-size:14px}#pc{color:#103437;background:#ecf6ea;border-color:#a1b8a0;width:100%}
+#linknote{overflow-wrap:anywhere;color:#075443;margin-top:6px}
+#offer{font-size:14px;background:#eff5f0;padding:12px;border-radius:8px;margin:14px 0 0}
+#offer a{display:inline-block;font-weight:bold;padding:5px 0}
 </style></head>
 <body><header><nav><b>KAMON DESIGN</b><a href="../">修繕差額チェック</a></nav><div>
 <h1>見積と請求の金額が違う。<br><em>施工会社にどう聞く？</em></h1>
@@ -41,12 +48,16 @@ button:disabled{opacity:.55;cursor:default}.prime,.cta{font-size:16px;background
 <textarea id="mail" aria-label="コピー用の確認メール" rows="8" readonly hidden style="display:none" autocomplete="off"></textarea>
 <button id="copy" class="prime" disabled>件名と本文をコピー</button><div id="msg" role="status"></div>
 <small>宛名と対象物件を追記し、見積書と請求書の原本を確認してからお送りください。変更の合意内容と日付は書面に残しましょう。</small>
+<div id="offer" hidden>確認結果を社内やオーナーに共有する方へ<br><a href="../sample.pdf" target="_blank" rel="noopener">製品で作ったA4の照合表を見る ↗</a></div>
 </section>
 <section><h2>複数の工事をまとめて確認するなら</h2>
 <p>Windows版「修繕差額チェック」では、Excelから見積と請求を各100行まで貼り付けて、項目ごとの増減を一覧にできます。確認文を作り、回答と一緒にA4で残せます。</p>
 <a href="../#format">手元のExcelの形式を無料診断</a>　<a href="../sample.pdf" target="_blank" rel="noopener">A4出力見本</a>
 <a class="cta" id="shop" href="https://kamon-design.booth.pm/items/9599485?utm_source=repair_message&amp;utm_medium=referral&amp;utm_campaign=repair_mail01" rel="noopener noreferrer" target="_blank">BOOTHで見る　買い切り6,980円 ↗</a>
 <small>WindowsのEdge用。Excel・PDFファイルの直接読み込みには対応していません。</small>
+<details id="handoff"><summary>スマホで見つけて、あとでPCで使うには</summary>
+<p>下のボタンで商品ページのURLだけをコピーし、ご自身のPCへ送ってください。BOOTHで商品番号 <b>9599485</b> を検索しても開けます。</p>
+<button type="button" id="pc">PC用に商品リンクをコピー</button><small id="linknote" role="status"></small></details>
 </section></main><footer><a href="../../">無料ツール一覧へ</a></footer>
 <script>
 const get=id=>document.getElementById(id),item=get('item'),est=get('est'),bill=get('bill'),mail=get('mail'),copy=get('copy'),demo=get('demo')
@@ -62,6 +73,7 @@ function update(){
  const l=value(est),r=value(bill),d=get('delta'),bad=Number.isNaN(l)||Number.isNaN(r),filled=[item,est,bill].some(v=>v.value!=='')
  get('msg').textContent='';get('error').textContent=bad?'金額は0〜999,999,999円の整数で入力してください。':''
  demo.disabled=filled&&!sample;get('reset').disabled=!filled;get('mode').textContent=sample?'動画の架空例':'手入力用'
+ get('offer').hidden=true
  mail.value='';mail.hidden=true;mail.style.display='none';copy.disabled=true;d.dataset.dir=''
  get('guide').textContent='金額を2つ入力すると、増額・減額に合わせて文面が変わります。'
  if(bad||l===null||r===null){d.textContent=bad?'入力を確認':'金額を入力';return}
@@ -71,6 +83,7 @@ function update(){
  const key=item.value.trim()||'対象工事'
  get('guide').textContent=sample?'架空の入力例を使った文面です。':''
  mail.value=['件名　修繕費の内訳についての確認','','お世話になっております。','「'+key+'」の費用について確認させてください。','見積書では'+fmt(l)+'、請求書では'+fmt(r)+'（いずれも税込）で、見積額より'+abs+(diff>0?'増えています。':'減っています。'),'','変更の理由と内訳をお知らせいただけますでしょうか。変更後の見積書がありましたら、あわせてお送りいただけますと幸いです。','よろしくお願いいたします。'].join('\n')
+ get('offer').hidden=false
  mail.hidden=false;mail.style.display='block';copy.disabled=false
 }
 function clear(){sample=false;item.value=est.value=bill.value='';update()}
@@ -78,5 +91,17 @@ demo.onclick=()=>{sample=true;item.value='台所の水栓交換';est.value='22,0
 get('reset').onclick=()=>{clear();item.focus()}
 for(const input of [item,est,bill])input.oninput=()=>{sample=false;update()}
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(mail.value);get('msg').textContent='コピーしました。送信前に宛名と内容をご確認ください。'}catch{mail.focus();mail.select();get('msg').textContent='選択した文面を手動でコピーしてください。'}}
+const campaign=new URLSearchParams(location.search).get('src')
+const shop=new URL(get('shop').href)
+if(['yt','ig','x','xqr'].includes(campaign)){
+  shop.searchParams.set('utm_campaign','repair_mail01_'+campaign)
+  get('shop').href=shop.href
+}
+get('pc').onclick=async()=>{
+ const target=new URL(shop.href)
+ target.searchParams.set('utm_content','pc_link')
+ try{await navigator.clipboard.writeText(target.href);get('linknote').textContent='商品URLだけをコピーしました。入力内容や確認文は含みません。'}
+ catch{get('linknote').textContent='このURLをコピーしてください。 '+target.href}
+}
 window.addEventListener('pagehide',clear);clear()
 </script></body></html>
