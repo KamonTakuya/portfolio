@@ -1,0 +1,22 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>無料体験の操作集計</title></head><body><script>
+if(parent!==window){
+const key='G-ZHPH8WL8NT'
+window.dataLayer=[]
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'})
+gtag('js',new Date())
+gtag('config',key,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'km_trial',cookie_expires:1800,cookie_update:false,page_referrer:''})
+const tag=document.createElement('script')
+tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+key
+document.head.append(tag)
+const paths=new Map([['mail','repair/message/'],['sheet','repair/'],['photo','case/swap/']])
+window.addEventListener('message',ev=>{
+ if(ev.origin!==location.origin||ev.source!==parent||!ev.data)return
+ const {source,tool,action}=ev.data
+ if(!paths.has(tool)||!['yt','ig','x','xqr','x8','pm','builder','mail_yt','mail_ig','mail_x','mail_xqr','mail_pm','other','qa'].includes(source))return
+ if(!['start','demo','shop','diagnose','example','example_error','valid','copy','manual','sample','pc_link','flip','preview'].includes(action))return
+ gtag('event',source==='qa'?'trial_qa':'trial_'+tool+'_'+action,{send_to:key,trial_source:source,trial_step:action,page_location:new URL(paths.get(tool)+'?src='+source,location.href).href,page_title:'Trial '+tool+' '+source,page_referrer:''})
+})
+parent.postMessage('usage-ready',location.origin)
+}
+</script></body></html>

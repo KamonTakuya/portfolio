@@ -23,11 +23,14 @@ details{margin-top:15px}summary{cursor:pointer;font-weight:bold;padding:10px 0}#
 #outcome .entry{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;border-bottom:1px solid #e0e9e4;padding:5px 0}
 #outcome p{margin:10px 0}#outcome summary{padding:6px 0}
 #outcome details{margin:6px 0}#outcome a{display:inline-block;padding:6px 0;color:#075454}
+#tool-stats{font:13px/1.55 system-ui,sans-serif;max-width:680px;margin:12px auto;padding:10px 12px;background:#f2f6f4;color:#24423d;border-radius:9px;border:1px solid #cedfd7}
+#tool-stats button{font:inherit;cursor:pointer;color:#15433a;background:white;border:1px solid #a3bfb5;min-height:36px;margin:4px 6px 0 0;border-radius:6px;padding:4px 9px;width:auto}#tool-stats button[hidden]{display:none}
+#tool-stats details{margin:3px 0;padding:0;background:transparent;color:inherit;border:0}#tool-stats summary{font:inherit;cursor:pointer;color:inherit;padding:1px 0}#tool-stats a{color:inherit;text-decoration:underline}
 </style></head><body><header><nav><b>KAMON DESIGN</b><a href="../">無料ツール一覧へ</a></nav><div><div class="label">修繕差額チェック　／　購入前の無料見本</div>
 <h1>見積も請求も77,000円。<br><em>どの工事が変わった？</em></h1>
 <p>退去後の修繕費を、見積と請求の明細で見比べます。</p>
 <div class="quick"><a id="jump" hidden href="#format">Excelの2列を無料診断 ↓</a><a href="#buy">製品画面と価格を見る</a></div></div></header>
-<main><section aria-label="明細の照合体験">
+<main><aside id="tool-stats" data-tool="sheet"><span>利用状況の集計にご協力いただけますか？（任意）</span><details><summary>Google Analytics・Cookieの使用について</summary>同意したページで操作の種類と流入元を集計し、改善に使います。Googleに端末情報などが送信されます。入力内容・写真・ファイル名は集計に含めません。いつでも停止でき、同意なしでも全機能を使えます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">詳細</a></details><button type="button" data-yes>同意する</button><button type="button" data-no>計測せず使う</button></aside><section aria-label="明細の照合体験">
 <div class="total"><div><small>見積（税込）</small><strong>77,000円</strong></div><i>＝</i><div><small>請求（税込）</small><strong>77,000円</strong></div><div><small>合計の差額</small><strong>0円</strong></div></div>
 <table aria-label="架空の修繕工事3項目、単位は円"><thead><tr><th>工事項目</th><th>見積</th><th>請求</th><th>差額</th></tr></thead><tbody>
 <tr><th><span>台所</span>水栓交換</th><td>22,000</td><td>27,500</td><td data-delta class="up">＋5,500</td></tr>
@@ -122,7 +125,16 @@ show(false);btn.hidden=false;btn.onclick=()=>show(result.hidden)
   window.addEventListener('pagehide',()=>set(''))
   // Propagate only the fixed source codes. No form data or arbitrary query values.
   const sourceCode=new URLSearchParams(location.search).get('src')
-  const fromMail=['mail_yt','mail_ig','mail_x','mail_xqr'].includes(sourceCode)
+  const fromMail=['mail_yt','mail_ig','mail_x','mail_xqr','mail_pm'].includes(sourceCode)
+  if(sourceCode==='pm'){
+    document.querySelectorAll('a[href="message/"]').forEach(a=>a.href='message/?src=pm')
+    document.querySelector('.label').textContent='賃貸管理の方へ　／　原状回復の架空例'
+    for(const link of [get('direct'),document.querySelector('#buy a.action')]){
+      const u=new URL(link.href)
+      u.searchParams.set('utm_campaign','repair_trial_pm')
+      link.href=u.href
+    }
+  }
   if(fromMail){
     for(const link of document.querySelectorAll('a[href="message/"]')){
       const destination=new URL(link.href)
@@ -144,4 +156,4 @@ show(false);btn.hidden=false;btn.onclick=()=>show(result.hidden)
   function openFormat(){if(location.hash==='#format'){panel.open=true;panel.scrollIntoView()}}
   window.addEventListener('hashchange',openFormat);openFormat()
 })()
-</script></body></html>
+</script><script src="../usage.js"></script></body></html>

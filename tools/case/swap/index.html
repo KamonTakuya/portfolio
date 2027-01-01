@@ -35,8 +35,11 @@ details{margin-top:16px}summary{cursor:pointer;padding:11px 0;font-weight:700}de
 #caption{overflow-wrap:anywhere}#memo{display:block;width:100%;border:1px solid #879d93;border-radius:6px;font:inherit;padding:8px;background:#fff}
 #local .buy{margin:0 0 12px}#next{margin:10px 0 0;font-size:14px}
 :focus-visible{outline:3px solid #e47939;outline-offset:3px}
+#tool-stats{font:13px/1.55 system-ui,sans-serif;max-width:680px;margin:12px auto;padding:10px 12px;background:#f2f6f4;color:#24423d;border-radius:9px;border:1px solid #cedfd7}
+#tool-stats button{font:inherit;cursor:pointer;color:#15433a;background:white;border:1px solid #a3bfb5;min-height:36px;margin:4px 6px 0 0;border-radius:6px;padding:4px 9px;width:auto}#tool-stats button[hidden]{display:none}
+#tool-stats details{margin:3px 0;padding:0;background:transparent;color:inherit;border:0}#tool-stats summary{font:inherit;cursor:pointer;color:inherit;padding:1px 0}#tool-stats a{color:inherit;text-decoration:underline}
 </style></head>
-<body><main><header><strong>施工くらべ</strong><a href="../check/">無料の撮影メモ ↓</a></header>
+<body><main><header><strong>施工くらべ</strong><a href="../check/">無料の撮影メモ ↓</a></header><aside id="tool-stats" data-tool="photo"><span>利用状況の集計にご協力いただけますか？（任意）</span><details><summary>Google Analytics・Cookieの使用について</summary>同意したページで操作の種類と流入元を集計し、改善に使います。Googleに端末情報などが送信されます。入力内容・写真・ファイル名は集計に含めません。いつでも停止でき、同意なしでも全機能を使えます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">詳細</a></details><button type="button" data-yes>同意する</button><button type="button" data-no>計測せず使う</button></aside>
 <h1>リフォームで、古くなった？</h1>
 <p>開き戸を引き出しにした現場です。施工後の写真がどちらか、見分けられますか？</p>
 <div id="test" hidden><div class="pair"><b>施工前</b><b>施工後</b></div>
@@ -72,6 +75,10 @@ details{margin-top:16px}summary{cursor:pointer;padding:11px 0;font-weight:700}de
 const id=s=>document.getElementById(s),src=new URLSearchParams(location.search).get("src"),dest=new URL(id("buy").href);
 if(["yt","ig","x","tools"].includes(src))dest.searchParams.set("utm_source",({yt:"youtube",ig:"instagram",tools:"tools",x:"x"})[src]);
 if(new URLSearchParams(location.search).get("v")==="paper")dest.searchParams.set("utm_campaign","paper01");
+if(src==='builder'){
+ dest.searchParams.set('utm_campaign','photo_trial_builder')
+ document.querySelector('h1').textContent='施工前と施工後、左右が逆なら？'
+}
 function mark(s){dest.searchParams.set("utm_content",s);id("buy").href=dest.href;const direct=new URL(dest);direct.searchParams.set("utm_content","paper_preview");id("toShop").href=direct.href}
 mark("start");id("test").hidden=false;id("copy").hidden=false;
 let fixed=false;
@@ -121,4 +128,4 @@ id("clear").onclick=clearLocal;window.addEventListener("pagehide",clearLocal);
 local.hidden=false;clearLocal();
 function showLocal(){if(location.hash==="#local"){local.open=true;local.scrollIntoView()}}
 showLocal();window.addEventListener("hashchange",showLocal);
-</script></body></html>
+</script><script src="../../usage.js"></script></body></html>

@@ -4,7 +4,7 @@
 <meta name="description" content="修繕工事の見積額と請求額を入力すると、増減額を計算し、施工会社に変更理由と内訳を尋ねるメール文を作成します。スマホで1項目ずつ無料。登録不要。">
 <link rel="canonical" href="https://kamontakuya.github.io/portfolio/tools/repair/message/">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; frame-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#153b3b;background:#f5f4ed;font:16px/1.65 'Yu Gothic Medium',Meiryo,sans-serif}
 nav,header div,main,footer{width:min(92%,680px);margin:auto}header{color:white;background:#0e3034;padding:18px 0 58px}
@@ -37,11 +37,14 @@ button:disabled{opacity:.55;cursor:default}.prime,.cta{font-size:16px;background
 #compare th,#compare td{padding:6px 2px;text-align:right;border-bottom:1px solid #cadad4}
 #compare th:first-child{text-align:left}#compare tfoot{font-weight:bold}
 @media(max-width:400px){#compare table{font-size:12px}#compare th,#compare td{padding:6px 1px}}
+#tool-stats{font:13px/1.55 system-ui,sans-serif;max-width:680px;margin:12px auto;padding:10px 12px;background:#f2f6f4;color:#24423d;border-radius:9px;border:1px solid #cedfd7}
+#tool-stats button{font:inherit;cursor:pointer;color:#15433a;background:white;border:1px solid #a3bfb5;min-height:36px;margin:4px 6px 0 0;border-radius:6px;padding:4px 9px;width:auto}#tool-stats button[hidden]{display:none}
+#tool-stats details{margin:3px 0;padding:0;background:transparent;color:inherit;border:0}#tool-stats summary{font:inherit;cursor:pointer;color:inherit;padding:1px 0}#tool-stats a{color:inherit;text-decoration:underline}
 </style></head>
 <body><header><nav><b>KAMON DESIGN</b><a href="../">修繕差額チェック</a></nav><div>
 <h1>見積と請求の金額が違う。<br><em>施工会社にどう聞く？</em></h1>
 <p>修繕費の差額を計算し、確認メールを作れます。<br>1項目ずつ無料。登録・送信はありません。</p></div></header>
-<main><section><div class="bar"><h2>1　同じ工事を比較</h2><button id="demo" type="button">動画の例を試す</button></div>
+<main><aside id="tool-stats" data-tool="mail"><span>利用状況の集計にご協力いただけますか？（任意）</span><details><summary>Google Analytics・Cookieの使用について</summary>同意したページで操作の種類と流入元を集計し、改善に使います。Googleに端末情報などが送信されます。入力内容・写真・ファイル名は集計に含めません。いつでも停止でき、同意なしでも全機能を使えます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">詳細</a></details><button type="button" data-yes>同意する</button><button type="button" data-no>計測せず使う</button></aside><section><div class="bar"><h2>1　同じ工事を比較</h2><button id="demo" type="button">動画の例を試す</button></div>
 <label>工事項目（任意）<input id="item" maxlength="65" placeholder="例　台所の水栓交換" autocomplete="off" spellcheck="false"></label>
 <div class="two"><label>見積（税込・円）<input id="est" inputmode="numeric" placeholder="22,000" autocomplete="off" maxlength="22"></label>
 <label>請求（税込・円）<input id="bill" inputmode="numeric" placeholder="27,500" autocomplete="off" maxlength="22"></label></div>
@@ -106,8 +109,12 @@ get('reset').onclick=()=>{clear();item.focus()}
 for(const input of [item,est,bill])input.oninput=()=>{sample=false;update()}
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(mail.value);get('msg').textContent='コピーしました。送信前に宛名と内容をご確認ください。'}catch{mail.focus();mail.select();get('msg').textContent='選択した文面を手動でコピーしてください。'}}
 const campaign=new URLSearchParams(location.search).get('src')
+if(campaign==='pm') {
+ get('demo').textContent='水栓交換の例を試す'
+ document.querySelector('header p').textContent='賃貸管理のご担当者へ。退去後の修繕費を1項目ずつ比較し、施工会社に変更理由を確認するメールを作れます。'
+}
 const shop=new URL(get('shop').href)
-if(['yt','ig','x','xqr'].includes(campaign)){
+if(['yt','ig','x','xqr','pm'].includes(campaign)){
   shop.searchParams.set('utm_campaign','repair_mail01_'+campaign)
   get('shop').href=shop.href
   for(const link of document.querySelectorAll('a[href="../"],a[href="../#format"]')){
@@ -123,4 +130,4 @@ get('pc').onclick=async()=>{
  catch{get('linknote').textContent='このURLをコピーしてください。 '+target.href}
 }
 window.addEventListener('pagehide',clear);clear()
-</script></body></html>
+</script><script src="../../usage.js"></script></body></html>
