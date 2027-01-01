@@ -55,6 +55,12 @@ if(kind==='mail'){
 }else if(kind==='sheet'){
  watch('prolink',el=>{if(!el.hidden)record('valid')})
 }else if(kind==='photo'){
+ const report=document.getElementById('report')
+ if(report){
+  report.addEventListener('toggle',()=>{if(report.open)record('example')})
+  report.addEventListener('input',()=>record('example'))
+  report.addEventListener('click',e=>{if(e.target.closest('button'))record('example')})
+ }
  watch('finished',el=>{if(!el.hidden)record('preview')})
  watch('status',el=>{if(el.textContent.startsWith('コピーしました'))record('pc_link')})
 }
