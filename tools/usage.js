@@ -38,7 +38,7 @@ document.addEventListener('click',e=>{
  if(b.tagName==='A'){
  const u=new URL(b.href)
  if(u.hostname==='kamon-design.booth.pm')record('shop')
- else if(/(sample\.pdf|sheet\.png)$/.test(u.pathname))record('sample')
+ else if(/(sample\.pdf|two-pages\.pdf|sheet\.png)$/.test(u.pathname))record('sample')
  else if(u.hash==='#format')record('diagnose')
  }
 },true)

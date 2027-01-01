@@ -63,6 +63,20 @@ details{margin-top:16px}summary{cursor:pointer;padding:11px 0;font-weight:700}de
 #handover small{display:block;margin:10px auto;line-height:1.65;font-size:14px}
 #noticeStatus{font-weight:bold;color:#194e42}
 #handover .buy{white-space:normal;text-align:center}
+</style><style>
+#printSample{scroll-margin-top:10px;border-top:4px solid #007069;background:#f4f9f6;padding:clamp(15px,3vw,26px);border-radius:12px;margin:22px auto;color:#103437}
+#printSample h2{font-size:clamp(20px,4.8vw,27px);line-height:1.5;margin:4px 0 10px}
+#printSample .paperTag{font-size:13px;font-weight:700;letter-spacing:.05em;color:#006856}
+#printSample .prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-decoration:none;margin:16px 0}
+#printSample figure{margin:0;text-align:left}
+#printSample figcaption{font-size:14px;text-align:left;padding:5px 0;background:none;color:#173633;position:static}
+#printSample img{display:block;width:100%;height:auto;border:1px solid #d3ddd7;box-shadow:0 3px 8px #17363312}
+#printSample .readPdf{display:block;text-align:center;border-radius:9px;background:#006856;color:white;font-size:16px;font-weight:700;padding:12px 6px;text-decoration:none}
+#printSample .readPdf:hover{background:#004e41}
+#printSample p{margin:10px 0;line-height:1.7;font-size:15px}
+#printSample small{display:block;font-size:13px;margin:9px 0}
+#printSample .buy{white-space:normal;text-align:center;font-size:15px;background:#103437;color:#fff}#printSample p a{display:block;color:#005f52;padding:6px 0}
+@media(max-width:480px){#printSample .prints{gap:7px}#printSample figcaption{font-size:12px}}
 </style></head>
 <body><main><header><strong>施工くらべ</strong><a href="../check/">無料の撮影メモ ↓</a></header><aside id="tool-stats" data-tool="photo"><span>利用状況の集計にご協力いただけますか？（任意）</span><details><summary>Google Analytics・Cookieの使用について</summary>同意したページで操作の種類と流入元を集計し、改善に使います。Googleに端末情報などが送信されます。入力内容・写真・ファイル名は集計に含めません。いつでも停止でき、同意なしでも全機能を使えます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">詳細</a></details><button type="button" data-yes>同意する</button><button type="button" data-no>計測せず使う</button></aside>
 <h1>リフォームで、古くなった？</h1>
@@ -73,6 +87,21 @@ details{margin-top:16px}summary{cursor:pointer;padding:11px 0;font-weight:700}de
 <p id="note" role="status"><span class="tag">失敗例</span><span id="message">新しい収納が左に。順番が逆です。</span></p>
 <button id="swap" type="button">⇄　左右入替を試す</button>
 <small>架空の施工例を使った無料体験です。<a href="#local">ご自身の写真でA4の仕上がりを見る ↓</a></small></div>
+<section id="printSample" aria-labelledby="pdfHeading">
+<div class="paperTag">無料見本　／　A4横・全2ページ</div>
+<h2 id="pdfHeading">外壁も、キッチンも。<br>工事ごとの変化を、ひとつのPDFに。</h2>
+<p>「施工くらべ」で作った引き渡し用の見本です。写真の大きさと、作業メモの読みやすさを印刷して確かめられます。</p>
+<a href="two-pages.pdf" class="prints" target="_blank" rel="noopener" aria-label="施工前後の比較見本をPDFで開く">
+<figure><img src="sheet-1.jpg" width="620" height="439" alt="外壁の塗り替え前と後"><figcaption>01　外壁・玄関</figcaption></figure>
+<figure><img src="sheet-2.jpg" width="620" height="439" alt="流し台下の開き戸から引き出しへの変更"><figcaption>02　キッチン収納</figcaption></figure>
+</a>
+<a href="two-pages.pdf" class="readPdf" target="_blank" rel="noopener" id="pdfSampleLink">無料でPDFを開く（約1.2MB） ↗</a>
+<small>架空の施工例を使ったイラストです。スマホで閲覧でき、登録は不要です。</small>
+<p><a href="#local">手元の写真2枚で並びを試す</a><a href="#handover">添える報告文を作る</a></p>
+<p>自社の写真と社名で作るなら、Windows版で最大8ページを一括印刷・PDF保存。1か所ずつPNGでも保存できます。</p>
+<a id="pdfBuy" class="buy" href="#plan" rel="noopener noreferrer" target="_blank">Windows版を見る　1,480円 ↗</a>
+<small>買い切り・Windows PC用。無料体験で選んだ写真は製品版で選び直します。</small>
+</section>
 <details id="report" hidden><summary id="exampleReport">写真なしで試す　｜　施主向けの報告書</summary>
 <p>同じ写真でも、どこが便利になったかを一言添えると伝わります。架空のキッチンでお試しください。</p>
 <div class="modes" role="group" aria-label="説明文の例"><button type="button" aria-pressed="false">工事内容</button><button type="button" aria-pressed="true">暮らしの変化</button></div>
@@ -213,4 +242,6 @@ box.hidden=false;refresh()
 function openNote(){if(location.hash==='#handover'){box.open=true;box.scrollIntoView()}}
 window.addEventListener('hashchange',openNote);openNote()
 })()
+
+const paperExample=new URL(dest);paperExample.searchParams.set('utm_content','two_page_sample');id('pdfBuy').href=paperExample.href
 </script><script src="../../usage.js"></script></body></html>
