@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>工事見積の比較計算機｜単価と数量の影響を分けて確認する</title>
+<meta name="description" content="クロス張替えなどの工事見積を1項目ずつ無料比較。数量と単価による金額差を分けて表示し、確認文をコピーできます。登録不要。">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183431;background:#f4f5ef;font:16px/1.68 'Yu Gothic UI',Meiryo,sans-serif;font-variant-numeric:tabular-nums}a{color:#006055;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,a.btn{font-weight:bold;cursor:pointer}button{border:1px solid #afc1b7;border-radius:8px;background:white;padding:8px 12px}button:hover{background:#eaf6ec}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e69329;outline-offset:2px}
+nav,main{width:min(94%,830px);margin:auto}nav{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:16px 0}nav strong{letter-spacing:.09em}header{color:#fff;background:#123c37;padding:24px clamp(16px,4vw,34px);border-radius:16px 16px 0 0}h1,h2,p{margin:0 0 .6em}header small{font-weight:bold;color:#c7eaa9;letter-spacing:.07em}h1{font-size:clamp(23px,4vw,36px);line-height:1.35;margin:9px 0}header p{font-size:15px;margin:0}
+section{padding:clamp(15px,4vw,30px);background:#fff;border:1px solid #d8dfd9;border-radius:16px;margin-bottom:14px}h2{font-size:20px;line-height:1.5}#card{border-radius:0 0 16px 16px;border-top:none;padding-top:16px}.controls{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}.controls b{font-size:14px;color:#036659}.controls button{font-size:14px;min-height:40px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.grid>div{min-width:0}label{display:block;font-size:14px;margin:7px 0 4px}input,select{background:white;width:100%;border:1px solid #869f98;padding:9px;border-radius:7px;min-height:45px}input{text-align:right;font-weight:600;font-size:18px}input[aria-invalid=true]{border-color:#bb3716}select{width:auto;min-height:40px;padding:4px}.sub{border-bottom:1px solid #c8d4cd;padding-bottom:4px;font-weight:700}.amount{display:block;text-align:right;font-size:clamp(15px,3vw,22px);font-weight:bold;overflow-wrap:anywhere;margin:8px 0}
+#out{border-radius:12px;background:#edf6ec;padding:15px;margin-top:8px}.pair{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin:4px 0}.pair b{overflow-wrap:anywhere;max-width:100%}.sum{border-bottom:1px solid #bed0c2;padding-bottom:10px;font-weight:bold}.sum b{font-size:clamp(22px,5vw,31px)}#out p{margin:9px 0 0;font-size:14px}details{font-size:14px;margin:10px 0}summary{cursor:pointer;font-weight:600}small,.fine,aside{font-size:13px;color:#495f59}.fine{margin-top:12px}#err{color:#983413;font-weight:bold;margin-top:10px}textarea{display:block;width:100%;border:1px solid #afc1b7;border-radius:8px;resize:vertical;padding:10px;font:inherit;min-height:145px;background:#fcfdfb}#copy,.btn{background:#006454;color:white;border:none;border-radius:8px;display:block;text-align:center;width:100%;padding:12px;margin:12px 0 0;text-decoration:none}#copy:hover,.btn:hover{background:#10473d}#msg{font-size:14px}#product{border-top:4px solid #006454}#product p{font-size:15px}#product a:not(.btn){display:inline-block;margin:6px 12px 4px 0;font-weight:bold}aside{padding:12px 8px 28px}aside button{margin-right:6px}footer{padding:12px 0 32px;font-size:14px} @media(max-width:470px){.controls b{width:100%}header p{font-size:14px}.pair{font-size:14px}input{font-size:16px}textarea{min-height:205px}.grid{gap:9px}#out{padding:11px}h2{font-size:18px}}
+</style></head>
+<body><nav><strong>KAMON DESIGN</strong><a href="../../">無料ツール一覧</a></nav><main>
+<header><small>工事見積の比較　／　1項目・無料</small><h1>工事見積の差額を<br>数量と単価に分けて比較</h1><p>単価が下がっても、総額が上がるのはなぜ？　下の数字を書き換えて試せます。</p></header>
+<section id="card" aria-label="見積比較"><noscript>計算にはJavaScriptを有効にしてください。</noscript>
+<div class="controls"><b id="mode">架空例　クロス張替え</b><div><button id="demo">例に戻す</button> <button id="reset">入力を消す</button></div></div>
+<div class="controls"><label for="unit">共通の単位　<select id="unit"><option>m</option><option>㎡</option><option>個</option><option>枚</option><option>箇所</option><option>台</option><option>時間</option></select></label><small>税区分と工事範囲をそろえてください。</small></div>
+<div class="grid">
+<div><div class="sub">見積 A</div><label for="qa">数量 A</label><input id="qa" inputmode="decimal" autocomplete="off" value="50" maxlength="16"><label for="pa">単価 A（円）</label><input id="pa" inputmode="numeric" autocomplete="off" value="1100" maxlength="16"><output class="amount" id="totalA"></output></div>
+<div><div class="sub">見積 B</div><label for="qb">数量 B</label><input id="qb" inputmode="decimal" autocomplete="off" value="55" maxlength="16"><label for="pb">単価 B（円）</label><input id="pb" inputmode="numeric" autocomplete="off" value="1050" maxlength="16"><output class="amount" id="totalB"></output></div>
+</div>
+<div id="err" role="alert" hidden></div>
+<div id="out" aria-live="polite" hidden><div class="pair sum">差額（B − A）<b id="delta"></b></div>
+<div class="pair">数量の違いによる差<b id="volume"></b></div><div class="pair">単価の違いによる差<b id="price"></b></div><p id="say"></p></div>
+<details><summary>計算方法と注意点</summary><p>Aの単価で数量だけをBに変え、次に単価もBに変えます。各段階で数量×単価を1円単位に四捨五入し、前の段階との差を表示します。数量と単価の両方が変わるときは計算の順序で内訳が変わります。総額の差は同じです。</p><p>数量は0〜999,999（小数第2位まで）、単価は0〜99,999,999円の整数です。諸経費や値引き、消費税の加算は行いません。条件の違いや差額の妥当性は原本でご確認ください。</p></details>
+<small>入力は端末内で計算します。入力値の保存・外部送信はありません。</small>
+</section>
+<section><h2>施工会社に確認する文面</h2><textarea readonly aria-label="確認文" id="mail"></textarea><button id="copy" disabled>確認文をコピー</button><div id="msg" role="status"></div><div class="fine">貼り付け後に工事項目名と見積の日付を追記してください。自動送信は行いません。</div></section>
+<section id="product"><h2>発注後の見積と請求も見比べるなら</h2><p>複数の工事で増額と減額が相殺されると、総額だけでは変化に気づけません。「修繕差額チェック」はExcelから項目名と税込金額を貼り付け、変更理由をA4の記録に残せるWindows用ツールです。</p>
+<p>製品版は明細ごとの金額を照合します。このページの数量・単価の分解や、PDFの自動読み取りには対応していません。</p>
+<a id="see" href="../?src=pm#format">Excelの入力例を試す →</a><a href="../sample.pdf" target="_blank" rel="noopener">A4の照合見本を見る ↗</a>
+<a id="shop" class="btn" target="_blank" rel="noopener noreferrer" href="https://kamon-design.booth.pm/items/9599485?utm_source=repair_cost&amp;utm_medium=referral&amp;utm_campaign=repair_cost&amp;utm_content=after_compare">BOOTHで見る　買い切り6,980円 ↗</a></section>
+<aside id="tool-stats" data-tool="cost"><span>利用状況の集計にご協力いただけますか？（任意）</span><details><summary>Google Analytics・Cookieの使用について</summary>同意したページで操作の種類と流入元を集計し、改善に使います。Googleに端末情報などが送信されます。入力内容・写真・ファイル名は集計に含めません。いつでも停止でき、同意なしでも全機能を使えます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">詳細</a></details><button type="button" data-yes>同意する</button><button type="button" data-no>計測せず使う</button></aside>
+<footer><a href="../">修繕差額チェックの無料体験に戻る</a></footer></main>
+<script>
+const el=s=>document.getElementById(s),inputs=['qa','pa','qb','pb'].map(el),unit=el('unit'),fmt=n=>n.toLocaleString('ja-JP'),yen=n=>fmt(n)+'円',signed=n=>(n>0?'＋':n<0?'−':'')+yen(Math.abs(n))
+function read(x,i){
+ const v=x.value.normalize('NFKC').trim(),quantity=i%2===0
+ if(!/^([0-9]+|[0-9]{1,3}(,[0-9]{3})+)(\.[0-9]{1,2})?$/.test(v)||(!quantity&&v.includes('.')))return null
+ const [w,d='']=v.replaceAll(',','').split('.'),n=Number(w)
+ if(n>(quantity?999999:99999999)||quantity&&n===999999&&Number(d)>0)return null
+ return quantity?n*100+Number(d.padEnd(2,'0')):n
+}
+function amount(q,p){return Number((BigInt(q)*BigInt(p)+50n)/100n)}
+function update(){
+ el('msg').textContent=''
+ const vals=inputs.map(read),[a,p,b,r]=vals,valid=!vals.includes(null)
+ inputs.forEach((x,i)=>x.setAttribute('aria-invalid',String(vals[i]===null&&x.value.length>0)))
+ el('err').hidden=valid;el('out').hidden=!valid;el('copy').disabled=!valid
+ el('totalA').textContent=el('totalB').textContent='—';el('mail').value=''
+ if(!valid){el('err').textContent=inputs.some(x=>x.getAttribute('aria-invalid')==='true')?'数量は0〜999,999（小数2桁まで）、単価は0〜99,999,999円の整数で入力してください。':'数量と単価を両方の欄に入力してください。';return}
+ const A=amount(a,p),mid=amount(b,p),B=amount(b,r),D=B-A,s=unit.value
+ for(const [key,v] of Object.entries({totalA:yen(A),totalB:yen(B),delta:signed(D),volume:signed(mid-A),price:signed(B-mid)}))el(key).textContent=v
+ const reason=(a===b&&p===r)?'数量と単価は同じです。':(p!==r?'単価は'+yen(Math.abs(p-r))+(p>r?'下がり':'上がり'):'単価は変わらず')+'、'+(a===b?'数量は同じです。':'数量は'+fmt(Math.abs(a-b)/100)+s+(b>a?'増えました。':'減りました。'))
+ el('say').textContent=reason
+ const changes=[a!==b?'数量の算出根拠':'',p!==r?'単価の内訳':''].filter(Boolean).join('と')
+ el('mail').value='お世話になっております。【工事項目】の見積を比較しました。\n見積A　'+fmt(a/100)+s+' × '+yen(p)+' ＝ '+yen(A)+'\n見積B　'+fmt(b/100)+s+' × '+yen(r)+' ＝ '+yen(B)+'\n'+(D?'見積BはAに比べて'+yen(Math.abs(D))+(D>0?'高く':'低く')+'なっています。':'両方の合計金額は同じです。')+(changes?changes+'について教えていただけますでしょうか。':'施工範囲も同じという理解でよろしいでしょうか。')
+}
+for(const input of [...inputs,unit])input.addEventListener('input',()=>{el('mode').textContent='手入力';update()})
+function reset(example){inputs.forEach((x,i)=>x.value=example?['50','1100','55','1050'][i]:'');unit.selectedIndex=0;el('mode').textContent=example?'架空例　クロス張替え':'手入力';update()}
+el('reset').onclick=()=>{reset(false);inputs[0].focus()};el('demo').onclick=()=>reset(true)
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('mail').value);el('msg').textContent='コピーしました。'}catch{el('mail').select();el('msg').textContent='選択した文面を手動でコピーしてください。'}}
+if(new URLSearchParams(location.search).get('src')==='pm'){let u=new URL(el('shop').href);u.searchParams.set('utm_campaign','repair_cost_pm');el('shop').href=u.href}else el('see').href='../#format'
+window.addEventListener('pagehide',()=>reset(true));update()
+</script><script src="../../usage.js"></script></body></html>

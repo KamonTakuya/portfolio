@@ -46,7 +46,10 @@ function watch(id,fn){
  const el=document.getElementById(id)
  if(el)new MutationObserver(()=>{if(active)fn(el)}).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})
 }
-if(kind==='mail'){
+if(kind==='cost'){
+ watch('msg',el=>{if(el.textContent.startsWith('コピーしました'))record('copy')})
+ document.getElementById('card').addEventListener('input',()=>{if(!document.getElementById('copy').disabled)record('manual')})
+}else if(kind==='mail'){
  watch('msg',el=>{if(el.textContent.startsWith('コピーしました'))record('copy')})
  let timer
  for(const id of ['est','bill'])document.getElementById(id).addEventListener('input',()=>{

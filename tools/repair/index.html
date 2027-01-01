@@ -36,7 +36,7 @@ details{margin-top:15px}summary{cursor:pointer;font-weight:bold;padding:10px 0}#
 </style></head><body><header><nav><b>KAMON DESIGN</b><a href="../">無料ツール一覧へ</a></nav><div><div class="label">修繕差額チェック　／　購入前の無料見本</div>
 <h1>見積も請求も77,000円。<br><em>どの工事が変わった？</em></h1>
 <p>退去後の修繕費を、見積と請求の明細で見比べます。</p>
-<div class="quick"><a id="jump" hidden href="#format">Excelの2列を無料診断 ↓</a><a href="#buy">製品画面と価格を見る</a></div></div></header>
+<div class="quick"><a id="jump" hidden href="#format">Excelの2列を無料診断 ↓</a><a id="costLink" href="cost/">数量と単価の差を分けて計算</a><a href="#buy">製品画面と価格を見る</a></div></div></header>
 <main><aside id="tool-stats" data-tool="sheet"><span>利用状況の集計にご協力いただけますか？（任意）</span><details><summary>Google Analytics・Cookieの使用について</summary>同意したページで操作の種類と流入元を集計し、改善に使います。Googleに端末情報などが送信されます。入力内容・写真・ファイル名は集計に含めません。いつでも停止でき、同意なしでも全機能を使えます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">詳細</a></details><button type="button" data-yes>同意する</button><button type="button" data-no>計測せず使う</button></aside><section aria-label="明細の照合体験">
 <div class="total"><div><small>見積（税込）</small><strong>77,000円</strong></div><i>＝</i><div><small>請求（税込）</small><strong>77,000円</strong></div><div><small>合計の差額</small><strong>0円</strong></div></div>
 <table aria-label="架空の修繕工事3項目、単位は円"><thead><tr><th>工事項目</th><th>見積</th><th>請求</th><th>差額</th></tr></thead><tbody>
@@ -186,4 +186,4 @@ show(false);btn.hidden=false;btn.onclick=()=>show(result.hidden)
  buttons.forEach((b,i)=>b.onclick=()=>buttons.forEach((current,j)=>{current.setAttribute('aria-pressed',String(i===j));notes[j].hidden=i!==j}))
  fit.hidden=false
 })()
-</script></body></html>
+</script><script>if(new URLSearchParams(location.search).get('src')==='pm')document.getElementById('costLink').href='cost/?src=pm'</script></body></html>
