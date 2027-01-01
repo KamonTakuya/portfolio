@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>賃貸募集の前回比較｜2室の問い合わせ・内見から家主向け報告文を作る</title>
+<meta name="description" content="問い合わせが同じでも、内見が減ったのはどちらの部屋？ 2室分の件数を期間ごとに入力し、変化と確認事項を短い報告文に。登録不要の無料ツールです。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3ed;color:#143932;font:16px/1.65 'Yu Gothic UI',Meiryo,sans-serif;font-variant-numeric:tabular-nums}main,nav{width:min(94%,850px);margin:auto}nav,.row{display:flex;justify-content:space-between;gap:9px;align-items:center;flex-wrap:wrap}nav{font-size:14px;padding:15px 0}a{color:#006153;text-underline-offset:4px}
+section,header{background:#fff;border-radius:14px;padding:clamp(15px,4vw,30px);margin-bottom:14px;border:1px solid #d6dfd6}h1,h2,h3,p{margin:0 0 .55em}header{background:#103e38;color:white;border:0}header b{font-size:14px;color:#ceefac}h1{font-size:clamp(23px,5vw,38px);line-height:1.32;margin:8px 0 14px}header p{margin:0;font-size:14px}h2{font-size:20px;line-height:1.5}h3{font-size:17px;margin:0}
+#score{border-top:1px solid #54817c;margin-top:16px;padding-top:14px;display:grid;gap:10px;grid-template-columns:1fr 1fr}#score span{font-size:14px}#score strong{display:block;color:#dbf4cf;font-size:clamp(19px,4vw,28px);overflow-wrap:anywhere}#insight{font-weight:bold;font-size:16px;margin-top:8px}
+button,select,input,textarea{font:inherit;border-radius:8px;color:#143932;border:1px solid #91aba5;background:white;min-width:0}button,a.btn{cursor:pointer;padding:9px 12px;font-weight:bold;text-decoration:none;text-align:center}button:hover{background:#e5f2ed}button:disabled{opacity:.55}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ee9c28;outline-offset:2px}.btn{display:block;background:#006451;color:white;border:0;border-radius:8px;width:100%;padding:13px;margin-top:12px}.btn:hover{background:#004837}
+#mode{font-size:15px;color:#006451}.row button{font-size:14px}.rooms{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:12px 0}.room{background:#f6f8f4;border-radius:10px;padding:12px;min-width:0}.room p{font-weight:bold;font-size:14px;margin:12px 0 0;color:#045c4e;overflow-wrap:anywhere}.r{display:grid;gap:7px;grid-template-columns:5.5em 1fr 1fr;font-size:14px;align-items:center;margin-top:8px}.r b{text-align:center;font-size:13px}input{padding:8px 4px;text-align:center;font-size:17px;font-weight:bold;width:100%;min-height:44px}input[aria-invalid=true]{border:2px solid #b74b19}label{display:block}select{width:100%;margin:5px 0 10px;padding:9px}textarea{width:100%;padding:11px;resize:vertical;display:block;line-height:1.7;font-size:16px;background:#fcfdfb}small,aside{font-size:13px;color:#435d55;display:block;margin-top:8px}#warn{color:#95300a;font-weight:bold}#product{border-top:4px solid #007463}#product p{font-size:15px}#product a:not(.btn){display:inline-block;margin:5px 10px 5px 0}aside{padding:12px 4px 32px}aside details{margin:6px 0}aside button{margin-right:5px}summary{cursor:pointer}@media(max-width:460px){.r{grid-template-columns:5.2em 1fr 1fr}textarea{min-height:240px}.row button{font-size:13px}#score{gap:4px}}
+</style></head><body><nav><b>不動産の資料室</b><a href="template.html">無料CSVひな形</a></nav><main>
+<header><b>賃貸募集の前回比較　／　2室無料</b><h1>内見が変わったのは、<br>どちらの部屋？</h1>
+<p>下の件数を書き換えると、合計と部屋ごとの動きが分かります。</p>
+<div id="score"><span>問い合わせ（件）<strong id="inq">—</strong></span><span>内見（件）<strong id="vis">—</strong></span></div><p id="insight" aria-live="polite"></p>
+</header>
+<section id="entry"><div class="row"><b id="mode">架空の2室・7日ずつ</b><div><button id="demo">例に戻す</button> <button id="reset">入力を消す</button></div></div>
+<div class="rooms" id="rooms"></div>
+<p id="warn" role="alert" hidden></p>
+<small>同じ2室を同じ日数で比べてください。0件は「0」、未集計は空欄に。各欄は0〜99,999件。物件名・個人情報は不要です。入力した数字はこの端末内で計算し、保存・送信しません。</small></section>
+<section><h2>家主様に伝える短い報告文</h2>
+<label for="next">次に確認すること</label>
+<select id="next"><option value="">件数だけ伝える</option><option>内見候補日のご案内と日程調整の状況を確認します。</option><option>掲載写真と募集条件の見せ方を確認します。</option><option>内見後のご意見を仲介会社に確認します。</option></select>
+<textarea id="message" readonly aria-label="家主様向けの下書き" rows="6"></textarea>
+<button id="copy" class="btn" disabled>報告文をコピー</button><span id="msg" role="status"></span><small>送信前に、架空例の数値が残っていないかご確認ください。貼り付け後に集計期間を加え、部屋の表記を整えてください。メールは自動送信されません。</small>
+</section>
+<section id="product"><h2>毎回、複数の部屋を報告するなら</h2>
+<p>「募集レポート」標準版では、Excel・CSVからオーナー別に集計し、前回比を添えたA4報告書をPDFにできます。実施内容や次の対応は担当者が記入します。</p>
+<a id="sample" href="weekly.html#sample">この架空例のA4見本を見る →</a>
+<a id="check" href="check.html">手元の表を無料診断 →</a>
+<a class="btn" id="shop" target="_blank" rel="noopener noreferrer" href="https://kamon-design.booth.pm/items/9529632?utm_source=room_compare&amp;utm_medium=referral&amp;utm_campaign=owner_compare">BOOTHで標準版を見る　5,980円 ↗</a>
+<small>買い切り・Windows 11のEdge／Chrome用。無料ページで入力した数字は引き継がれません。</small>
+</section>
+<aside id="tool-stats" data-tool="pair"><span>利用状況の集計にご協力いただけますか？（任意）</span><details><summary>Google Analytics・Cookieの使用について</summary>同意したページで操作の種類と流入元を集計し、改善に使います。Googleに端末情報などが送信されます。入力内容・写真・ファイル名は集計に含めません。いつでも停止でき、同意なしでも全機能を使えます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">詳細</a></details><button type="button" data-yes>同意する</button><button type="button" data-no>計測せず使う</button></aside></main><script>
+const $=s=>document.getElementById(s),fmt=n=>n.toLocaleString('ja-JP'),pair=(a,b)=>fmt(a)+' → '+fmt(b),diff=(a,b)=>a===b?'変化なし':fmt(Math.abs(b-a))+'件'+(b>a?'増':'減')
+const data=[5,5,2,2,7,7,4,1],names=['101号室','203号室']
+$('rooms').innerHTML=names.map((name,i)=>'<div class="room"><h3 id="room'+i+'">'+name+'</h3><div class="r"><span></span><b>前回</b><b>今回</b></div>'+['問い合わせ','内見'].map((k,j)=>'<div class="r"><span>'+k+'</span>'+['前回','今回'].map((n,l)=>'<input inputmode="numeric" maxlength="6" id="v'+(i*4+j*2+l)+'" autocomplete="off" aria-label="'+name+n+k+'">').join('')+'</div>').join('')+'<p id="change'+i+'"></p></div>').join('')
+let touched=new Set();const inputs=[...document.querySelectorAll('#rooms input')]
+function update(){
+ $('msg').textContent=''
+ const x=inputs.map(e=>{const v=e.value.normalize('NFKC').trim(),ok=/^(?:[0-9]{1,5}|[0-9]{1,2},[0-9]{3})$/.test(v);e.setAttribute('aria-invalid',String(!ok&&v!==''));return ok?Number(v.replace(',','')):null})
+ const valid=!x.includes(null);$('copy').disabled=!valid;$('warn').hidden=valid
+ if(!valid){$('warn').textContent=inputs.some(e=>e.getAttribute('aria-invalid')==='true')?'各欄は0〜99,999の整数で入力してください。':'全8欄がそろうと比較できます。未入力の欄は0件に含めません。';$('inq').textContent=$('vis').textContent='—';$('insight').textContent=$('change0').textContent=$('change1').textContent=$('message').value='';return}
+ const [a,b,c,d]=x.slice(0,4).map((v,i)=>v+x[i+4])
+ $('inq').textContent=pair(a,b);$('vis').textContent=pair(c,d)
+ let lines=[],changed=[]
+ for(const i of [0,1]){
+ const p=i*4,name=$('room'+i).textContent
+ $('change'+i).textContent='問い合わせ '+diff(x[p],x[p+1])+' ／ 内見 '+diff(x[p+2],x[p+3])
+ if(x[p+2]!==x[p+3])changed.push(name+'で'+diff(x[p+2],x[p+3]))
+ lines.push(name+'　問い合わせ '+pair(x[p],x[p+1])+'件、内見 '+pair(x[p+2],x[p+3])+'件')
+ }
+ $('insight').textContent=changed.length?'内見は'+changed.join('、')+'。':'内見数は両室とも変わりません。'
+ $('message').value=['募集状況をご報告します（前回 → 今回）。','2室合計　問い合わせ '+pair(a,b)+'件、内見 '+pair(c,d)+'件',...lines,$('insight').textContent+$('next').value].join('\n')
+}
+function manual(){names.forEach((_,i)=>$('room'+i).textContent='部屋'+(i?'B':'A'));inputs.forEach((e,j)=>{const n=e.getAttribute('aria-label');e.setAttribute('aria-label',n.replace(names[j<4?0:1],j<4?'部屋A':'部屋B'))});$('mode').textContent=touched.size===8?'手入力・2室':'手入力・例の数値を含む';update()}
+function fill(example){touched=new Set(example?[]:inputs);inputs.forEach((e,i)=>{e.value=example?data[i]:'';e.setAttribute('aria-label',names[i<4?0:1]+(i%2?'今回':'前回')+(i%4<2?'問い合わせ':'内見'))});$('next').selectedIndex=0;if(!example){manual();return}names.forEach((n,i)=>$('room'+i).textContent=n);$('mode').textContent='架空の2室・7日ずつ';update()}
+inputs.forEach(e=>e.oninput=()=>{touched.add(e);manual()});$('next').onchange=update
+$('demo').onclick=()=>fill(true);$('reset').onclick=()=>{fill(false);inputs[0].focus()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('message').value);$('msg').textContent='コピーしました。'}catch{$('message').select();$('msg').textContent='選択した文を手動でコピーしてください。'}}
+if(new URLSearchParams(location.search).get('src')==='pm'){const dest=new URL($('shop').href);dest.searchParams.set('utm_campaign','owner_compare_pm');$('shop').href=dest.href}
+window.addEventListener('pagehide',()=>fill(true));fill(true)
+</script><script src="../tools/usage.js"></script></body></html>

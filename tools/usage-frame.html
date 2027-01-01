@@ -9,7 +9,7 @@ gtag('config',key,{send_page_view:false,allow_google_signals:false,allow_ad_pers
 const tag=document.createElement('script')
 tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+key
 document.head.append(tag)
-const paths=new Map([['mail','repair/message/'],['sheet','repair/'],['photo','case/swap/'],['cost','repair/cost/']])
+const paths=new Map([['mail','repair/message/'],['sheet','repair/'],['photo','case/swap/'],['cost','repair/cost/'],['pair','../report/pair.html']])
 window.addEventListener('message',ev=>{
  if(ev.origin!==location.origin||ev.source!==parent||!ev.data)return
  const {source,tool,action}=ev.data
